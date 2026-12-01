@@ -1,4 +1,4 @@
-const TUBE_TOP_DEFAULT={name:'Spandex Tube Top',price:64,color:'Black',sizes:{XS:{stock:3,available:true},S:{stock:4,available:true},M:{stock:3,available:true},L:{stock:3,available:true},XL:{stock:3,available:true},'2XL':{stock:3,available:true}}};
+const TUBE_TOP_DEFAULT={name:'Spandex Tube Top',price:50,compareAtPrice:64,color:'Black',description:'Double lined and stretchy',sizes:{M:{stock:0,available:false},S:{stock:0,available:false},L:{stock:0,available:false},'2XL':{stock:0,available:false},XS:{stock:0,available:false},XL:{stock:0,available:false}}};
 let tubeTop=TUBE_TOP_DEFAULT,selectedTubeSize='',tubeQty=1;
 const sizeOrder=['S','L','M','XL','2XL','XS','3XL','4XL','5XL','6XL'];
 function availableTubeSizes(){const keys=Object.keys(tubeTop?.sizes||{});return keys.sort((a,b)=>{const ai=sizeOrder.indexOf(a.toUpperCase()),bi=sizeOrder.indexOf(b.toUpperCase());return (ai<0?1000:ai)-(bi<0?1000:bi)||a.localeCompare(b,undefined,{numeric:true})})}

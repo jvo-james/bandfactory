@@ -1,24 +1,3046 @@
+// Hardcoded storefront catalogue snapshot from the Firestore export (2026-12-01).
+// Firestore may still overlay live stock and admin edits, but all catalogue records
+// have local defaults so the storefront does not depend on a Firestore catalogue read.
 const BF_CATALOG_DEFAULTS = [
-  {id:'ribbed-cherry-milk',category:'ribbed',name:'Cherry Milk',subtitle:'Pink & white · Cheetah-style print',price:null,color:'Pink & White',description:'A statement ribbed hairband with a pink and white animal print. Soft texture meets a playful finish for an easy pop of colour.',stock:25,available:true,imageKey:'ribbed-cherry-milk',featuredOrder:1},
-  {id:'ribbed-navy-milk',category:'ribbed',name:'Navy Milk',subtitle:'Blue & white · Cheetah-style print',price:null,color:'Blue & White',description:'A statement ribbed hairband with a navy blue and white animal print. A bold colour story with the same comfortable ribbed finish.',stock:25,available:true,imageKey:'ribbed-navy-milk',featuredOrder:2},
-  {id:'ribbed-noir-gold',category:'ribbed',name:'Noir Gold',subtitle:'Black & gold · Cheetah-style print',price:null,color:'Black & Gold',description:'A statement ribbed hairband in black and gold animal print. Rich, striking and made to finish the look without trying too hard.',stock:25,available:true,imageKey:'ribbed-noir-gold',featuredOrder:3},
-  ...[
-    ['Black','ribbed-black'],['White','ribbed-white'],['Yellow','ribbed-yellow'],['Baby Pink','ribbed-baby-pink'],['Hot Pink','ribbed-hot-pink'],
-    ['Chartreuse','ribbed-olive'],['Green','ribbed-teal'],['Teal','ribbed-new-teal'],['Royal Blue','ribbed-royal-blue'],['Orange','ribbed-orange'],['Burgundy','ribbed-burgundy'],['Caramel','ribbed-mustard'],['Flamingo','ribbed-flamingo']
-  ].map(([color,id],i)=>({id,category:'ribbed',name:`${color} Ribbed Hairband`,subtitle:color,price:null,color,description:`Classic ribbed hairband in ${color}.`,stock:['Teal','Royal Blue'].includes(color)?0:25,available:!['Teal','Royal Blue'].includes(color),imageKey:id,featuredOrder:10+i})),
-  {id:'spandex-tube-top',category:'tops',name:'Spandex Tube Top',subtitle:'Black · Double lined · Stretchy',price:64,color:'Black',description:'Double lined and stretchy. The original Band Factory basic already in the shop.',sizes:{XS:{stock:3,available:true},S:{stock:4,available:true},M:{stock:3,available:true},L:{stock:3,available:true},XL:{stock:3,available:true},'2XL':{stock:3,available:true}},available:true,imageKey:'spandex-tube-top',featuredOrder:1},
-  {id:'second-skin-tee',category:'tops',name:'Second Skin Tee',subtitle:'Dark Brown',price:70,color:'Dark Brown',description:'A fitted dark brown tee with a smooth second-skin feel. Designed to sit close to the body and work effortlessly with everyday looks.',sizes:{S:{stock:2,available:true},M:{stock:2,available:true},L:{stock:2,available:true},XL:{stock:2,available:true},'2XL':{stock:2,available:true}},available:true,imageKey:'second-skin-tee',featuredOrder:2},
-  {id:'essential-vest-top',category:'tops',name:'Essential Vest Top',subtitle:'3-piece set · Black, Coral & White',price:150,color:'Black, Coral & White',description:'A three-piece vest top set with one black, one coral and one white piece. Easy staples made for layering, lounging and everyday styling.',packSize:3,sizes:{S:{stock:3,available:true},M:{stock:3,available:true},L:{stock:3,available:true},XL:{stock:3,available:true}},available:true,imageKey:'essential-vest-top',featuredOrder:3},
-  {id:'second-skin-long-sleeve',category:'tops',name:'Second Skin Long Sleeve',subtitle:'3-piece top pack · White, Blue Black & Nude',price:200,color:'White, Blue Black & Nude',description:'A three-piece pack of fitted long sleeve tops in white, blue black and nude. Soft second-skin essentials made to move easily from relaxed days to styled looks.',packSize:3,sizes:{S:{stock:2,available:true},M:{stock:2,available:true},L:{stock:2,available:true},XL:{stock:2,available:true}},available:true,imageKey:'second-skin-long-sleeve',featuredOrder:1},
-  {id:'second-set',category:'sets',name:'Second Skin Set',subtitle:'White set + hairband',price:160,color:'White',description:'A clean white coordinated set with a fitted long sleeve top, matching bottoms and a matching hairband. The set includes everything shown in the product image except the socks.',sizes:{},available:true,imageKey:'second-set',featuredOrder:2}
+  {
+    "category": "ribbed",
+    "styles": {
+      "flat": {
+        "available": false,
+        "stock": 67
+      },
+      "twisted": {
+        "available": false,
+        "stock": 18
+      }
+    },
+    "available": false,
+    "name": "Cherry Milk",
+    "featuredOrder": 1,
+    "twistedImage": "images/rtcherry.jpg",
+    "hex": "#d9d9d9",
+    "color": "Pink & White",
+    "imageKey": "ribbed-cherry-milk",
+    "price": 15,
+    "id": "ribbed-cherry-milk",
+    "image": "images/cm.jpg",
+    "subtitle": "Pink & white · cheetah-style print",
+    "stock": 67,
+    "compareAtPrice": null,
+    "description": "A statement ribbed hairband with a pink and white animal print. Soft texture meets a playful finish for an easy pop of colour.",
+    "images": []
+  },
+  {
+    "id": "ribbed-navy-milk",
+    "stock": 87,
+    "name": "Navy Milk",
+    "subtitle": "Blue & white · cheetah-style print",
+    "styles": {
+      "twisted": {
+        "stock": 19,
+        "available": false
+      },
+      "flat": {
+        "stock": 87,
+        "available": false
+      }
+    },
+    "price": null,
+    "description": "A statement ribbed hairband with a navy blue and white animal print. A bold colour story with the same comfortable ribbed finish.",
+    "imageKey": "ribbed-navy-milk",
+    "featuredOrder": 2,
+    "available": false,
+    "category": "ribbed",
+    "color": "Blue & White",
+    "image": "images/nm.jpg",
+    "twistedImage": "images/rtnavy.jpg",
+    "images": []
+  },
+  {
+    "category": "ribbed",
+    "styles": {
+      "twisted": {
+        "stock": 0,
+        "available": false
+      },
+      "flat": {
+        "available": false,
+        "stock": 1
+      }
+    },
+    "available": false,
+    "featuredOrder": 3,
+    "stock": 1,
+    "image": "images/ng.jpg",
+    "description": "A statement ribbed hairband in black and gold animal print. Rich, striking and made to finish the look without trying too hard.",
+    "twistedImage": "images/rtnoir.jpg",
+    "imageKey": "ribbed-noir-gold",
+    "name": "Noir Gold",
+    "compareAtPrice": null,
+    "color": "Black & Gold",
+    "id": "ribbed-noir-gold",
+    "subtitle": "Black & gold · cheetah-style print",
+    "price": 20,
+    "hex": "#998629",
+    "images": []
+  },
+  {
+    "name": "Black Ribbed Hairband",
+    "category": "ribbed",
+    "price": null,
+    "styles": {
+      "twisted": {
+        "stock": 10,
+        "available": true
+      },
+      "flat": {
+        "available": true,
+        "stock": 200
+      }
+    },
+    "available": true,
+    "color": "Black",
+    "imageKey": "ribbed-black",
+    "subtitle": "Black",
+    "featuredOrder": 10,
+    "description": "Classic ribbed hairband in Black.",
+    "stock": 200,
+    "id": "ribbed-black",
+    "image": "images/rblack.jpg",
+    "twistedImage": "images/rtblack.jpg",
+    "images": []
+  },
+  {
+    "available": true,
+    "id": "ribbed-white",
+    "subtitle": "White",
+    "stock": 100,
+    "featuredOrder": 11,
+    "name": "White Ribbed Hairband",
+    "price": null,
+    "imageKey": "ribbed-white",
+    "description": "Classic ribbed hairband in White.",
+    "color": "White",
+    "category": "ribbed",
+    "styles": {
+      "twisted": {
+        "available": true,
+        "stock": 10
+      },
+      "flat": {
+        "available": true,
+        "stock": 100
+      }
+    },
+    "image": "images/rwhite.jpg",
+    "twistedImage": "images/rtwhite.jpg",
+    "images": []
+  },
+  {
+    "image": "images/ryellow.jpg",
+    "stock": 100,
+    "available": true,
+    "imageKey": "ribbed-yellow",
+    "compareAtPrice": null,
+    "color": "Yellow",
+    "featuredOrder": 12,
+    "price": 20,
+    "styles": {
+      "flat": {
+        "available": true,
+        "stock": 100
+      },
+      "twisted": {
+        "available": true,
+        "stock": 10
+      }
+    },
+    "packSize": 1,
+    "subtitle": "Yellow",
+    "images": [],
+    "twistedImage": "images/rtyellow.jpg",
+    "hex": "#fff829",
+    "category": "ribbed",
+    "id": "ribbed-yellow",
+    "name": "Yellow Ribbed Hairband",
+    "description": "Classic ribbed hairband in Yellow."
+  },
+  {
+    "color": "Baby Pink",
+    "subtitle": "Baby Pink",
+    "price": null,
+    "featuredOrder": 13,
+    "stock": 100,
+    "id": "ribbed-baby-pink",
+    "styles": {
+      "twisted": {
+        "available": true,
+        "stock": 10
+      },
+      "flat": {
+        "available": true,
+        "stock": 100
+      }
+    },
+    "imageKey": "ribbed-baby-pink",
+    "name": "Baby Pink Ribbed Hairband",
+    "category": "ribbed",
+    "description": "Classic ribbed hairband in Baby Pink.",
+    "available": true,
+    "image": "images/rbpink.jpg",
+    "twistedImage": "images/rtbabypink.jpg",
+    "images": []
+  },
+  {
+    "description": "Classic ribbed hairband in Hot Pink.",
+    "name": "Hot Pink Ribbed Hairband",
+    "subtitle": "Hot Pink",
+    "featuredOrder": 14,
+    "stock": 100,
+    "available": true,
+    "id": "ribbed-hot-pink",
+    "price": null,
+    "category": "ribbed",
+    "color": "Hot Pink",
+    "styles": {
+      "twisted": {
+        "stock": 10,
+        "available": true
+      },
+      "flat": {
+        "stock": 100,
+        "available": true
+      }
+    },
+    "imageKey": "ribbed-hot-pink",
+    "image": "images/rhpink.jpg",
+    "twistedImage": "images/rtpink.jpg",
+    "images": []
+  },
+  {
+    "price": null,
+    "id": "ribbed-olive",
+    "imageKey": "ribbed-olive",
+    "color": "Chartreuse",
+    "category": "ribbed",
+    "description": "Classic ribbed hairband in Chartreuse.",
+    "name": "Chartreuse Ribbed Hairband",
+    "available": true,
+    "styles": {
+      "twisted": {
+        "stock": 0,
+        "available": false
+      },
+      "flat": {
+        "stock": 50,
+        "available": true
+      }
+    },
+    "featuredOrder": 15,
+    "subtitle": "Chartreuse",
+    "stock": 50,
+    "image": "images/rolive.jpg",
+    "twistedImage": "images/rtgreen.jpg",
+    "images": []
+  },
+  {
+    "featuredOrder": 16,
+    "stock": 15,
+    "imageKey": "ribbed-teal",
+    "description": "Classic ribbed hairband in Green.",
+    "category": "ribbed",
+    "name": "Green Ribbed Hairband",
+    "color": "Green",
+    "styles": {
+      "twisted": {
+        "available": false,
+        "stock": 0
+      },
+      "flat": {
+        "available": false,
+        "stock": 15
+      }
+    },
+    "subtitle": "Green",
+    "available": false,
+    "price": null,
+    "id": "ribbed-teal",
+    "image": "images/rgreen.jpg",
+    "twistedImage": "images/rtchartreuse.jpg",
+    "images": []
+  },
+  {
+    "available": false,
+    "category": "ribbed",
+    "stock": 0,
+    "name": "Teal Ribbed Hairband",
+    "imageKey": "ribbed-new-teal",
+    "price": null,
+    "subtitle": "Teal",
+    "featuredOrder": 17,
+    "color": "Teal",
+    "description": "Classic ribbed hairband in Teal.",
+    "id": "ribbed-new-teal",
+    "styles": {
+      "flat": {
+        "stock": 0,
+        "available": false
+      },
+      "twisted": {
+        "available": false,
+        "stock": 18
+      }
+    },
+    "image": "images/rtea.jpg",
+    "twistedImage": "images/rtteal.jpg",
+    "images": []
+  },
+  {
+    "description": "Classic ribbed hairband in Royal Blue.",
+    "stock": 100,
+    "available": true,
+    "subtitle": "Royal Blue",
+    "name": "Royal Blue Ribbed Hairband",
+    "color": "Royal Blue",
+    "featuredOrder": 18,
+    "id": "ribbed-royal-blue",
+    "imageKey": "ribbed-royal-blue",
+    "styles": {
+      "flat": {
+        "stock": 100,
+        "available": true
+      },
+      "twisted": {
+        "available": true,
+        "stock": 10
+      }
+    },
+    "price": null,
+    "category": "ribbed",
+    "image": "images/rb.jpg",
+    "twistedImage": "images/rtrblue.jpg",
+    "images": []
+  },
+  {
+    "stock": 50,
+    "available": true,
+    "subtitle": "Orange",
+    "styles": {
+      "flat": {
+        "stock": 50,
+        "available": true
+      },
+      "twisted": {
+        "available": true,
+        "stock": 10
+      }
+    },
+    "id": "ribbed-orange",
+    "color": "Orange",
+    "featuredOrder": 17,
+    "imageKey": "ribbed-orange",
+    "price": null,
+    "category": "ribbed",
+    "description": "Classic ribbed hairband in Orange.",
+    "name": "Orange Ribbed Hairband",
+    "image": "images/rorange.jpg",
+    "twistedImage": "images/rtorange.jpg",
+    "images": []
+  },
+  {
+    "subtitle": "Burgundy",
+    "stock": 50,
+    "id": "ribbed-burgundy",
+    "featuredOrder": 18,
+    "color": "Burgundy",
+    "category": "ribbed",
+    "description": "Classic ribbed hairband in Burgundy.",
+    "styles": {
+      "flat": {
+        "available": true,
+        "stock": 50
+      },
+      "twisted": {
+        "stock": 10,
+        "available": true
+      }
+    },
+    "price": null,
+    "name": "Burgundy Ribbed Hairband",
+    "imageKey": "ribbed-burgundy",
+    "available": true,
+    "image": "images/rburgundy.jpg",
+    "twistedImage": "images/rtburgundy.jpg",
+    "images": []
+  },
+  {
+    "subtitle": "Caramel",
+    "color": "Caramel",
+    "id": "ribbed-mustard",
+    "available": true,
+    "price": null,
+    "styles": {
+      "twisted": {
+        "stock": 10,
+        "available": true
+      },
+      "flat": {
+        "stock": 100,
+        "available": true
+      }
+    },
+    "category": "ribbed",
+    "stock": 100,
+    "name": "Caramel Ribbed Hairband",
+    "description": "Classic ribbed hairband in Caramel.",
+    "featuredOrder": 19,
+    "imageKey": "ribbed-mustard",
+    "image": "images/rmustard.jpg",
+    "twistedImage": "images/rtcaramel.jpg",
+    "images": []
+  },
+  {
+    "price": null,
+    "id": "ribbed-flamingo",
+    "imageKey": "ribbed-flamingo",
+    "featuredOrder": 20,
+    "color": "Flamingo",
+    "category": "ribbed",
+    "name": "Flamingo Ribbed Hairband",
+    "available": true,
+    "description": "Classic ribbed hairband in Flamingo.",
+    "styles": {
+      "flat": {
+        "stock": 100,
+        "available": true
+      },
+      "twisted": {
+        "available": true,
+        "stock": 10
+      }
+    },
+    "subtitle": "Flamingo",
+    "stock": 100,
+    "image": "images/rflamingo.jpg",
+    "twistedImage": "images/rtflamingo.jpg",
+    "images": []
+  },
+  {
+    "category": "tops",
+    "compareAtPrice": null,
+    "name": "Second Skin Tee",
+    "available": false,
+    "id": "second-skin-tee",
+    "featuredOrder": 8,
+    "description": "A fitted dark brown tee with a smooth second-skin feel. Designed to sit close to the body and work effortlessly with everyday looks.",
+    "stock": 0,
+    "image": "images/second-skin-tee.jpg",
+    "sizes": {
+      "2XL": {
+        "stock": 5,
+        "available": false
+      },
+      "XS": {
+        "stock": 0,
+        "available": false
+      },
+      "XL": {
+        "available": false,
+        "stock": 2
+      },
+      "S": {
+        "available": false,
+        "stock": 4
+      },
+      "L": {
+        "available": false,
+        "stock": 5
+      },
+      "M": {
+        "available": false,
+        "stock": 4
+      }
+    },
+    "imageKey": "second-skin-tee",
+    "color": "Dark Brown",
+    "packSize": 1,
+    "subtitle": "Dark Brown",
+    "price": 70,
+    "images": [],
+    "twistedImage": ""
+  },
+  {
+    "compareAtPrice": null,
+    "available": false,
+    "images": [],
+    "category": "tops",
+    "description": "A three-piece vest top set with one black, one coral and one white piece. Easy staples made for layering, lounging and everyday styling.",
+    "id": "essential-vest-top",
+    "featuredOrder": 3,
+    "price": 150,
+    "subtitle": "3-piece set · Black, Coral & White",
+    "packSize": 3,
+    "color": "3-piece set · Black, Coral & White",
+    "name": "Essential Vest Top",
+    "imageKey": "essential-vest-top",
+    "stock": 0,
+    "image": "images/essential-vest-top.jpg",
+    "sizes": {
+      "S": {
+        "available": false,
+        "stock": 0
+      },
+      "L": {
+        "stock": 3,
+        "available": false
+      },
+      "XL": {
+        "stock": 1,
+        "available": false
+      }
+    },
+    "twistedImage": ""
+  },
+  {
+    "name": "Second Skin Long Sleeve",
+    "category": "tops",
+    "compareAtPrice": null,
+    "featuredOrder": 1,
+    "imageKey": "second-skin-long-sleeve",
+    "description": "A three-piece long sleeve set in white, blue black and nude. Soft, fitted essentials made to move easily from relaxed days to styled looks.",
+    "sizes": {
+      "S": {
+        "available": false,
+        "stock": 0
+      },
+      "XL": {
+        "available": false,
+        "stock": 0
+      },
+      "L": {
+        "stock": 1,
+        "available": false
+      },
+      "M": {
+        "stock": 0,
+        "available": false
+      }
+    },
+    "available": false,
+    "price": 160,
+    "subtitle": "3-piece set · White, Blue Black & Nude",
+    "packSize": 3,
+    "id": "second-skin-long-sleeve",
+    "color": "White, Blue Black & Nude",
+    "image": "images/second-skin-long-sleeve.jpg",
+    "twistedImage": "",
+    "images": []
+  },
+  {
+    "name": "Second Skin Set",
+    "subtitle": "White set + hairband",
+    "featuredOrder": 2,
+    "sizes": {
+      "M": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "stock": 1,
+        "available": false
+      },
+      "S": {
+        "stock": 0,
+        "available": true
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "compareAtPrice": null,
+    "category": "sets",
+    "price": 120,
+    "description": "A clean white coordinated set with a fitted long sleeve top, matching bottoms and a matching hairband. The set includes everything shown in the product image except the socks.",
+    "imageKey": "second-set",
+    "color": "White",
+    "id": "second-set",
+    "available": false,
+    "image": "images/second-set.jpg",
+    "twistedImage": "",
+    "images": []
+  },
+  {
+    "featuredOrder": 9,
+    "id": "tops-contrast-trim-fitted-top",
+    "subtitle": "Chocolate Brown",
+    "packSize": 1,
+    "available": true,
+    "category": "tops",
+    "color": "Chocolate Brown",
+    "images": [],
+    "compareAtPrice": null,
+    "price": 90,
+    "description": "A fitted short-sleeve top in chocolate brown, finished with a soft cream contrast trim around the neckline and hem. Designed with a flattering close fit and an easy everyday silhouette that pairs beautifully with jeans, skirts or matching bottoms.",
+    "sizes": {
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "XL": {
+        "available": false,
+        "stock": 1
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "S": {
+        "available": false,
+        "stock": 1
+      },
+      "L": {
+        "available": false,
+        "stock": 2
+      },
+      "M": {
+        "stock": 1,
+        "available": false
+      }
+    },
+    "name": "Contrast Trim Fitted Top",
+    "stock": 0,
+    "image": "images/placeholder-top.svg",
+    "imageKey": "tops-contrast-trim-fitted-top",
+    "twistedImage": ""
+  },
+  {
+    "category": "buttoms",
+    "description": "",
+    "fulfilment": {
+      "date": "",
+      "type": "standard"
+    },
+    "available": true,
+    "images": [],
+    "stock": 0,
+    "image": "images/placeholder-fashion.svg",
+    "sizes": {
+      "M": {
+        "available": true,
+        "stock": 0
+      },
+      "2XL": {
+        "available": true,
+        "stock": 0
+      },
+      "S": {
+        "stock": 0,
+        "available": true
+      },
+      "L": {
+        "available": true,
+        "stock": 0
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      }
+    },
+    "wholesale": {
+      "minQty": 1,
+      "tiers": [],
+      "enabled": false
+    },
+    "featuredOrder": 5,
+    "compareAtPrice": null,
+    "id": "buttoms-flared-skirts",
+    "color": "Black",
+    "packSize": 1,
+    "subtitle": "Black",
+    "price": 100,
+    "name": "Flared Skirts",
+    "imageKey": "buttoms-flared-skirts",
+    "twistedImage": ""
+  },
+  {
+    "sizes": {
+      "M": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "2XL": {
+        "available": true,
+        "stock": 0
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      },
+      "S": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "image": "images/placeholder-fashion.svg",
+    "stock": 0,
+    "name": "Flared Skirts",
+    "price": 80,
+    "featuredOrder": 6,
+    "packSize": 1,
+    "subtitle": "Burgundy",
+    "images": [],
+    "color": "Burgundy",
+    "category": "buttoms",
+    "id": "buttoms-flared-skirts-1055",
+    "description": "",
+    "available": true,
+    "compareAtPrice": 100,
+    "imageKey": "buttoms-flared-skirts-1055",
+    "twistedImage": ""
+  },
+  {
+    "available": true,
+    "compareAtPrice": 100,
+    "category": "buttoms",
+    "description": "",
+    "featuredOrder": 7,
+    "id": "buttoms-flared-skirts-2768",
+    "color": "Blueblack",
+    "price": 80,
+    "stock": 0,
+    "image": "images/placeholder-fashion.svg",
+    "sizes": {
+      "XL": {
+        "available": true,
+        "stock": 1
+      },
+      "XS": {
+        "stock": 0,
+        "available": true
+      },
+      "S": {
+        "available": true,
+        "stock": 0
+      },
+      "L": {
+        "stock": 1,
+        "available": true
+      },
+      "2XL": {
+        "available": true,
+        "stock": 0
+      },
+      "M": {
+        "available": true,
+        "stock": 0
+      }
+    },
+    "images": [],
+    "name": "Flared Skirts",
+    "subtitle": "Blueblack",
+    "packSize": 1,
+    "imageKey": "buttoms-flared-skirts-2768",
+    "twistedImage": ""
+  },
+  {
+    "packSize": 1,
+    "subtitle": "Olive",
+    "images": [],
+    "description": "",
+    "compareAtPrice": 100,
+    "name": "Flared Skirts",
+    "id": "buttoms-flared-skirts-0551",
+    "color": "Olive",
+    "price": 80,
+    "sizes": {
+      "M": {
+        "available": true,
+        "stock": 2
+      },
+      "S": {
+        "stock": 0,
+        "available": true
+      },
+      "L": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "XS": {
+        "stock": 0,
+        "available": true
+      },
+      "2XL": {
+        "available": true,
+        "stock": 0
+      }
+    },
+    "image": "images/placeholder-fashion.svg",
+    "stock": 0,
+    "category": "buttoms",
+    "featuredOrder": 8,
+    "available": true,
+    "imageKey": "buttoms-flared-skirts-0551",
+    "twistedImage": ""
+  },
+  {
+    "sizes": {
+      "2XL": {
+        "available": true,
+        "stock": 0
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      },
+      "S": {
+        "available": true,
+        "stock": 12
+      },
+      "M": {
+        "available": true,
+        "stock": 5
+      }
+    },
+    "stock": 0,
+    "image": "images/placeholder-fashion.svg",
+    "featuredOrder": 9,
+    "id": "buttoms-velvert",
+    "subtitle": "Black",
+    "packSize": 1,
+    "description": "",
+    "color": "Black",
+    "price": 80,
+    "name": "Velvert Pants",
+    "compareAtPrice": 150,
+    "available": true,
+    "category": "buttoms",
+    "images": [],
+    "imageKey": "buttoms-velvert",
+    "twistedImage": ""
+  },
+  {
+    "category": "buttoms",
+    "images": [],
+    "description": "",
+    "id": "buttoms-flared-skirts-3212",
+    "sizes": {
+      "M": {
+        "available": true,
+        "stock": 0
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "L": {
+        "available": true,
+        "stock": 0
+      },
+      "S": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "stock": 1,
+        "available": true
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      }
+    },
+    "image": "images/placeholder-fashion.svg",
+    "stock": 0,
+    "featuredOrder": 8,
+    "name": "Flared Skirts",
+    "price": 80,
+    "packSize": 1,
+    "subtitle": "Ash",
+    "available": true,
+    "color": "Ash",
+    "compareAtPrice": 100,
+    "imageKey": "buttoms-flared-skirts-3212",
+    "twistedImage": ""
+  },
+  {
+    "subtitle": "",
+    "packSize": 1,
+    "description": "",
+    "available": true,
+    "name": "Denim Wide-Leg Pants 2",
+    "images": [],
+    "id": "buttoms-denim-wide-leg-pants-0949",
+    "image": "images/placeholder-fashion.svg",
+    "stock": 0,
+    "sizes": {
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "S": {
+        "stock": 1,
+        "available": true
+      },
+      "L": {
+        "available": true,
+        "stock": 0
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "M": {
+        "available": true,
+        "stock": 0
+      }
+    },
+    "featuredOrder": 11,
+    "color": "",
+    "category": "buttoms",
+    "price": 80,
+    "compareAtPrice": 150,
+    "imageKey": "buttoms-denim-wide-leg-pants-0949",
+    "twistedImage": ""
+  },
+  {
+    "description": "",
+    "subtitle": "",
+    "packSize": 1,
+    "compareAtPrice": null,
+    "available": true,
+    "color": "",
+    "images": [],
+    "featuredOrder": 12,
+    "id": "buttoms-denim-wide-leg-pants-5599",
+    "price": 150,
+    "sizes": {
+      "M": {
+        "stock": 0,
+        "available": true
+      },
+      "XL": {
+        "stock": 0,
+        "available": true
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "S": {
+        "available": true,
+        "stock": 0
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "stock": 0,
+    "image": "images/placeholder-fashion.svg",
+    "name": "Denim Wide-Leg Pants",
+    "category": "buttoms",
+    "imageKey": "buttoms-denim-wide-leg-pants-5599",
+    "twistedImage": ""
+  },
+  {
+    "description": "",
+    "subtitle": "",
+    "packSize": 1,
+    "images": [],
+    "id": "buttoms-statement-wide-leg-pants",
+    "featuredOrder": 13,
+    "name": "Statement Wide-Leg Pants 4",
+    "available": true,
+    "category": "buttoms",
+    "color": "",
+    "price": 80,
+    "compareAtPrice": 150,
+    "image": "images/placeholder-fashion.svg",
+    "stock": 0,
+    "sizes": {
+      "M": {
+        "stock": 0,
+        "available": true
+      },
+      "S": {
+        "stock": 2,
+        "available": true
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "XS": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "imageKey": "buttoms-statement-wide-leg-pants",
+    "twistedImage": ""
+  },
+  {
+    "featuredOrder": 4,
+    "images": [],
+    "category": "buttoms",
+    "id": "buttoms-statement-wide-leg-pants-3221",
+    "sizes": {
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "S": {
+        "available": true,
+        "stock": 0
+      },
+      "L": {
+        "available": true,
+        "stock": 0
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "M": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "image": "images/placeholder-fashion.svg",
+    "stock": 0,
+    "description": "",
+    "packSize": 1,
+    "subtitle": "",
+    "compareAtPrice": 150,
+    "available": true,
+    "name": "Statement Wide-Leg Pants 1",
+    "color": "",
+    "price": 80,
+    "imageKey": "buttoms-statement-wide-leg-pants-3221",
+    "twistedImage": ""
+  },
+  {
+    "image": "images/placeholder-fashion.svg",
+    "stock": 0,
+    "sizes": {
+      "L": {
+        "available": true,
+        "stock": 0
+      },
+      "S": {
+        "available": true,
+        "stock": 1
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "M": {
+        "stock": 2,
+        "available": true
+      }
+    },
+    "packSize": 1,
+    "subtitle": "",
+    "compareAtPrice": 150,
+    "images": [],
+    "name": "Statement Wide-Leg Pants 2",
+    "color": "",
+    "id": "ribbed-statement-wide-leg-pants",
+    "price": 180,
+    "available": true,
+    "description": "",
+    "featuredOrder": 15,
+    "styles": {
+      "flat": {
+        "stock": 0,
+        "available": true
+      },
+      "twisted": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "twistedImage": "images/rtcherry.jpg",
+    "category": "buttoms",
+    "imageKey": "ribbed-statement-wide-leg-pants"
+  },
+  {
+    "name": "Statement Wide-Leg Pants 3",
+    "subtitle": "",
+    "packSize": 1,
+    "image": "images/placeholder-fashion.svg",
+    "stock": 0,
+    "sizes": {
+      "XL": {
+        "stock": 0,
+        "available": true
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "S": {
+        "stock": 0,
+        "available": true
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      },
+      "2XL": {
+        "available": true,
+        "stock": 0
+      },
+      "M": {
+        "stock": 1,
+        "available": true
+      }
+    },
+    "featuredOrder": 16,
+    "price": 80,
+    "color": "",
+    "id": "buttoms-statement-wide-leg-pants-3755",
+    "images": [],
+    "available": true,
+    "category": "buttoms",
+    "compareAtPrice": 150,
+    "description": "",
+    "imageKey": "buttoms-statement-wide-leg-pants-3755",
+    "twistedImage": ""
+  },
+  {
+    "color": "Black",
+    "price": 80,
+    "packSize": 1,
+    "subtitle": "Black",
+    "stock": 0,
+    "image": "images/placeholder-fashion.svg",
+    "sizes": {
+      "2XL": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "XS": {
+        "stock": 0,
+        "available": true
+      },
+      "S": {
+        "available": true,
+        "stock": 3
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      },
+      "M": {
+        "available": true,
+        "stock": 2
+      }
+    },
+    "id": "buttoms-cauldron-wide-leg-pants",
+    "available": true,
+    "featuredOrder": 16,
+    "category": "buttoms",
+    "compareAtPrice": 150,
+    "images": [],
+    "description": "",
+    "name": "Cauldron Wide-Leg Pants",
+    "imageKey": "buttoms-cauldron-wide-leg-pants",
+    "twistedImage": ""
+  },
+  {
+    "id": "tops-cropped-top",
+    "compareAtPrice": null,
+    "color": "Chartreuse(Double Lined)",
+    "price": 70,
+    "sizes": {
+      "M": {
+        "stock": 1,
+        "available": false
+      },
+      "S": {
+        "available": true,
+        "stock": 0
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "XS": {
+        "stock": 0,
+        "available": true
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "packSize": 1,
+    "subtitle": "Chartreuse(Double Lined)",
+    "available": true,
+    "image": "images/placeholder-top.svg",
+    "stock": 0,
+    "name": "Cropped Top",
+    "category": "tops",
+    "description": "",
+    "featuredOrder": 1,
+    "images": [],
+    "imageKey": "tops-cropped-top",
+    "twistedImage": ""
+  },
+  {
+    "description": "",
+    "category": "tops",
+    "images": [],
+    "name": "Cropped Top",
+    "price": 50,
+    "compareAtPrice": 70,
+    "available": true,
+    "color": "Chocolate Brown(Double Lined)",
+    "featuredOrder": 1,
+    "image": "images/placeholder-top.svg",
+    "stock": 0,
+    "packSize": 1,
+    "subtitle": "Chocolate Brown(Double Lined)",
+    "sizes": {
+      "XL": {
+        "stock": 0,
+        "available": false
+      },
+      "XS": {
+        "stock": 0,
+        "available": false
+      },
+      "L": {
+        "available": false,
+        "stock": 0
+      },
+      "S": {
+        "stock": 0,
+        "available": false
+      },
+      "2XL": {
+        "stock": 0,
+        "available": false
+      },
+      "M": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "id": "tops-cropped-top-6590",
+    "imageKey": "tops-cropped-top-6590",
+    "twistedImage": ""
+  },
+  {
+    "name": "Cropped Top",
+    "id": "tops-cropped-top-7133",
+    "category": "tops",
+    "featuredOrder": 1,
+    "price": 70,
+    "color": "White(Double Lined)",
+    "available": true,
+    "subtitle": "White(Double Lined)",
+    "packSize": 1,
+    "images": [],
+    "compareAtPrice": null,
+    "image": "images/placeholder-top.svg",
+    "stock": 0,
+    "sizes": {
+      "M": {
+        "stock": 1,
+        "available": false
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "S": {
+        "available": true,
+        "stock": 0
+      },
+      "L": {
+        "available": true,
+        "stock": 0
+      }
+    },
+    "description": "",
+    "imageKey": "tops-cropped-top-7133",
+    "twistedImage": ""
+  },
+  {
+    "price": 70,
+    "compareAtPrice": null,
+    "color": "Black(Double Lined)",
+    "name": "Cropped Top",
+    "featuredOrder": 1,
+    "available": false,
+    "image": "images/placeholder-top.svg",
+    "stock": 0,
+    "packSize": 1,
+    "subtitle": "Black(Double Lined)",
+    "sizes": {
+      "M": {
+        "available": false,
+        "stock": 3
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "L": {
+        "available": true,
+        "stock": 0
+      },
+      "S": {
+        "stock": 0,
+        "available": true
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "stock": 1,
+        "available": false
+      }
+    },
+    "description": "",
+    "images": [],
+    "category": "tops",
+    "id": "tops-cropped-top-5987",
+    "imageKey": "tops-cropped-top-5987",
+    "twistedImage": ""
+  },
+  {
+    "description": "",
+    "images": [],
+    "category": "tops",
+    "compareAtPrice": null,
+    "packSize": 1,
+    "subtitle": "Black",
+    "color": "Black",
+    "price": 70,
+    "id": "tops-second-skin-tee",
+    "available": false,
+    "sizes": {
+      "XS": {
+        "stock": 0,
+        "available": true
+      },
+      "XL": {
+        "stock": 1,
+        "available": false
+      },
+      "S": {
+        "available": false,
+        "stock": 4
+      },
+      "L": {
+        "stock": 3,
+        "available": false
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "M": {
+        "stock": 3,
+        "available": false
+      }
+    },
+    "featuredOrder": 1,
+    "stock": 0,
+    "image": "images/placeholder-top.svg",
+    "name": "Second Skin Tee",
+    "imageKey": "tops-second-skin-tee",
+    "twistedImage": ""
+  },
+  {
+    "images": [],
+    "description": "",
+    "id": "tops-isla-top",
+    "available": true,
+    "category": "tops",
+    "featuredOrder": 1,
+    "compareAtPrice": 80,
+    "subtitle": "Soft Pink(Double Lined)",
+    "packSize": 1,
+    "color": "Soft Pink(Double Lined)",
+    "price": 60,
+    "sizes": {
+      "XL": {
+        "stock": 0,
+        "available": true
+      },
+      "XS": {
+        "stock": 0,
+        "available": true
+      },
+      "S": {
+        "available": true,
+        "stock": 0
+      },
+      "L": {
+        "available": true,
+        "stock": 0
+      },
+      "2XL": {
+        "available": true,
+        "stock": 0
+      },
+      "M": {
+        "available": true,
+        "stock": 0
+      }
+    },
+    "stock": 0,
+    "image": "images/placeholder-top.svg",
+    "name": "Isla Top",
+    "imageKey": "tops-isla-top",
+    "twistedImage": ""
+  },
+  {
+    "id": "tops-isla-top-1334",
+    "category": "tops",
+    "images": [],
+    "name": "Isla Top",
+    "featuredOrder": 1,
+    "sizes": {
+      "S": {
+        "stock": 0,
+        "available": true
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      },
+      "XS": {
+        "stock": 0,
+        "available": true
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "M": {
+        "available": false,
+        "stock": 3
+      }
+    },
+    "stock": 0,
+    "image": "images/placeholder-top.svg",
+    "available": true,
+    "description": "",
+    "color": "Hot Pink(Double Lined)",
+    "subtitle": "Hot Pink(Double Lined)",
+    "packSize": 1,
+    "compareAtPrice": 80,
+    "price": 60,
+    "imageKey": "tops-isla-top-1334",
+    "twistedImage": ""
+  },
+  {
+    "name": "Isla Top",
+    "packSize": 1,
+    "subtitle": "Black(Double Lined)",
+    "id": "tops-isla-top-1887",
+    "compareAtPrice": 80,
+    "description": "",
+    "price": 60,
+    "color": "Black(Double Lined)",
+    "featuredOrder": 1,
+    "category": "tops",
+    "images": [],
+    "image": "images/placeholder-top.svg",
+    "stock": 0,
+    "available": true,
+    "sizes": {
+      "XS": {
+        "stock": 0,
+        "available": false
+      },
+      "XL": {
+        "available": false,
+        "stock": 0
+      },
+      "M": {
+        "available": false,
+        "stock": 2
+      },
+      "S": {
+        "stock": 0,
+        "available": false
+      },
+      "L": {
+        "stock": 0,
+        "available": false
+      },
+      "2XL": {
+        "stock": 0,
+        "available": false
+      }
+    },
+    "imageKey": "tops-isla-top-1887",
+    "twistedImage": ""
+  },
+  {
+    "stock": 0,
+    "image": "images/placeholder-top.svg",
+    "sizes": {
+      "M": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "stock": 0,
+        "available": false
+      },
+      "XS": {
+        "available": false,
+        "stock": 0
+      },
+      "2XL": {
+        "available": false,
+        "stock": 0
+      },
+      "S": {
+        "available": false,
+        "stock": 0
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "available": true,
+    "images": [],
+    "color": "Black(Double Lined)",
+    "packSize": 1,
+    "subtitle": "Black(Double Lined)",
+    "id": "tops-sleeveless-second-skin",
+    "price": 60,
+    "description": "sleeveless double-lined top",
+    "compareAtPrice": 80,
+    "category": "tops",
+    "featuredOrder": 1,
+    "name": "Sleeveless Second Skin",
+    "imageKey": "tops-sleeveless-second-skin",
+    "twistedImage": ""
+  },
+  {
+    "description": "sleeveless double-lined top",
+    "subtitle": "Chocolate Brown(Double Lined)",
+    "packSize": 1,
+    "id": "tops-sleeveless-second-skin-9763",
+    "available": true,
+    "sizes": {
+      "XL": {
+        "stock": 0,
+        "available": false
+      },
+      "XS": {
+        "available": false,
+        "stock": 0
+      },
+      "S": {
+        "stock": 0,
+        "available": false
+      },
+      "L": {
+        "available": false,
+        "stock": 0
+      },
+      "M": {
+        "stock": 0,
+        "available": false
+      },
+      "2XL": {
+        "stock": 0,
+        "available": false
+      }
+    },
+    "images": [],
+    "stock": 0,
+    "image": "images/placeholder-top.svg",
+    "featuredOrder": 1,
+    "name": "Sleeveless Second Skin",
+    "category": "tops",
+    "price": 60,
+    "compareAtPrice": 80,
+    "color": "Chocolate Brown(Double Lined)",
+    "imageKey": "tops-sleeveless-second-skin-9763",
+    "twistedImage": ""
+  },
+  {
+    "subtitle": "Black(Double Lined)",
+    "packSize": 1,
+    "image": "images/placeholder-top.svg",
+    "stock": 0,
+    "sizes": {
+      "S": {
+        "stock": 0,
+        "available": true
+      },
+      "L": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "XS": {
+        "stock": 0,
+        "available": true
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "M": {
+        "available": true,
+        "stock": 0
+      }
+    },
+    "featuredOrder": 1,
+    "color": "Black(Double Lined)",
+    "price": 65,
+    "available": false,
+    "description": "",
+    "images": [],
+    "name": "Long Sleeve Second Skin",
+    "category": "tops",
+    "id": "tops-long-sleeve-second-skin",
+    "compareAtPrice": null,
+    "imageKey": "tops-long-sleeve-second-skin",
+    "twistedImage": ""
+  },
+  {
+    "description": "",
+    "name": "Long Sleeve Second Skin",
+    "packSize": 1,
+    "subtitle": "Violet",
+    "id": "tops-long-sleeve-second-skin-7182",
+    "sizes": {
+      "M": {
+        "available": false,
+        "stock": 1
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "L": {
+        "available": true,
+        "stock": 0
+      },
+      "S": {
+        "stock": 0,
+        "available": true
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "stock": 0,
+    "image": "images/placeholder-top.svg",
+    "price": 80,
+    "compareAtPrice": null,
+    "color": "Violet",
+    "available": false,
+    "category": "tops",
+    "featuredOrder": 1,
+    "images": [],
+    "imageKey": "tops-long-sleeve-second-skin-7182",
+    "twistedImage": ""
+  },
+  {
+    "color": "Dark Brown(Double Lined)",
+    "price": null,
+    "stock": 0,
+    "image": "images/placeholder-top.svg",
+    "category": "tops",
+    "sizes": {
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "S": {
+        "stock": 0,
+        "available": true
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      },
+      "M": {
+        "stock": 0,
+        "available": true
+      },
+      "XL": {
+        "available": true,
+        "stock": 0
+      },
+      "XS": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "subtitle": "Dark Brown(Double Lined)",
+    "packSize": 1,
+    "images": [],
+    "description": "",
+    "featuredOrder": 1,
+    "available": false,
+    "name": "Long Sleeve Second Skin",
+    "id": "tops-long-sleeve-second-skin-0825",
+    "compareAtPrice": 80,
+    "imageKey": "tops-long-sleeve-second-skin-0825",
+    "twistedImage": ""
+  },
+  {
+    "name": "Celeste Top",
+    "featuredOrder": 99,
+    "compareAtPrice": 80,
+    "images": [],
+    "description": "",
+    "subtitle": "Double Lined",
+    "packSize": 1,
+    "available": false,
+    "category": "tops",
+    "image": "images/placeholder-top.svg",
+    "stock": 0,
+    "sizes": {
+      "M": {
+        "stock": 0,
+        "available": true
+      },
+      "S": {
+        "available": true,
+        "stock": 0
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      },
+      "XL": {
+        "stock": 0,
+        "available": true
+      },
+      "XS": {
+        "available": true,
+        "stock": 0
+      },
+      "2XL": {
+        "available": true,
+        "stock": 0
+      }
+    },
+    "price": null,
+    "id": "tops-celeste-top",
+    "color": "Double Lined",
+    "imageKey": "tops-celeste-top",
+    "twistedImage": ""
+  },
+  {
+    "price": null,
+    "available": false,
+    "description": "",
+    "color": "Royal Blue(Double Lined)",
+    "id": "tops-halter-neck-top",
+    "compareAtPrice": 60,
+    "sizes": {
+      "S": {
+        "stock": 0,
+        "available": true
+      },
+      "L": {
+        "stock": 0,
+        "available": true
+      },
+      "2XL": {
+        "stock": 0,
+        "available": true
+      },
+      "M": {
+        "available": true,
+        "stock": 0
+      },
+      "XL": {
+        "stock": 0,
+        "available": true
+      },
+      "XS": {
+        "stock": 0,
+        "available": true
+      }
+    },
+    "category": "tops",
+    "stock": 0,
+    "image": "images/placeholder-top.svg",
+    "featuredOrder": 1,
+    "subtitle": "Royal Blue(Double Lined)",
+    "packSize": 1,
+    "name": "Halter Neck Top",
+    "images": [],
+    "imageKey": "tops-halter-neck-top",
+    "twistedImage": ""
+  },
+  {
+    "hex": "#d9d9d9",
+    "images": [],
+    "twistedImage": "",
+    "category": "ribbed",
+    "available": false,
+    "compareAtPrice": null,
+    "packSize": 1,
+    "subtitle": "Black & White",
+    "color": "Black & White",
+    "id": "ribbed-coal-milk",
+    "price": 20,
+    "stock": 0,
+    "image": "images/ribbed-placeholder.svg",
+    "styles": {
+      "twisted": {
+        "stock": 0,
+        "available": false
+      },
+      "flat": {
+        "available": false,
+        "stock": 0
+      }
+    },
+    "description": "",
+    "name": "Coal Milk",
+    "featuredOrder": 99,
+    "imageKey": "ribbed-coal-milk"
+  },
+  {
+    "category": "sets",
+    "compareAtPrice": 200,
+    "description": "Double Lined With A Hairband.",
+    "name": "Trey Set",
+    "images": [],
+    "featuredOrder": 1,
+    "stock": 0,
+    "image": "images/placeholder-set.svg",
+    "sizes": {
+      "M": {
+        "available": false,
+        "stock": 1
+      },
+      "S": {
+        "available": false,
+        "stock": 1
+      }
+    },
+    "color": "",
+    "available": true,
+    "packSize": 1,
+    "subtitle": "",
+    "price": 170,
+    "id": "sets-trey-set",
+    "imageKey": "sets-trey-set",
+    "twistedImage": ""
+  },
+  {
+    "subtitle": "",
+    "packSize": 1,
+    "compareAtPrice": 200,
+    "images": [],
+    "description": "Double Lined structured set with a flat head band.",
+    "id": "sets-cheetah-set",
+    "color": "",
+    "price": 170,
+    "image": "images/placeholder-set.svg",
+    "stock": 0,
+    "category": "sets",
+    "sizes": {
+      "L": {
+        "stock": 0,
+        "available": false
+      },
+      "S": {
+        "available": true,
+        "stock": 0
+      },
+      "M": {
+        "stock": 0,
+        "available": false
+      }
+    },
+    "available": true,
+    "featuredOrder": 99,
+    "name": "Cheetah Set",
+    "imageKey": "sets-cheetah-set",
+    "twistedImage": ""
+  },
+  {
+    "category": "ribbed",
+    "stock": 10,
+    "image": "images/ribbed-placeholder.svg",
+    "styles": {
+      "flat": {
+        "stock": 10,
+        "available": false
+      },
+      "twisted": {
+        "available": false,
+        "stock": 6
+      }
+    },
+    "twistedImage": "",
+    "name": "Purple Ribbed Hairband",
+    "available": false,
+    "color": "Purple",
+    "featuredOrder": 99,
+    "price": 10,
+    "description": "",
+    "compareAtPrice": 15,
+    "id": "ribbed-purple-ribbed-hairband",
+    "hex": "#8130a6",
+    "packSize": 1,
+    "subtitle": "Purple",
+    "images": [],
+    "imageKey": "ribbed-purple-ribbed-hairband"
+  },
+  {
+    "featuredOrder": 99,
+    "image": "images/ribbed-placeholder.svg",
+    "stock": 3,
+    "name": "Dark Brown Ribbed Hairband",
+    "hex": "#492222",
+    "category": "ribbed",
+    "price": 20,
+    "color": "Dark Brown",
+    "description": "",
+    "styles": {
+      "flat": {
+        "available": true,
+        "stock": 3
+      },
+      "twisted": {
+        "available": true,
+        "stock": 4
+      }
+    },
+    "id": "ribbed-dark-brown-ribbed-hairband",
+    "images": [],
+    "twistedImage": "",
+    "available": true,
+    "subtitle": "Dark Brown",
+    "packSize": 1,
+    "compareAtPrice": null,
+    "imageKey": "ribbed-dark-brown-ribbed-hairband"
+  },
+  {
+    "name": "Lemon Green Ribbed Hairband",
+    "twistedImage": "",
+    "styles": {
+      "twisted": {
+        "stock": 0,
+        "available": false
+      },
+      "flat": {
+        "stock": 20,
+        "available": true
+      }
+    },
+    "available": true,
+    "description": "",
+    "subtitle": "Lemon Green",
+    "packSize": 1,
+    "compareAtPrice": null,
+    "id": "ribbed-lemon-green-ribbed-hairband",
+    "category": "ribbed",
+    "stock": 20,
+    "image": "images/ribbed-placeholder.svg",
+    "price": 20,
+    "hex": "#67ff5c",
+    "featuredOrder": 99,
+    "images": [],
+    "color": "Lemon Green",
+    "imageKey": "ribbed-lemon-green-ribbed-hairband"
+  },
+  {
+    "featuredOrder": 99,
+    "twistedImage": "",
+    "hex": "#c1ac8a",
+    "compareAtPrice": 20,
+    "packSize": 1,
+    "subtitle": "Nude",
+    "images": [],
+    "description": "",
+    "id": "ribbed-nude-ribbed-hairband",
+    "available": false,
+    "category": "ribbed",
+    "color": "Nude",
+    "styles": {
+      "twisted": {
+        "stock": 0,
+        "available": false
+      },
+      "flat": {
+        "stock": 0,
+        "available": false
+      }
+    },
+    "price": 14,
+    "image": "images/ribbed-placeholder.svg",
+    "stock": 0,
+    "name": "Nude Ribbed Hairband",
+    "imageKey": "ribbed-nude-ribbed-hairband"
+  },
+  {
+    "category": "sets",
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "wholesale": {
+      "minQty": 1,
+      "tiers": [],
+      "enabled": false
+    },
+    "image": "images/placeholder-set.svg",
+    "stock": 0,
+    "compareAtPrice": 200,
+    "featuredOrder": 99,
+    "featuredColor": "Black & White",
+    "price": 170,
+    "images": [],
+    "color": "",
+    "id": "sets-black-cheetah-set",
+    "description": "",
+    "featuredVariantId": "black-and-white",
+    "name": "Black Cheetah Set",
+    "variants": [
+      {
+        "sizes": {
+          "M": {
+            "stock": 1,
+            "available": true
+          },
+          "S": {
+            "available": true,
+            "stock": 1
+          },
+          "L": {
+            "available": true,
+            "stock": 1
+          }
+        },
+        "id": "black-and-white",
+        "image": "",
+        "color": "Black & White",
+        "hex": "#d9d9d9",
+        "available": true,
+        "images": []
+      }
+    ],
+    "available": true,
+    "subtitle": "",
+    "packSize": 1,
+    "imageKey": "sets-black-cheetah-set",
+    "twistedImage": ""
+  },
+  {
+    "subtitle": "Red & White",
+    "available": true,
+    "hex": "#d91717",
+    "id": "ribbed-red-39560",
+    "name": "Berry Milk",
+    "featuredOrder": 99,
+    "color": "Red",
+    "styles": {
+      "twisted": {
+        "stock": 0,
+        "available": false
+      },
+      "flat": {
+        "stock": 5,
+        "available": true
+      }
+    },
+    "compareAtPrice": null,
+    "price": 20,
+    "description": "",
+    "image": "images/ribbed-placeholder.svg",
+    "stock": 5,
+    "category": "ribbed",
+    "twistedImage": "",
+    "imageKey": "ribbed-red-39560",
+    "images": []
+  },
+  {
+    "category": "ribbed",
+    "description": "",
+    "image": "images/ribbed-placeholder.svg",
+    "stock": 0,
+    "id": "ribbed-cocoa-68963",
+    "price": 20,
+    "available": false,
+    "styles": {
+      "flat": {
+        "available": false,
+        "stock": 0
+      },
+      "twisted": {
+        "available": false,
+        "stock": 0
+      }
+    },
+    "color": "Cocoa",
+    "hex": "#562206",
+    "featuredOrder": 99,
+    "name": "Cocoa Milk",
+    "subtitle": "Cocoa & White",
+    "compareAtPrice": null,
+    "twistedImage": "",
+    "imageKey": "ribbed-cocoa-68963",
+    "images": []
+  },
+  {
+    "styles": {
+      "twisted": {
+        "available": true,
+        "stock": 10
+      },
+      "flat": {
+        "available": true,
+        "stock": 100
+      }
+    },
+    "name": "Lilac Ribbed Hairband",
+    "featuredOrder": 99,
+    "hex": "#efd4f2",
+    "id": "ribbed-lilac-69596",
+    "subtitle": "Lilac",
+    "available": true,
+    "price": 20,
+    "description": "",
+    "category": "ribbed",
+    "color": "Lilac",
+    "twistedImage": "images/rtnavy.jpg",
+    "stock": 100,
+    "image": "images/ribbed-placeholder.svg",
+    "compareAtPrice": null,
+    "imageKey": "ribbed-lilac-69596",
+    "images": []
+  },
+  {
+    "price": 14,
+    "twistedImage": "images/rtnoir.jpg",
+    "color": "Baby Blue",
+    "name": "Baby Blue Ribbed Hairband",
+    "id": "ribbed-baby-blue-25734",
+    "available": false,
+    "styles": {
+      "flat": {
+        "stock": 0,
+        "available": false
+      },
+      "twisted": {
+        "available": false,
+        "stock": 2
+      }
+    },
+    "compareAtPrice": 20,
+    "image": "images/ribbed-placeholder.svg",
+    "stock": 0,
+    "subtitle": "Baby Blue",
+    "featuredOrder": 99,
+    "description": "",
+    "category": "ribbed",
+    "hex": "#8fe4f5",
+    "imageKey": "ribbed-baby-blue-25734",
+    "images": []
+  },
+  {
+    "id": "eyelet-hairbands-black-eyelet-hairband",
+    "color": "",
+    "featuredVariantId": "black",
+    "compareAtPrice": null,
+    "price": 30,
+    "category": "eyelet-hairbands",
+    "stock": 0,
+    "image": "images/placeholder-ribbed-print.svg",
+    "images": [],
+    "available": true,
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "name": "Black Eyelet Hairband",
+    "packSize": 1,
+    "subtitle": "",
+    "featuredOrder": 99,
+    "wholesale": {
+      "tiers": [],
+      "enabled": false,
+      "minQty": 1
+    },
+    "description": "",
+    "featuredColor": "Black",
+    "variants": [
+      {
+        "hex": "#050505",
+        "available": true,
+        "images": [],
+        "id": "black",
+        "sizes": {},
+        "image": "",
+        "color": "Black",
+        "stock": 0
+      }
+    ],
+    "imageKey": "eyelet-hairbands-black-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "id": "eyelet-hairbands-brown-eyelet-hairband",
+    "fulfilment": {
+      "date": "",
+      "type": "standard"
+    },
+    "featuredColor": "Dark Brown",
+    "name": "Brown Eyelet Hairband",
+    "featuredVariantId": "dark-brown",
+    "featuredOrder": 99,
+    "wholesale": {
+      "enabled": false,
+      "tiers": [],
+      "minQty": 1
+    },
+    "category": "eyelet-hairbands",
+    "images": [],
+    "price": 30,
+    "available": true,
+    "subtitle": "",
+    "packSize": 1,
+    "color": "",
+    "description": "",
+    "variants": [
+      {
+        "image": "",
+        "stock": 0,
+        "id": "dark-brown",
+        "color": "Dark Brown",
+        "sizes": {},
+        "available": true,
+        "images": [],
+        "hex": "#4b3002"
+      }
+    ],
+    "compareAtPrice": null,
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "imageKey": "eyelet-hairbands-brown-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "description": "",
+    "variants": [
+      {
+        "id": "lilac",
+        "sizes": {},
+        "hex": "#e3c9f8",
+        "stock": 2,
+        "image": "",
+        "color": "Lilac",
+        "images": [],
+        "available": true
+      }
+    ],
+    "available": true,
+    "subtitle": "",
+    "packSize": 1,
+    "stock": 0,
+    "image": "images/placeholder-ribbed-print.svg",
+    "featuredColor": "Lilac",
+    "category": "eyelet-hairbands",
+    "wholesale": {
+      "tiers": [],
+      "enabled": false,
+      "minQty": 1
+    },
+    "color": "",
+    "id": "eyelet-hairbands-lilac-eyelet-hairand",
+    "compareAtPrice": null,
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "price": 30,
+    "name": "Lilac Eyelet Hairand",
+    "images": [],
+    "featuredVariantId": "lilac",
+    "featuredOrder": 99,
+    "imageKey": "eyelet-hairbands-lilac-eyelet-hairand",
+    "twistedImage": ""
+  },
+  {
+    "id": "eyelet-hairbands-white-eyelet-hairband",
+    "featuredColor": "White",
+    "available": true,
+    "color": "",
+    "description": "",
+    "fulfilment": {
+      "date": "",
+      "type": "standard"
+    },
+    "price": 30,
+    "category": "eyelet-hairbands",
+    "featuredVariantId": "white",
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "name": "White Eyelet Hairband",
+    "featuredOrder": 99,
+    "subtitle": "Smooth",
+    "packSize": 1,
+    "images": [],
+    "wholesale": {
+      "minQty": 1,
+      "enabled": false,
+      "tiers": []
+    },
+    "compareAtPrice": null,
+    "variants": [
+      {
+        "images": [],
+        "id": "white",
+        "image": "",
+        "stock": 0,
+        "color": "White",
+        "sizes": {},
+        "hex": "#ffffff",
+        "available": true
+      }
+    ],
+    "imageKey": "eyelet-hairbands-white-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "color": "",
+    "id": "eyelet-hairbands-white-eyelet-hairband-6147",
+    "featuredColor": "White",
+    "price": 30,
+    "description": "",
+    "variants": [
+      {
+        "color": "White",
+        "stock": 4,
+        "image": "",
+        "sizes": {},
+        "hex": "#fcfcfc",
+        "available": true,
+        "id": "white",
+        "images": []
+      }
+    ],
+    "compareAtPrice": null,
+    "stock": 0,
+    "image": "images/placeholder-ribbed-print.svg",
+    "featuredVariantId": "white",
+    "images": [],
+    "subtitle": "Ribbed",
+    "packSize": 1,
+    "featuredOrder": 99,
+    "wholesale": {
+      "minQty": 1,
+      "enabled": false,
+      "tiers": []
+    },
+    "name": "White Eyelet Hairband Ribbed",
+    "available": true,
+    "category": "eyelet-hairbands",
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "imageKey": "eyelet-hairbands-white-eyelet-hairband-6147",
+    "twistedImage": ""
+  },
+  {
+    "category": "eyelet-hairbands",
+    "description": "",
+    "available": true,
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "id": "eyelet-hairbands-flamingo-eyelet",
+    "images": [],
+    "name": "Flamingo Eyelet Hairband",
+    "compareAtPrice": null,
+    "color": "",
+    "featuredVariantId": "flamingo",
+    "price": 30,
+    "featuredColor": "Flamingo",
+    "variants": [
+      {
+        "available": true,
+        "id": "flamingo",
+        "hex": "#ff427b",
+        "sizes": {},
+        "stock": 2,
+        "color": "Flamingo",
+        "image": "",
+        "images": []
+      }
+    ],
+    "stock": 0,
+    "image": "images/placeholder-ribbed-print.svg",
+    "featuredOrder": 99,
+    "wholesale": {
+      "enabled": false,
+      "tiers": [],
+      "minQty": 1
+    },
+    "packSize": 1,
+    "subtitle": "",
+    "imageKey": "eyelet-hairbands-flamingo-eyelet",
+    "twistedImage": ""
+  },
+  {
+    "color": "",
+    "id": "eyelet-hairbands-purple-eyelet-hairband",
+    "category": "eyelet-hairbands",
+    "price": 30,
+    "featuredVariantId": "purple",
+    "stock": 0,
+    "image": "images/placeholder-ribbed-print.svg",
+    "available": true,
+    "name": "Purple Eyelet Hairband",
+    "featuredOrder": 99,
+    "variants": [
+      {
+        "sizes": {},
+        "image": "",
+        "stock": 2,
+        "color": "Purple",
+        "hex": "#470255",
+        "images": [],
+        "available": true,
+        "id": "purple"
+      }
+    ],
+    "wholesale": {
+      "enabled": false,
+      "minQty": 1,
+      "tiers": []
+    },
+    "compareAtPrice": null,
+    "images": [],
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "featuredColor": "Purple",
+    "subtitle": "",
+    "packSize": 1,
+    "description": "",
+    "imageKey": "eyelet-hairbands-purple-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "description": "",
+    "name": "Emerald Green Eyelet Hairband",
+    "images": [],
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "wholesale": {
+      "tiers": [],
+      "enabled": false,
+      "minQty": 1
+    },
+    "price": 30,
+    "color": "",
+    "category": "eyelet-hairbands",
+    "featuredColor": "Emerald Green",
+    "compareAtPrice": null,
+    "subtitle": "",
+    "packSize": 1,
+    "available": true,
+    "variants": [
+      {
+        "available": true,
+        "image": "",
+        "stock": 2,
+        "color": "Emerald Green",
+        "images": [],
+        "sizes": {},
+        "hex": "#105403",
+        "id": "emerald-green"
+      }
+    ],
+    "featuredVariantId": "emerald-green",
+    "featuredOrder": 99,
+    "id": "eyelet-hairbands-emerald-green-eyelet-hairband",
+    "imageKey": "eyelet-hairbands-emerald-green-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "price": 30,
+    "variants": [
+      {
+        "available": true,
+        "id": "yellow",
+        "image": "",
+        "color": "Yellow",
+        "stock": 2,
+        "sizes": {},
+        "images": [],
+        "hex": "#fcff38"
+      }
+    ],
+    "featuredVariantId": "yellow",
+    "description": "",
+    "wholesale": {
+      "minQty": 1,
+      "enabled": false,
+      "tiers": []
+    },
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "color": "",
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "packSize": 1,
+    "subtitle": "",
+    "images": [],
+    "compareAtPrice": null,
+    "name": "Yellow Eyelet Hairband",
+    "category": "eyelet-hairbands",
+    "featuredColor": "Yellow",
+    "featuredOrder": 99,
+    "id": "eyelet-hairbands-yellow-eyelet-hairband",
+    "available": true,
+    "imageKey": "eyelet-hairbands-yellow-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "featuredColor": "Caramel",
+    "id": "eyelet-hairbands-caramel-eyelet-hairband",
+    "subtitle": "",
+    "packSize": 1,
+    "available": true,
+    "featuredVariantId": "caramel",
+    "variants": [
+      {
+        "available": true,
+        "color": "Caramel",
+        "image": "",
+        "stock": 2,
+        "id": "caramel",
+        "sizes": {},
+        "hex": "#cb9501",
+        "images": []
+      }
+    ],
+    "featuredOrder": 99,
+    "name": "Caramel Eyelet Hairband",
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "images": [],
+    "color": "",
+    "wholesale": {
+      "tiers": [],
+      "enabled": false,
+      "minQty": 1
+    },
+    "compareAtPrice": null,
+    "price": 30,
+    "description": "",
+    "category": "eyelet-hairbands",
+    "imageKey": "eyelet-hairbands-caramel-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "featuredOrder": 99,
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "compareAtPrice": null,
+    "category": "eyelet-hairbands",
+    "available": true,
+    "featuredColor": "Orange",
+    "wholesale": {
+      "enabled": false,
+      "minQty": 1,
+      "tiers": []
+    },
+    "id": "eyelet-hairbands-orange-eyelet-hairband",
+    "packSize": 1,
+    "subtitle": "",
+    "name": "Orange Eyelet Hairband",
+    "images": [],
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "price": 30,
+    "description": "",
+    "variants": [
+      {
+        "image": "",
+        "color": "Orange",
+        "stock": 2,
+        "sizes": {},
+        "available": true,
+        "hex": "#e9832f",
+        "id": "orange",
+        "images": []
+      }
+    ],
+    "color": "",
+    "featuredVariantId": "orange",
+    "imageKey": "eyelet-hairbands-orange-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "featuredVariantId": "hot-pink",
+    "wholesale": {
+      "enabled": false,
+      "tiers": [],
+      "minQty": 1
+    },
+    "color": "",
+    "id": "eyelet-hairbands-hot-pink-eyelet-hairband",
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "subtitle": "",
+    "packSize": 1,
+    "price": 30,
+    "variants": [
+      {
+        "id": "hot-pink",
+        "hex": "#ff1a75",
+        "sizes": {},
+        "images": [],
+        "image": "",
+        "stock": 2,
+        "color": "Hot Pink",
+        "available": true
+      }
+    ],
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "images": [],
+    "compareAtPrice": null,
+    "description": "",
+    "featuredOrder": 99,
+    "name": "Hot Pink Eyelet Hairband",
+    "available": true,
+    "category": "eyelet-hairbands",
+    "featuredColor": "Hot Pink",
+    "imageKey": "eyelet-hairbands-hot-pink-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "packSize": 1,
+    "subtitle": "",
+    "id": "eyelet-hairbands-burgundy-eyelet-hairband",
+    "images": [],
+    "compareAtPrice": null,
+    "available": true,
+    "description": "",
+    "variants": [
+      {
+        "sizes": {},
+        "hex": "#720303",
+        "stock": 2,
+        "color": "Burgundy",
+        "image": "",
+        "available": true,
+        "images": [],
+        "id": "burgundy"
+      }
+    ],
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "featuredColor": "Burgundy",
+    "name": "Burgundy Eyelet Hairband",
+    "wholesale": {
+      "enabled": false,
+      "minQty": 1,
+      "tiers": []
+    },
+    "price": 30,
+    "featuredOrder": 99,
+    "category": "eyelet-hairbands",
+    "color": "",
+    "featuredVariantId": "burgundy",
+    "imageKey": "eyelet-hairbands-burgundy-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "description": "",
+    "id": "eyelet-hairbands-dusty-mauve-eyelet-hairband",
+    "available": true,
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "packSize": 1,
+    "subtitle": "",
+    "price": 30,
+    "variants": [
+      {
+        "images": [],
+        "id": "dusty-mauve",
+        "hex": "#a07ea5",
+        "available": true,
+        "sizes": {},
+        "color": "Dusty Mauve",
+        "image": "",
+        "stock": 2
+      }
+    ],
+    "compareAtPrice": null,
+    "images": [],
+    "color": "",
+    "featuredOrder": 99,
+    "name": "Dusty Mauve Eyelet Hairband",
+    "featuredVariantId": "dusty-mauve",
+    "fulfilment": {
+      "date": "",
+      "type": "standard"
+    },
+    "featuredColor": "Dusty Mauve",
+    "wholesale": {
+      "minQty": 1,
+      "tiers": [],
+      "enabled": false
+    },
+    "category": "eyelet-hairbands",
+    "imageKey": "eyelet-hairbands-dusty-mauve-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "fulfilment": {
+      "date": "",
+      "type": "standard"
+    },
+    "name": "Burgundy Eyelet Hairband Smooth",
+    "category": "eyelet-hairbands",
+    "wholesale": {
+      "minQty": 1,
+      "tiers": [],
+      "enabled": false
+    },
+    "id": "eyelet-hairbands-burgundy-eyelet-hairband-smooth",
+    "compareAtPrice": null,
+    "images": [],
+    "description": "",
+    "featuredVariantId": "burgundy",
+    "variants": [
+      {
+        "available": true,
+        "id": "burgundy",
+        "sizes": {},
+        "stock": 3,
+        "color": "Burgundy",
+        "image": "",
+        "images": [],
+        "hex": "#710909"
+      }
+    ],
+    "featuredOrder": 99,
+    "stock": 0,
+    "image": "images/placeholder-ribbed-print.svg",
+    "available": true,
+    "price": 30,
+    "featuredColor": "Burgundy",
+    "color": "",
+    "subtitle": "Smooth",
+    "packSize": 1,
+    "imageKey": "eyelet-hairbands-burgundy-eyelet-hairband-smooth",
+    "twistedImage": ""
+  },
+  {
+    "subtitle": "Smooth",
+    "packSize": 1,
+    "featuredOrder": 99,
+    "color": "",
+    "images": [],
+    "compareAtPrice": null,
+    "description": "",
+    "price": 30,
+    "available": true,
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "id": "eyelet-hairbands-chocolate-brown-eyelet-hairband",
+    "variants": [
+      {
+        "hex": "#704633",
+        "images": [],
+        "available": true,
+        "sizes": {},
+        "id": "chocolate-brown",
+        "image": "",
+        "color": "Chocolate Brown",
+        "stock": 3
+      }
+    ],
+    "name": "Chocolate Brown Eyelet Hairband",
+    "featuredColor": "Chocolate Brown",
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "featuredVariantId": "chocolate-brown",
+    "wholesale": {
+      "minQty": 1,
+      "enabled": false,
+      "tiers": []
+    },
+    "category": "eyelet-hairbands",
+    "imageKey": "eyelet-hairbands-chocolate-brown-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "variants": [
+      {
+        "available": true,
+        "id": "blueblack",
+        "hex": "#22133f",
+        "images": [],
+        "sizes": {},
+        "color": "Blueblack",
+        "stock": 2,
+        "image": ""
+      }
+    ],
+    "wholesale": {
+      "minQty": 1,
+      "tiers": [],
+      "enabled": false
+    },
+    "featuredVariantId": "blueblack",
+    "description": "",
+    "name": "Blueblack Eyelet Hairband",
+    "packSize": 1,
+    "subtitle": "",
+    "color": "",
+    "price": 30,
+    "category": "eyelet-hairbands",
+    "featuredColor": "Blueblack",
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "featuredOrder": 99,
+    "fulfilment": {
+      "date": "",
+      "type": "standard"
+    },
+    "id": "eyelet-hairbands-blueblack-eyelet-hairband",
+    "images": [],
+    "available": true,
+    "compareAtPrice": null,
+    "imageKey": "eyelet-hairbands-blueblack-eyelet-hairband",
+    "twistedImage": ""
+  },
+  {
+    "packSize": 1,
+    "subtitle": "Smooth",
+    "available": true,
+    "images": [],
+    "image": "images/placeholder-ribbed-print.svg",
+    "stock": 0,
+    "description": "",
+    "variants": [
+      {
+        "hex": "#62c6da",
+        "sizes": {},
+        "stock": 3,
+        "color": "Babyblue",
+        "image": "",
+        "id": "babyblue",
+        "available": true,
+        "images": []
+      }
+    ],
+    "price": 30,
+    "color": "",
+    "featuredVariantId": "babyblue",
+    "name": "Babyblue Eyelet Hairband",
+    "featuredOrder": 99,
+    "compareAtPrice": null,
+    "fulfilment": {
+      "date": "",
+      "type": "standard"
+    },
+    "id": "eyelet-hairbands-babyblue-eyelet-hairband",
+    "wholesale": {
+      "enabled": false,
+      "minQty": 1,
+      "tiers": []
+    },
+    "featuredColor": "Babyblue",
+    "category": "eyelet-hairbands",
+    "imageKey": "eyelet-hairbands-babyblue-eyelet-hairband",
+    "twistedImage": ""
+  }
 ];
-
 window.BF_CATALOG_DEFAULTS = BF_CATALOG_DEFAULTS;
+
 window.BF_CATEGORY_DEFAULTS = [
-  {id:'smooth',name:'Smooth',eyebrow:'Hairbands',description:'Flat and Twisted smooth hairbands.',image:'images/flat.jpg',sortOrder:1,visible:true,system:true,url:'smooth.html'},
-  {id:'ribbed',name:'Ribbed',eyebrow:'Hairbands',description:'Ribbed hairbands in colours, prints, Flat and Twisted styles.',image:'images/IMG_3249.jpeg',sortOrder:2,visible:true,system:true,url:'ribbed.html'},
-  {id:'tops',name:'Tops',eyebrow:'Basics',description:'Band Factory everyday tops.',image:'images/second-skin-tee.jpg',sortOrder:3,visible:true,system:true,url:'tops.html'},
-  {id:'sets',name:'Sets',eyebrow:'Basics',description:'Coordinated Band Factory sets.',image:'images/second-skin-long-sleeve.jpg',sortOrder:4,visible:true,system:true,url:'sets.html'}
+  {
+    "visible": true,
+    "url": "smooth.html",
+    "id": "smooth",
+    "description": "Flat and Twisted smooth hairbands.",
+    "image": "images/flat.jpg",
+    "sortOrder": 1,
+    "name": "Smooth",
+    "eyebrow": "Hairbands",
+    "system": true
+  },
+  {
+    "eyebrow": "Hairbands",
+    "description": "Ribbed hairbands in colours, prints, Flat and Twisted styles.",
+    "id": "ribbed",
+    "name": "Ribbed",
+    "url": "ribbed.html",
+    "visible": true,
+    "sortOrder": 2,
+    "image": "images/IMG_3249.jpeg",
+    "system": true
+  },
+  {
+    "eyebrow": "Basics",
+    "id": "tops",
+    "sortOrder": 3,
+    "name": "Tops",
+    "image": "images/second-skin-tee.jpg",
+    "url": "tops.html",
+    "visible": true,
+    "description": "Band Factory everyday tops.",
+    "system": true
+  },
+  {
+    "visible": true,
+    "name": "Sets",
+    "image": "images/second-skin-long-sleeve.jpg",
+    "description": "Coordinated Band Factory sets.",
+    "url": "sets.html",
+    "id": "sets",
+    "sortOrder": 4,
+    "eyebrow": "Basics",
+    "system": true
+  },
+  {
+    "name": "Buttoms",
+    "description": "",
+    "image": "images/placeholder-fashion.svg",
+    "eyebrow": "Collection",
+    "id": "buttoms",
+    "system": false,
+    "visible": true,
+    "sortOrder": 5
+  },
+  {
+    "eyebrow": "Collection",
+    "name": "Eyelet Hairbands",
+    "visible": true,
+    "image": "images/placeholder-ribbed-print.svg",
+    "id": "eyelet-hairbands",
+    "description": "",
+    "sortOrder": 6,
+    "system": false
+  }
 ];
 
 // Pre-order apparel always exposes the full standard size range.
@@ -41,6 +3063,27 @@ function bfNormaliseVariant(v,index=0){
 }
 function bfVariantSource(item){return Array.isArray(item?.variants)?item.variants.map(bfNormaliseVariant).filter(Boolean):[];}
 
+function bfIsCloudinaryAsset(value){return typeof value==='string'&&/res\.cloudinary\.com/i.test(value);}
+function bfCategoryPlaceholder(category){
+  return ({ribbed:'images/ribbed-placeholder.svg',tops:'images/placeholder-top.svg',sets:'images/placeholder-set.svg',buttoms:'images/placeholder-fashion.svg','eyelet-hairbands':'images/placeholder-ribbed-print.svg',smooth:'images/placeholder-product.svg'})[category]||'images/placeholder-product.svg';
+}
+function bfLocalProductImage(item){
+  const mapped=window.BF_IMAGE?.(item?.imageKey||item?.id,bfCategoryPlaceholder(item?.category));
+  return mapped||bfCategoryPlaceholder(item?.category);
+}
+function bfSanitiseCatalogItem(item){
+  const fallback=bfLocalProductImage(item);
+  if(!item.image||bfIsCloudinaryAsset(item.image))item.image=fallback;
+  item.images=(Array.isArray(item.images)?item.images:[]).filter(url=>url&&!bfIsCloudinaryAsset(url));
+  if(bfIsCloudinaryAsset(item.twistedImage))item.twistedImage='';
+  if(Array.isArray(item.variants))item.variants=item.variants.map(v=>({...v,image:bfIsCloudinaryAsset(v?.image)?'':(v?.image||''),images:(Array.isArray(v?.images)?v.images:[]).filter(url=>url&&!bfIsCloudinaryAsset(url))}));
+  return item;
+}
+function bfSanitiseCategory(category){
+  if(!category.image||bfIsCloudinaryAsset(category.image))category.image=bfCategoryPlaceholder(category.id);
+  return category;
+}
+
 window.BFCatalog = {
   async load(){
     let saved={};
@@ -57,6 +3100,7 @@ window.BFCatalog = {
       if(item.id==='second-set'){ item.name='Second Skin Set'; item.category='sets'; item.subtitle='White set + hairband'; item.description='A clean white coordinated set with a fitted long sleeve top, matching bottoms and a matching hairband. The set includes everything shown in the product image except the socks.'; }
     }
     for(const x of (saved.items||[])) if(!items.some(i=>i.id===x.id)) items.push(x);
+    items.forEach(bfSanitiseCatalogItem);
     for(const item of items.filter(x=>x.category==='ribbed')){
       const legacy={stock:Number(item.stock??0),available:item.available!==false};
       item.styles=item.styles||{};
@@ -174,8 +3218,9 @@ window.BFCatalog = {
   async loadCategories(){
     let saved={};try{saved=await BFStore.getDoc('products/categories',{});}catch(e){console.warn(e)}
     const byId=Object.fromEntries((saved.items||[]).map(x=>[x.id,x]));
-    const items=(window.BF_CATEGORY_DEFAULTS||[]).map(x=>({...x,...(byId[x.id]||{}),id:x.id,system:true}));
+    const items=(window.BF_CATEGORY_DEFAULTS||[]).map(x=>({...x,...(byId[x.id]||{}),id:x.id,system:x.system===true}));
     for(const x of (saved.items||[]))if(!items.some(i=>i.id===x.id))items.push(x);
+    items.forEach(bfSanitiseCategory);
     return items.filter(x=>x.deleted!==true).sort((a,b)=>Number(a.sortOrder||99)-Number(b.sortOrder||99)||String(a.name||'').localeCompare(String(b.name||'')));
   },
   categoryUrl(category){return category?.url||`collection.html?category=${encodeURIComponent(category?.id||'')}`;},

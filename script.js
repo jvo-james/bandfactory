@@ -18,6 +18,8 @@
   }catch(error){console.warn('[Band Factory] Attribution could not be saved.',error)}
 })();
 
+function bfLocalSmoothAsset(value){return typeof value==='string'&&/res\.cloudinary\.com/i.test(value)?'':(value||'');}
+
 const BF = {
   products: {
     smooth: { id:'smooth', name:'Smooth Hairband', price:10,
@@ -25,21 +27,338 @@ const BF = {
       image:'images/hero.webp' }
   },
   colors: [
-    ['Pink','#FF4A8D'],['Black','#141414'],['White','#F7F4EF'],['Gray','#8C8C8C'],['Ash','#B8ADA7'],['Red','#FF0000'],
-    ['Blue Black','#18202B'],['Ocean Blue','#0177BF'],['Baby Blue','#ADCFE4'],['Royal Blue','#2852AF'],['Nude','#CAA38F'],
-    ['Light Brown','#A9846E'],['Mint','#A9CFBD'],['Mustard','#C89E3C'],['Dark Brown','#56392F'],['Chocolate Brown','#714B3D'],
-    ['Army Green','#68705B'],['Peach','#F97272'],['Burgundy','#48020C'],['Teal Blue','#017F7C']
-  ],
+    [
+        "Pink",
+        "#FF4A8D"
+    ],
+    [
+        "Black",
+        "#141414"
+    ],
+    [
+        "White",
+        "#F7F4EF"
+    ],
+    [
+        "Gray",
+        "#8C8C8C"
+    ],
+    [
+        "Ash",
+        "#B8ADA7"
+    ],
+    [
+        "Red",
+        "#FF0000"
+    ],
+    [
+        "Blue Black",
+        "#18202B"
+    ],
+    [
+        "Baby Blue",
+        "#ADCFE4"
+    ],
+    [
+        "Royal Blue",
+        "#2852AF"
+    ],
+    [
+        "Nude",
+        "#CAA38F"
+    ],
+    [
+        "Mint",
+        "#A9CFBD"
+    ],
+    [
+        "Mustard",
+        "#C89E3C"
+    ],
+    [
+        "Dark Brown",
+        "#56392F"
+    ],
+    [
+        "Chocolate Brown",
+        "#714B3D"
+    ],
+    [
+        "Army Green",
+        "#68705B"
+    ],
+    [
+        "Peach",
+        "#F97272"
+    ],
+    [
+        "Burgundy",
+        "#48020C"
+    ],
+    [
+        "Teal Blue",
+        "#017F7C"
+    ],
+    [
+        "Ivory",
+        "#ebdccc"
+    ],
+    [
+        "Orange",
+        "#f97123"
+    ],
+    [
+        "Off White",
+        "#e9e1db"
+    ],
+    [
+        "Baby Pink",
+        "#efc0c7"
+    ],
+    [
+        "Chatreuse",
+        "#c2c834"
+    ],
+    [
+        "Purple",
+        "#59306d"
+    ],
+    [
+        "Pistachio",
+        "#baba99"
+    ],
+    [
+        "Green",
+        "#10894f"
+    ],
+    [
+        "Mocha",
+        "#b09387"
+    ],
+    [
+        "Emerald Green",
+        "#013827"
+    ],
+    [
+        "Lilac",
+        "#ab8bcc"
+    ]
+],
+  smoothPalette: [
+    {
+        "name": "Pink",
+        "twistedImage": "",
+        "hex": "#FF4A8D",
+        "flatImage": "",
+        "image": ""
+    },
+    {
+        "name": "Black",
+        "image": "",
+        "twistedImage": "",
+        "flatImage": "",
+        "hex": "#141414"
+    },
+    {
+        "image": "",
+        "name": "White",
+        "twistedImage": "",
+        "hex": "#F7F4EF",
+        "flatImage": ""
+    },
+    {
+        "name": "Gray",
+        "twistedImage": "",
+        "flatImage": "",
+        "hex": "#8C8C8C",
+        "image": ""
+    },
+    {
+        "hex": "#B8ADA7",
+        "name": "Ash",
+        "image": "",
+        "twistedImage": "",
+        "flatImage": ""
+    },
+    {
+        "flatImage": "",
+        "twistedImage": "",
+        "hex": "#FF0000",
+        "name": "Red",
+        "image": ""
+    },
+    {
+        "name": "Blue Black",
+        "twistedImage": "",
+        "flatImage": "",
+        "hex": "#18202B",
+        "image": ""
+    },
+    {
+        "image": "",
+        "flatImage": "",
+        "name": "Baby Blue",
+        "twistedImage": "",
+        "hex": "#ADCFE4"
+    },
+    {
+        "name": "Royal Blue",
+        "flatImage": "",
+        "hex": "#2852AF",
+        "image": "",
+        "twistedImage": ""
+    },
+    {
+        "image": "",
+        "twistedImage": "",
+        "name": "Nude",
+        "hex": "#CAA38F",
+        "flatImage": ""
+    },
+    {
+        "flatImage": "",
+        "hex": "#A9CFBD",
+        "image": "",
+        "twistedImage": "",
+        "name": "Mint"
+    },
+    {
+        "name": "Mustard",
+        "twistedImage": "",
+        "flatImage": "",
+        "hex": "#C89E3C",
+        "image": ""
+    },
+    {
+        "name": "Dark Brown",
+        "image": "",
+        "twistedImage": "",
+        "flatImage": "",
+        "hex": "#56392F"
+    },
+    {
+        "flatImage": "",
+        "name": "Chocolate Brown",
+        "hex": "#714B3D",
+        "image": "",
+        "twistedImage": ""
+    },
+    {
+        "name": "Army Green",
+        "image": "",
+        "flatImage": "",
+        "hex": "#68705B",
+        "twistedImage": ""
+    },
+    {
+        "name": "Peach",
+        "image": "",
+        "twistedImage": "",
+        "hex": "#F97272",
+        "flatImage": ""
+    },
+    {
+        "hex": "#48020C",
+        "flatImage": "",
+        "twistedImage": "",
+        "image": "",
+        "name": "Burgundy"
+    },
+    {
+        "hex": "#017F7C",
+        "name": "Teal Blue",
+        "twistedImage": "",
+        "flatImage": "",
+        "image": ""
+    },
+    {
+        "twistedImage": "",
+        "image": "",
+        "name": "Ivory",
+        "flatImage": "",
+        "hex": "#ebdccc"
+    },
+    {
+        "twistedImage": "",
+        "image": "",
+        "hex": "#f97123",
+        "flatImage": "",
+        "name": "Orange"
+    },
+    {
+        "twistedImage": "",
+        "flatImage": "",
+        "name": "Off White",
+        "hex": "#e9e1db",
+        "image": ""
+    },
+    {
+        "name": "Baby Pink",
+        "flatImage": "",
+        "twistedImage": "",
+        "hex": "#efc0c7",
+        "image": ""
+    },
+    {
+        "hex": "#c2c834",
+        "image": "",
+        "flatImage": "",
+        "twistedImage": "",
+        "name": "Chatreuse"
+    },
+    {
+        "image": "",
+        "twistedImage": "",
+        "flatImage": "",
+        "name": "Purple",
+        "hex": "#59306d"
+    },
+    {
+        "hex": "#baba99",
+        "flatImage": "",
+        "twistedImage": "",
+        "name": "Pistachio",
+        "image": ""
+    },
+    {
+        "name": "Green",
+        "image": "",
+        "twistedImage": "",
+        "flatImage": "",
+        "hex": "#10894f"
+    },
+    {
+        "flatImage": "",
+        "image": "",
+        "twistedImage": "",
+        "name": "Mocha",
+        "hex": "#b09387"
+    },
+    {
+        "image": "",
+        "flatImage": "",
+        "twistedImage": "",
+        "name": "Emerald Green",
+        "hex": "#013827"
+    },
+    {
+        "twistedImage": "",
+        "image": "",
+        "flatImage": "",
+        "name": "Lilac",
+        "hex": "#ab8bcc"
+    }
+],
 
   // Product photography is centralized in images.js.
-  imageForColor(name){ const custom=(this.smoothPalette||[]).find(x=>x.name===name);return custom?.flatImage||custom?.image||window.BF_IMAGES?.smoothFlat?.[name]||this.products.smooth.image; },
+  imageForColor(name){ const custom=(this.smoothPalette||[]).find(x=>x.name===name);return custom?.flatImage||custom?.image||window.BF_IMAGES?.smoothFlat?.[name]||'images/placeholder-product.svg'; },
 
 imageForProduct(style='flat', name='Pink', material='smooth') {
     if(material==='ribbed') return window.BF_IMAGES?.catalog?.['ribbed-'+String(name).toLowerCase().replace(/ /g,'-')] || 'images/ribbed-placeholder.svg';
     const map=style==='twisted'?window.BF_IMAGES?.smoothTwisted:window.BF_IMAGES?.smoothFlat;
     const custom=(this.smoothPalette||[]).find(x=>x.name===name);
     const customImage=style==='twisted'?(custom?.twistedImage||custom?.image):(custom?.flatImage||custom?.image);
-    return customImage || map?.[name] || (style==='twisted'?'images/twisted-placeholder.svg':this.products.smooth.image);
+    return customImage || map?.[name] || (style==='twisted'?'images/twisted-placeholder.svg':'images/placeholder-product.svg');
   },
 
   variantData(productData={},style='flat',color='Pink'){
@@ -267,7 +586,7 @@ imageForProduct(style='flat', name='Pink', material='smooth') {
     try{const data=await BFStore.getDoc('settings/store',{});this.settings={...this.settings,...data};this.products.smooth.price=Number(this.settings.retailPrice||10);document.dispatchEvent(new CustomEvent('bf:settings',{detail:this.settings}));return this.settings}catch(e){console.warn(e);return this.settings}
   },
   async loadSmoothPalette(){
-    try{const data=await BFStore.getDoc('products/smooth',{});if(Array.isArray(data.palette)&&data.palette.length){this.colors=data.palette.filter(x=>x&&x.deleted!==true&&x.visible!==false&&x.name).map(x=>[String(x.name),x.hex||'#d9d9d9']);this.smoothPalette=data.palette;}return this.colors}catch(e){console.warn(e);return this.colors}
+    try{const data=await BFStore.getDoc('products/smooth',{});if(Array.isArray(data.palette)&&data.palette.length){const palette=data.palette.map(x=>({...x,image:bfLocalSmoothAsset(x.image),flatImage:bfLocalSmoothAsset(x.flatImage),twistedImage:bfLocalSmoothAsset(x.twistedImage)}));this.colors=palette.filter(x=>x&&x.deleted!==true&&x.visible!==false&&x.name).map(x=>[String(x.name),x.hex||'#d9d9d9']);this.smoothPalette=palette;}return this.colors}catch(e){console.warn(e);return this.colors}
   },
   async getApprovedReviews(){try{return await BFStore.listWhere('reviews','status','==','approved')}catch{return[]}},
   async submitReview(data){
