@@ -1,5 +1,5 @@
 /* Band Factory Christmas experience: festive, premium and shop-first. */
-:root{--bf-xmas-green:#153d2b;--bf-xmas-green2:#24583d;--bf-xmas-red:#9e2e3d;--bf-xmas-red2:#6e1f2b;--bf-xmas-gold:#c9a35b;--bf-xmas-cream:#fff8ee;--bf-xmas-ink:#27231e}
+:root{--bf-xmas-green:#A87587;--bf-xmas-green2:#D9789B;--bf-xmas-red:#D9789B;--bf-xmas-red2:#4A2938;--bf-xmas-gold:#D8B77B;--bf-xmas-cream:#FFF2F7;--bf-xmas-ink:#2B2025}
 .bf-christmas-season{position:relative;--bf-season-accent:var(--bf-xmas-green)}
 .bf-christmas-season:not(.admin-body){background-image:linear-gradient(180deg,rgba(250,247,240,.16),transparent 180px)}
 .bf-christmas-banner{position:relative;z-index:40;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap;min-height:42px;padding:9px 16px;overflow:hidden;text-align:center;background:linear-gradient(100deg,#123b2a,#1c5138 48%,#772633);color:#fff8e9;border-bottom:1px solid rgba(201,163,91,.65);box-shadow:0 3px 14px rgba(34,27,19,.12)}
@@ -180,3 +180,210 @@
   .bf-christmas-season .mobile-menu .mobile-menu-head{position:relative!important;top:auto!important;background:transparent!important;box-shadow:none!important;border-color:rgba(237,220,181,.22)!important}
   .bf-christmas-season .mobile-menu .mobile-menu-close{background:transparent!important;color:#fff8ed!important;border-color:rgba(237,220,181,.5)!important}
 }
+
+/* Brand-colour correction: Christmas in Band Factory pink, blush and white. */
+.bf-christmas-season{
+  --bf-xmas-forest:#A87587;
+  --bf-xmas-forest-deep:#4A2938;
+  --bf-xmas-berry:#D9789B;
+  --bf-xmas-gold:#D8B77B;
+  --bf-xmas-paper:#FFF2F7;
+  --bf-xmas-line:rgba(168,117,135,.2);
+  background-color:#FFFEFD;
+  color:#21191D;
+}
+.bf-christmas-season .site-header,
+.bf-christmas-season.home-page .site-header{
+  background:rgba(255,254,253,.97);
+  color:#21191D;
+  border-bottom:1px solid rgba(232,144,174,.3);
+  box-shadow:0 5px 24px rgba(106,55,75,.055);
+}
+.bf-christmas-season .site-header:before{background:linear-gradient(90deg,#FADCE7,#E890AE,#D8B77B,#E890AE,#FADCE7)}
+.bf-christmas-season .brand-with-logo:after{background:linear-gradient(145deg,#E890AE 0 55%,#fff 56%);box-shadow:0 1px 3px rgba(87,42,61,.16)}
+.bf-christmas-season .bf-christmas-banner{
+  background:linear-gradient(100deg,#FFF2F7 0%,#FADCE7 52%,#F4B6CA 100%);
+  color:#4A2938;
+  border-bottom:1px solid rgba(216,183,123,.75);
+  box-shadow:0 3px 15px rgba(168,117,135,.09);
+}
+.bf-christmas-season .bf-christmas-banner:before{opacity:.17;background:repeating-linear-gradient(120deg,transparent 0 18px,rgba(255,255,255,.5) 19px 20px,transparent 21px 42px)}
+.bf-christmas-season .bf-christmas-message{color:#4A2938}
+.bf-christmas-season .bf-christmas-kicker{color:#A87587}
+.bf-christmas-season .bf-christmas-cta{background:#E890AE;border-color:#E890AE;color:#27191F!important}
+.bf-christmas-season .bf-christmas-cta:hover{background:#F4B6CA;color:#27191F!important}
+.bf-christmas-season .bf-christmas-lights{background:radial-gradient(circle at 7px 2px,#fff 0 2px,transparent 3px),radial-gradient(circle at 27px 2px,#E890AE 0 2px,transparent 3px),radial-gradient(circle at 47px 2px,#D8B77B 0 2px,transparent 3px),radial-gradient(circle at 67px 2px,#F4B6CA 0 2px,transparent 3px);background-size:80px 5px}
+.bf-christmas-season .mobile-menu{
+  background:linear-gradient(155deg,#FFFEFD 0%,#FFF2F7 62%,#FADCE7 100%);
+  color:#2B2025;
+  box-shadow:0 0 0 1px rgba(232,144,174,.24);
+}
+.bf-christmas-season .mobile-menu:before{border-color:rgba(168,117,135,.25)}
+.bf-christmas-season .mobile-menu .mobile-menu-head{color:#A87587;border-color:rgba(168,117,135,.24)}
+.bf-christmas-season .mobile-menu .mobile-menu-brand span{color:#8B6A77}
+.bf-christmas-season .mobile-menu .mobile-menu-close{color:#4A2938;border-color:rgba(168,117,135,.45)}
+.bf-christmas-season .mobile-menu a,
+.bf-christmas-season .mobile-menu button[data-open-search]{color:#2B2025;border-bottom-color:rgba(168,117,135,.2)}
+.bf-christmas-season .mobile-menu .shop-nav-dropdown,
+.bf-christmas-season .mobile-menu .wholesale-nav-dropdown{border-bottom-color:rgba(168,117,135,.2)}
+.bf-christmas-season .mobile-menu .shop-dropdown-toggle{color:#A87587;border-color:rgba(168,117,135,.35)}
+.bf-christmas-season .mobile-menu .shop-dropdown-menu a{color:#795565}
+.bf-christmas-season .hero-slider{background:#4A2938;color:#fff}
+.bf-christmas-season .hero-slider .hero-slide:before{background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.2) 0 1px,transparent 3px),radial-gradient(circle at 88% 31%,rgba(244,182,202,.24) 0 2px,transparent 4px),radial-gradient(circle at 68% 74%,rgba(216,183,123,.2) 0 3px,transparent 7px),linear-gradient(110deg,rgba(52,24,38,.78),rgba(89,43,62,.5) 46%,rgba(74,41,56,.16))}
+.bf-christmas-season .hero-slider .hero-shade{background:linear-gradient(0deg,rgba(45,23,34,.56),transparent 78%)}
+.bf-christmas-season.home-page .hero-slide:first-child .hero-shade{background:linear-gradient(90deg,rgba(52,24,38,.75),rgba(89,43,62,.46) 42%,rgba(74,41,56,.12))}
+.bf-christmas-season.home-page .hero-slide:first-child .hero-content:before{border-color:rgba(244,182,202,.4);background:radial-gradient(circle,rgba(244,182,202,.15),transparent 65%)}
+.bf-christmas-season .hero-slider h1{color:#fff}
+.bf-christmas-season .hero-slider h1 em{color:#fff}
+.bf-christmas-season .hero-slider p{color:rgba(255,255,255,.9)}
+.bf-christmas-season .hero-slider .btn.light{background:#F4B6CA;border-color:#F4B6CA;color:#2B2025!important}
+.bf-christmas-season .hero-slider .btn.light:hover{background:#FADCE7;border-color:#FADCE7}
+.bf-christmas-season .hero-slider-controls>button{border-color:rgba(255,255,255,.55);background:rgba(74,41,56,.38);color:#fff}
+.bf-christmas-season .hero-dots button.active{background:#F4B6CA}
+.bf-christmas-season .hero-slider .hero-slide:after{background:radial-gradient(circle at 24% 38%,#E890AE 0 13px,rgba(255,255,255,.9) 14px 15px,transparent 16px),radial-gradient(circle at 24% 38%,rgba(255,255,255,.65) 0 3px,transparent 4px),radial-gradient(circle at 78% 20%,#D8B77B 0 10px,rgba(255,255,255,.8) 11px 12px,transparent 13px),radial-gradient(circle at 78% 20%,rgba(255,255,255,.65) 0 2px,transparent 3px),radial-gradient(circle at 68% 70%,#F4B6CA 0 9px,rgba(255,255,255,.85) 10px 11px,transparent 12px),linear-gradient(180deg,transparent 0 3%,rgba(244,182,202,.75) 3% 3.4%,transparent 3.5% 100%)}
+.bf-christmas-season .bf-category-showcase{background:linear-gradient(180deg,#FFF2F7 0%,#FFFEFD 48%,#FFF8FA 100%)}
+.bf-christmas-season .bf-category-showcase .edit-head .eyebrow{color:#A87587}
+.bf-christmas-season .bf-category-showcase .section-title{color:#30242A}
+.bf-christmas-season .bf-category-showcase .edit-head>p{color:#78656D}
+.bf-christmas-season .home-category-card{background:#4A2938;border-color:rgba(232,144,174,.48);box-shadow:0 10px 24px rgba(106,55,75,.1)}
+.bf-christmas-season .home-category-card:after{background:linear-gradient(180deg,rgba(39,20,29,.02) 15%,rgba(49,24,36,.84) 100%)}
+.bf-christmas-season .home-category-card-copy>span{color:#F4B6CA}
+.bf-christmas-season .home-category-card b{color:#F4B6CA!important}
+.bf-christmas-season .home-category-arrow{border-color:rgba(168,117,135,.35);background:#fff;color:#A87587}
+.bf-christmas-season .home-category-arrow:hover{background:#E890AE;color:#2B2025;border-color:#E890AE}
+.bf-christmas-season .home-category-empty{background:#FFF2F7;color:#604753}
+.bf-christmas-season .bf-home-wholesale{background:#4A2938;color:#fff;border-color:rgba(216,183,123,.5)}
+.bf-christmas-season .bf-home-wholesale:before{border-color:rgba(244,182,202,.32)}
+.bf-christmas-season .bf-home-wholesale:after{border-color:rgba(244,182,202,.28);background:radial-gradient(circle,rgba(244,182,202,.16),transparent 65%)}
+.bf-christmas-season .bf-home-wholesale .ws-image{background-image:linear-gradient(90deg,rgba(74,41,56,.15),rgba(74,41,56,.03)),url("images/wholesale.jpg")}
+.bf-christmas-season .bf-home-wholesale .ws-image:after{border-color:rgba(244,182,202,.15);background:linear-gradient(0deg,rgba(52,24,38,.2),transparent 55%)}
+.bf-christmas-season .bf-home-wholesale .ws-copy .eyebrow,.bf-christmas-season .bf-home-wholesale .ws-price{color:#F4B6CA}
+.bf-christmas-season .bf-home-wholesale .ws-copy h2{color:#fff}
+.bf-christmas-season .bf-home-wholesale .ws-copy p{color:rgba(255,255,255,.82)}
+.bf-christmas-season .bf-home-wholesale .btn{background:#F4B6CA;border-color:#F4B6CA;color:#2B2025!important}
+.bf-christmas-season .bf-home-wholesale .btn:hover{background:#FADCE7}
+.bf-christmas-season .colour-shop{background:#FFF8FA}
+.bf-christmas-season .colour-shop-head h2{color:#34252D}
+.bf-christmas-season .colour-box{border-color:rgba(168,117,135,.18);background:#fff}
+.bf-christmas-season .shop-hub-hero{background:linear-gradient(115deg,#4A2938,#86536A 62%,#D98BA8);color:#fff}
+.bf-christmas-season .shop-hub-hero:after{border-color:rgba(244,182,202,.38);box-shadow:0 0 0 55px rgba(244,182,202,.07),0 0 0 110px rgba(244,182,202,.045)}
+.bf-christmas-season .shop-hub-hero .eyebrow,.bf-christmas-season .shop-hub-card span,.bf-christmas-season .shop-hub-card b{color:#FADCE7!important}
+.bf-christmas-season .shop-hub-hero h1{color:#fff}
+.bf-christmas-season .shop-hub-hero p{color:rgba(255,255,255,.84)}
+.bf-christmas-season .shop-hub-card{background:#4A2938;border-color:rgba(244,182,202,.38)}
+.bf-christmas-season .shop-hub-card:after{background:linear-gradient(180deg,rgba(49,24,36,.02) 20%,rgba(49,24,36,.84))}
+.bf-christmas-season .category-switcher-large{background:#FFF2F7;border-color:rgba(168,117,135,.22)}
+.bf-christmas-season .category-switcher-large a{color:#6B5260}
+.bf-christmas-season .category-switcher-large a.active{color:#4A2938;border-bottom-color:#E890AE}
+.bf-christmas-season .category-switcher-large a:hover{background:rgba(244,182,202,.18);border-color:#E890AE}
+.bf-christmas-season .collection-page,.bf-christmas-season .shop-main{background:#FFFEFD}
+.bf-christmas-season .polished-category-head{border-color:rgba(168,117,135,.2)}
+.bf-christmas-season .polished-category-head h1,.bf-christmas-season .shop-title-row h1{color:#30232A}
+.bf-christmas-season .polished-category-head .eyebrow{color:#A87587}
+.bf-christmas-season .catalog-tile,.bf-christmas-season .product-card{border-color:rgba(168,117,135,.16);background:#fff}
+.bf-christmas-season .catalog-tile:hover,.bf-christmas-season .product-card:hover{box-shadow:0 16px 34px rgba(106,55,75,.11);border-color:rgba(232,144,174,.7)}
+.bf-christmas-season .catalog-tile-media,.bf-christmas-season .product-media{background:#FFF2F7}
+.bf-christmas-season .catalog-tile-copy h3,.bf-christmas-season .product-info h3{color:#33242B}
+.bf-christmas-season .catalog-tile-copy p,.bf-christmas-season .bf-card-colour{color:#8A737D}
+.bf-christmas-season .catalog-tile-copy>strong,.bf-christmas-season .product-price{color:#30232A}
+.bf-christmas-season .catalog-tile-badge{background:#FADCE7;color:#563545;border-color:#E8B2C5}
+.bf-christmas-season .catalog-status.preorder{background:#A87587;color:#fff}
+.bf-christmas-season .sale-pill{background:linear-gradient(110deg,#E890AE,#A87587);border-color:#D18BA5;color:#fff}
+.bf-christmas-season .sale-saving-note{background:#FFF2F7;border-color:#E8B2C5;color:#6B4656}
+.bf-christmas-season .sale-saving-note i{color:#A87587}
+.bf-christmas-season .small-btn.primary,.bf-christmas-season .btn.primary,.bf-christmas-season button.primary{background:#E890AE;border-color:#E890AE;color:#2B2025}
+.bf-christmas-season .collection-wholesale-callout{background:linear-gradient(110deg,#4A2938,#87536A 60%,#D98BA8);color:#fff}
+.bf-christmas-season .collection-wholesale-callout h2{color:#fff}
+.bf-christmas-season .collection-wholesale-callout p{color:rgba(255,255,255,.84)}
+.bf-christmas-season .collection-wholesale-callout .btn{background:#F4B6CA;border-color:#F4B6CA;color:#2B2025}
+.bf-christmas-season .pdp{background:#FFF8FA}
+.bf-christmas-season .pdp-image-wrap{background:#FFF2F7;border-color:rgba(168,117,135,.28)}
+.bf-christmas-season .pdp-details{background:#fff}
+.bf-christmas-season .pdp-kicker,.bf-christmas-season .pdp-breadcrumb,.bf-christmas-season .pdp-wholesale-link{color:#A87587}
+.bf-christmas-season .pdp-details h1,.bf-christmas-season .pdp-price{color:#30232A}
+.bf-christmas-season .pdp-details .btn,.bf-christmas-season .pdp-details button#addToBag{background:#E890AE;border-color:#E890AE;color:#2B2025}
+.bf-christmas-season .wholesale-hero{background:#4A2938}
+.bf-christmas-season .wholesale-hero-media{background-image:linear-gradient(100deg,rgba(52,24,38,.82),rgba(90,45,65,.58) 48%,rgba(74,41,56,.18)),url('images/wholesale.jpg')}
+.bf-christmas-season .wholesale-hero:after{border-color:rgba(244,182,202,.42);box-shadow:0 0 0 60px rgba(244,182,202,.07)}
+.bf-christmas-season .wholesale-hero h1,.bf-christmas-season .wholesale-hero h1 em{color:#fff}
+.bf-christmas-season .wholesale-hero p{color:rgba(255,255,255,.87)}
+.bf-christmas-season .wholesale-hero .btn.light{background:#F4B6CA;color:#2B2025;border-color:#F4B6CA}
+.bf-christmas-season .hero-note{background:#F4B6CA;color:#4A2938}
+.bf-christmas-season .wholesale-intro{background:#FFF2F7}
+.bf-christmas-season .intro-grid h2,.bf-christmas-season .builder-heading h2{color:#34252D}
+.bf-christmas-season .intro-grid h2 em{color:#A87587}
+.bf-christmas-season .intro-points span{border-color:rgba(168,117,135,.2);color:#604753}
+.bf-christmas-season .intro-points span:before{background:#E890AE}
+.bf-christmas-season .order-builder{background:#FFF8FA}
+.bf-christmas-season .builder-stage{border-color:rgba(168,117,135,.2);box-shadow:0 12px 40px rgba(106,55,75,.07)}
+.bf-christmas-season .stage-label>span{background:#E890AE;color:#35232B}
+.bf-christmas-season .style-choice.active,.bf-christmas-season .order-type-card.active{border-color:#E890AE;box-shadow:0 12px 30px rgba(168,117,135,.12)}
+.bf-christmas-season .wholesale-hub{background:#FFF8FA}
+.bf-christmas-season .wholesale-hub-hero{background:linear-gradient(120deg,#4A2938,#87536A 64%,#D98BA8);color:#fff}
+.bf-christmas-season .wholesale-hub-eyebrow,.bf-christmas-season .wholesale-hub-kicker{color:#FADCE7}
+.bf-christmas-season .wholesale-hub-hero h1{color:#fff}
+.bf-christmas-season .wholesale-hub-intro,.bf-christmas-season .wholesale-hub-grid{border-color:rgba(168,117,135,.2)}
+.bf-christmas-season .wholesale-hub-card-tag{background:#FADCE7;color:#563545;border-color:#E8B2C5}
+.bf-christmas-season .wholesale-hub-note{background:#fff;border-color:rgba(168,117,135,.2)}
+.bf-christmas-season .wholesale-distribution-callout{background:#4A2938;color:#fff;border-color:rgba(244,182,202,.35)}
+.bf-christmas-season .wholesale-distribution-callout p{color:rgba(255,255,255,.82)}
+.bf-christmas-season .wholesale-distribution-callout>a{border-color:#F4B6CA;color:#FADCE7}
+.bf-christmas-season .footer{background:#241920;color:#FFF2F7}
+.bf-christmas-season .footer h4,.bf-christmas-season .footer .brand,.bf-christmas-season .footer-wordmark{color:#F4B6CA}
+.bf-christmas-season .footer p,.bf-christmas-season .footer a{color:rgba(255,242,247,.8)}
+.bf-christmas-season .footer a:hover{color:#F4B6CA}
+.bf-christmas-season .footer-bottom{border-color:rgba(244,182,202,.2)}
+.bf-christmas-season .section-title:after{background:linear-gradient(90deg,#E890AE,#D8B77B)}
+.bf-christmas-season .home-product{background:#fff;border-color:rgba(168,117,135,.16)}
+.bf-christmas-season .home-product:hover{box-shadow:0 16px 34px rgba(106,55,75,.11);border-color:rgba(232,144,174,.7)}
+.bf-christmas-season .product-edit .home-product .meta h3,.bf-christmas-season .product-edit .home-product .meta p{color:#33242B}
+.bf-christmas-season .product-edit .home-product .image{background:#FFF2F7}
+.bf-christmas-season .product-edit .home-product .home-stock-chip{background:#A87587;color:#fff;border-color:#D8A5B8}
+.bf-christmas-season .colour-box{background:#fff;border-color:rgba(168,117,135,.2)}
+.bf-christmas-season .colour-box small{color:#8A737D}
+.bf-christmas-season .wholesale-product-page{background:linear-gradient(180deg,#FFF2F7 0,#FFFEFD 38%,#FFF8FA 100%);color:#33242B}
+.bf-christmas-season .wholesale-product-page:before{background:radial-gradient(circle at 10% 18%,rgba(244,182,202,.23) 0 1px,transparent 3px),radial-gradient(circle at 88% 28%,rgba(216,183,123,.18) 0 2px,transparent 4px),linear-gradient(115deg,rgba(232,144,174,.08),transparent 55%)}
+.bf-christmas-season .wholesale-product-breadcrumb{color:#8A737D}
+.bf-christmas-season .wholesale-product-breadcrumb a,.bf-christmas-season .wholesale-product-back{color:#A87587}
+.bf-christmas-season .wholesale-product-main-media{background:#FFF2F7;border-color:rgba(168,117,135,.2);box-shadow:0 18px 46px rgba(106,55,75,.08)}
+.bf-christmas-season .wholesale-product-thumbs button{border-color:rgba(168,117,135,.2);background:#fff}
+.bf-christmas-season .wholesale-product-thumbs button.active{border-color:#E890AE;box-shadow:0 0 0 1px #E890AE}
+.bf-christmas-season .wholesale-product-eyebrow{color:#A87587}
+.bf-christmas-season .wholesale-product-eyebrow span+span{background:#FADCE7;color:#563545;border-color:#E8B2C5}
+.bf-christmas-season .wholesale-product-details>h1,.bf-christmas-season .wholesale-product-price-row{color:#30232A}
+.bf-christmas-season .wholesale-builder{background:#fff;border-color:rgba(168,117,135,.2);box-shadow:0 18px 46px rgba(106,55,75,.07)}
+.bf-christmas-season .wholesale-builder-head{border-color:rgba(168,117,135,.2)}
+.bf-christmas-season .wholesale-builder-head .eyebrow{color:#A87587}
+.bf-christmas-season .wholesale-builder-head h2{color:#34252D}
+.bf-christmas-season .wholesale-min-badge{background:#FADCE7;color:#563545;border-color:#E8B2C5}
+.bf-christmas-season .wholesale-min-badge small{color:#A87587}
+.bf-christmas-season .wholesale-step,.bf-christmas-season .wholesale-selection-card{border-color:rgba(168,117,135,.2)}
+.bf-christmas-season .wholesale-step-number{background:#E890AE;color:#35232B}
+.bf-christmas-season .wholesale-step-copy strong{color:#34252D}
+.bf-christmas-season .wholesale-step-copy small{color:#8A737D}
+.bf-christmas-season .wholesale-colour-picker button.active,.bf-christmas-season .wholesale-size-pills button.active{border-color:#E890AE;box-shadow:0 0 0 1px #E890AE}
+.bf-christmas-season .wholesale-add-selection,.bf-christmas-season .wholesale-product-add{background:#E890AE;color:#2B2025;border-color:#E890AE}
+.bf-christmas-season .wholesale-price-summary{background:#FFF2F7;border-color:rgba(168,117,135,.2)}
+.bf-christmas-season .wholesale-price-summary strong{color:#4A2938}
+.bf-christmas-season .dynamic-collection-hero{background:#4A2938;color:#fff}
+.bf-christmas-season .dynamic-collection-hero:before{background-image:linear-gradient(100deg,rgba(52,24,38,.82),rgba(90,45,65,.58) 58%,rgba(74,41,56,.2)),var(--collection-image,linear-gradient(130deg,#4A2938,#D98BA8))}
+.bf-christmas-season .dynamic-collection-hero:after{background:radial-gradient(circle at 82% 20%,rgba(244,182,202,.26) 0 2px,transparent 4px),radial-gradient(circle at 89% 38%,rgba(216,183,123,.2) 0 5px,transparent 10px),linear-gradient(0deg,rgba(52,24,38,.24),transparent 62%)}
+.bf-christmas-season .dynamic-collection-hero .eyebrow{color:#FADCE7}
+.bf-christmas-season .dynamic-collection-hero h1{color:#fff}
+.bf-christmas-season .dynamic-collection-hero p{color:rgba(255,255,255,.86)}
+.bf-christmas-season .collection-back{color:#FADCE7}
+.bf-christmas-season .dynamic-collection-body{background:#FFFEFD}
+.bf-christmas-season .dynamic-collection-toolbar{border-color:rgba(168,117,135,.2)}
+.bf-christmas-season .dynamic-collection-toolbar strong{color:#34252D}
+.bf-christmas-season .dynamic-collection-toolbar select{border-color:rgba(168,117,135,.3);color:#34252D;background:#fff}
+.bf-christmas-season .dynamic-empty{background:#FFF2F7;border-color:rgba(168,117,135,.2);color:#604753}
+.bf-christmas-season .dynamic-empty h2{color:#34252D}
+.bf-christmas-season .bf-snow-layer{z-index:8;opacity:.94}
+.bf-christmas-season .bf-snowflake{color:var(--snow-color,#fff);filter:drop-shadow(0 1px 2px rgba(168,117,135,.42));text-shadow:0 0 5px rgba(255,255,255,.95),0 1px 3px rgba(168,117,135,.45)}
+@media(max-width:900px){
+  .bf-christmas-season .mobile-menu{background:linear-gradient(155deg,#FFFEFD 0%,#FFF2F7 62%,#FADCE7 100%)!important;color:#2B2025!important}
+  .bf-christmas-season .mobile-menu .mobile-menu-close{color:#4A2938!important;border-color:rgba(168,117,135,.45)!important}
+}
+
+.bf-christmas-season .catalog-status.available{background:#FADCE7;color:#674454;border:1px solid #E8B2C5}
+.bf-christmas-season .bf-snow-layer{z-index:60!important}

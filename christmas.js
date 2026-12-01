@@ -34,21 +34,35 @@
     bar.innerHTML='<div class="bf-christmas-copy"><span class="bf-christmas-message">Christmas is here! Find something special for your loved ones.</span></div><a class="bf-christmas-cta" href="shop.html">Shop now <span aria-hidden="true">→</span></a>';
     body.insertBefore(bar,body.firstChild);
 
-    // Elegant, low-density falling snow. Decorative only and never blocks interaction.
+    // Fuller, soft snowfall across every storefront page. Decorative only and never blocks interaction.
     if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
       const layer=document.createElement('div');
       layer.className='bf-snow-layer';layer.setAttribute('aria-hidden','true');
-      const flakes=['❄','❅','❆','❄','❅','❆','❄','❅'];
-      flakes.forEach((glyph,i)=>{
-        const flake=document.createElement('span');flake.className='bf-snowflake';flake.textContent=glyph;
-        flake.style.setProperty('--snow-left',`${(i*12.4+4)%100}%`);
-        flake.style.setProperty('--snow-size',`${8+(i%3)*3}px`);
-        flake.style.setProperty('--snow-opacity',`${.12+(i%3)*.06}`);
-        flake.style.setProperty('--snow-duration',`${28+(i%4)*6}s`);
-        flake.style.setProperty('--snow-delay',`${-(i*3.2)}s`);
-        flake.style.setProperty('--snow-drift',`${(i%2?1:-1)*(7+(i%3)*5)}px`);
+      const mobile=window.matchMedia?.('(max-width: 700px)').matches;
+      const count=mobile?34:52;
+      const flakes=['❄','❅','❆','❄','❅','❆','❄','❅','❆','❄'];
+      for(let i=0;i<count;i++){
+        const glyph=flakes[(i*7+i%3)%flakes.length];
+        const flake=document.createElement('span');
+        flake.className='bf-snowflake';
+        flake.textContent=glyph;
+        const spread=(i*37.7+11.3)%100;
+        const layerOffset=(i%4)*.7;
+        const size=6+(i%7)*1.55;
+        const opacity=.38+(i%5)*.105;
+        const duration=15+(i%9)*1.65;
+        const delay=-((i*2.17+layerOffset)%duration);
+        const drift=(i%2?1:-1)*(8+(i%6)*5);
+        flake.style.setProperty('--snow-left',`${spread}%`);
+        flake.style.setProperty('--snow-size',`${size.toFixed(1)}px`);
+        flake.style.setProperty('--snow-opacity',`${Math.min(.92,opacity).toFixed(2)}`);
+        flake.style.setProperty('--snow-duration',`${duration.toFixed(1)}s`);
+        flake.style.setProperty('--snow-delay',`${delay.toFixed(1)}s`);
+        flake.style.setProperty('--snow-drift',`${drift}px`);
+        flake.style.setProperty('--snow-color',i%5===0?'#F4B6CA':(i%7===0?'#FADCE7':'#FFFFFF'));
+        if(i%6===0)flake.classList.add('bf-snowflake-large');
         layer.appendChild(flake);
-      });
+      }
       body.appendChild(layer);
     }
 
