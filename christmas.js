@@ -1,47 +1,97 @@
-/* Small, accessible festive accents shared by every Band Factory page. */
-(()=>{
-  const boot=()=>{
-    if(document.querySelector('.bf-christmas-banner'))return;
-    const body=document.body;
-    if(!body)return;
-    body.classList.add('bf-christmas-season');
-    const isAdmin=body.classList.contains('admin-body');
-    const isLogin=/admin-login\.html$/i.test(location.pathname);
-    const banner=document.createElement('div');
-    banner.className='bf-christmas-banner';
-    banner.setAttribute('role','region');
-    banner.setAttribute('aria-label','Band Factory Christmas season');
-    const message=isAdmin
-      ? 'Festive storefront is live. Set your Christmas offers in Store Editor.'
-      : isLogin
-        ? 'Merry Christmas from Band Factory. The festive edit is here.'
-        : 'Gift-worthy favourites, wrapped in Christmas magic.';
-    banner.innerHTML=`<div class="bf-christmas-copy"><span class="bf-christmas-kicker">🎄 The Christmas Edit</span><span class="bf-christmas-message">${message}</span></div>${isAdmin?'<span class="bf-christmas-kicker">✨ Merry &amp; Bright</span>':'<a class="bf-christmas-cta" href="shop.html">Shop Christmas offers <span aria-hidden="true">↗</span></a>'}`;
-    const lights=document.createElement('span');
-    lights.className='bf-christmas-lights';
-    lights.setAttribute('aria-hidden','true');
-    banner.appendChild(lights);
-    body.insertBefore(banner,body.firstChild);
+/* Seasonal accents for Band Factory. Decorations stay light and accessible. */
+(() => {
+  const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
-    const layer=document.createElement('div');
-    layer.className='bf-snow-layer';
-    layer.setAttribute('aria-hidden','true');
-    const flakes=['❄','✧','❅','·','❄','✦','❅','·','❄','✧','❅','·'];
-    flakes.forEach((flake,index)=>{
-      const span=document.createElement('span');
-      span.className='bf-snowflake';
-      span.textContent=flake;
-      span.style.setProperty('--snow-left',`${(index*8.35+4)%100}%`);
-      span.style.setProperty('--snow-size',`${10+(index%4)*3}px`);
-      span.style.setProperty('--snow-opacity',`${.26+(index%4)*.12}`);
-      span.style.setProperty('--snow-duration',`${17+(index%5)*4}s`);
-      span.style.setProperty('--snow-delay',`${-(index*2.3)}s`);
-      span.style.setProperty('--snow-drift',`${(index%2?1:-1)*(12+(index%3)*9)}px`);
-      layer.appendChild(span);
-    });
-    body.appendChild(layer);
+  const addAnnouncement = () => {
+    if (document.querySelector('.bf-christmas-banner')) return;
+    const body = document.body;
+    if (!body) return;
+
+    const isAdmin = body.classList.contains('admin-body');
+    const isAdminLogin = /admin-login\.html$/i.test(location.pathname);
+    const isHome = body.classList.contains('home-page');
+    const banner = document.createElement('aside');
+    banner.className = 'bf-christmas-banner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Band Factory Christmas announcement');
+
+    const copy = document.createElement('div');
+    copy.className = 'bf-banner-copy';
+    const title = document.createElement('strong');
+    title.textContent = isAdmin ? 'Christmas storefront' : 'Christmas is here';
+    const message = document.createElement('span');
+    message.textContent = isAdmin
+      ? 'Your festive storefront styling is live. Preview the shop whenever you are ready.'
+      : isAdminLogin
+        ? 'Merry Christmas from Band Factory. Wishing you a season full of joy.'
+        : 'Find something special for someone you love.';
+    copy.append(title, message);
+    banner.append(copy);
+
+    if (!isAdmin && !isAdminLogin) {
+      const mark = document.createElement('span');
+      mark.className = 'bf-banner-mark';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.textContent = '✦';
+      banner.insertBefore(mark, copy);
+
+      const link = document.createElement('a');
+      link.className = 'bf-banner-link';
+      link.href = isHome ? '#christmas-shop' : 'index.html#christmas-shop';
+      link.textContent = 'Shop Christmas';
+      banner.append(link);
+    } else if (isAdmin) {
+      const link = document.createElement('a');
+      link.className = 'bf-banner-link';
+      link.href = 'index.html#christmas-shop';
+      link.textContent = 'Preview storefront';
+      banner.append(link);
+    }
+
+    body.insertBefore(banner, body.firstChild);
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
-  else boot();
+
+  const addHeroSparkles = () => {
+    const body = document.body;
+    const hero = document.querySelector('.bf-holiday-home .hero-slider');
+    if (!body?.classList.contains('home-page') || !hero || prefersReducedMotion()) return;
+    if (hero.querySelector('.bf-hero-sparkles')) return;
+
+    const layer = document.createElement('div');
+    layer.className = 'bf-hero-sparkles';
+    layer.setAttribute('aria-hidden', 'true');
+    const sparkles = [
+      { top: '21%', left: '8%', size: '10px', duration: '3.6s', delay: '-1.2s' },
+      { top: '32%', left: '44%', size: '8px', duration: '4.2s', delay: '-2s' },
+      { top: '13%', left: '76%', size: '11px', duration: '3.9s', delay: '-.4s' },
+      { top: '55%', left: '91%', size: '9px', duration: '4.6s', delay: '-2.8s' },
+      { top: '68%', left: '13%', size: '7px', duration: '4.1s', delay: '-1.8s' }
+    ];
+    sparkles.forEach((item, index) => {
+      const sparkle = document.createElement('span');
+      sparkle.className = 'bf-hero-sparkle';
+      sparkle.textContent = index % 2 ? '✧' : '✦';
+      sparkle.style.setProperty('--sparkle-top', item.top);
+      sparkle.style.setProperty('--sparkle-left', item.left);
+      sparkle.style.setProperty('--sparkle-size', item.size);
+      sparkle.style.setProperty('--sparkle-duration', item.duration);
+      sparkle.style.setProperty('--sparkle-delay', item.delay);
+      layer.append(sparkle);
+    });
+    hero.append(layer);
+  };
+
+  const boot = () => {
+    if (!document.body) return;
+    document.body.classList.add('bf-christmas-season');
+    if (document.body.classList.contains('home-page')) document.body.classList.add('bf-holiday-home');
+    addAnnouncement();
+    addHeroSparkles();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
 })();
