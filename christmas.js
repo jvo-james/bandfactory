@@ -1,29 +1,77 @@
-/* Premium festive theme shared by all public pages. Admin pages stay untouched. */
+/* Band Factory seasonal storefront treatment. Admin stays completely untouched. */
 (()=>{
   const boot=()=>{
     const body=document.body;
     if(!body||body.classList.contains('admin-body')||/admin(?:-login)?\.html$/i.test(location.pathname))return;
     if(body.classList.contains('bf-christmas-ready'))return;
     body.classList.add('bf-christmas-season','bf-christmas-ready');
+
+    // Keep every storefront category menu in step with the admin's visible catalogue.
+    const syncCategoryNavigation=async()=>{
+      try{
+        const categories=await window.BFCatalog?.loadCategories?.();
+        if(!Array.isArray(categories))return;
+        const visible=categories.filter(c=>c.visible!==false&&c.deleted!==true);
+        const escapeMarkup=value=>String(value??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+        document.querySelectorAll('.shop-dropdown-menu').forEach(menu=>{
+          menu.innerHTML=visible.map(c=>`<a href="${escapeMarkup(window.BFCatalog.categoryUrl(c))}" role="menuitem"><span>${escapeMarkup(c.name||'Collection')}</span><i aria-hidden="true">→</i></a>`).join('');
+        });
+        document.querySelectorAll('.category-switcher [data-cat]').forEach(link=>{
+          const category=visible.find(c=>c.id===link.dataset.cat);
+          link.hidden=!category;
+        });
+      }catch(error){console.warn('Category navigation could not be refreshed.',error);}
+    };
+    syncCategoryNavigation();
+
+    // Remove any older injected campaign content that may remain in cached markup.
+    document.querySelectorAll('.bf-xmas-shopping,.bf-holiday-shop').forEach(node=>node.remove());
+
     const bar=document.createElement('aside');
     bar.className='bf-christmas-banner';
-    bar.setAttribute('role','region');bar.setAttribute('aria-label','Christmas at Band Factory');
-    bar.innerHTML='<div class="bf-christmas-copy"><span class="bf-christmas-kicker">Christmas is here</span><span class="bf-christmas-message">Find something special for your loved ones.</span></div><a class="bf-christmas-cta" href="shop.html">Shop Christmas collection <span aria-hidden="true">→</span></a>';
-    const lights=document.createElement('span');lights.className='bf-christmas-lights';lights.setAttribute('aria-hidden','true');bar.appendChild(lights);
+    bar.setAttribute('role','region');
+    bar.setAttribute('aria-label','Christmas at Band Factory');
+    bar.innerHTML='<div class="bf-christmas-copy"><span class="bf-christmas-message">Christmas is here! Find something special for your loved ones.</span></div><a class="bf-christmas-cta" href="shop.html">Shop now <span aria-hidden="true">→</span></a>';
     body.insertBefore(bar,body.firstChild);
-    if(body.classList.contains('home-page')){
-      const hero=document.querySelector('.hero-slider');
-      if(hero){const first=hero.querySelector('.hero-slide:first-child');if(first){const h=first.querySelector('h1'),p=first.querySelector('.hero-content>p'),k=first.querySelector('.hero-kicker'),primary=first.querySelector('.hero-actions .btn:first-child');if(h)h.innerHTML='Make This Christmas<br><em>Extra Special.</em>';if(p)p.textContent='Find the perfect gifts for everyone on your list, from everyday favourites to little treats worth wrapping.';if(k)k.innerHTML='<i></i> The Band Factory Christmas Collection';if(primary){primary.textContent='Shop Christmas Collection';primary.setAttribute('href','shop.html')}}
-        if(!document.querySelector('.bf-xmas-shopping')){const section=document.createElement('section');section.className='bf-xmas-shopping';section.setAttribute('aria-label','Christmas shopping shortcuts');section.innerHTML='<div class="bf-xmas-shopping-head"><div class="bf-xmas-shopping-eyebrow">Christmas gifting, made easy</div><h2>Find a little something for everyone.</h2><p>Explore easy-to-love essentials and festive favourites. Shop a gift, pick a colour, and make someone\u2019s day.</p></div><div class="bf-xmas-shopping-grid"><a class="bf-xmas-shopping-card" href="shop.html"><div><strong>Shop all gifts</strong><span>Browse the full collection</span></div><span class="bf-xmas-card-icon" aria-hidden="true">🎁</span><span class="bf-xmas-arrow" aria-hidden="true">→</span></a><a class="bf-xmas-shopping-card" href="sets.html"><div><strong>Gift-ready sets</strong><span>Coordinated looks, easy gifting</span></div><span class="bf-xmas-card-icon" aria-hidden="true">🛍️</span><span class="bf-xmas-arrow" aria-hidden="true">→</span></a><a class="bf-xmas-shopping-card" href="tops.html"><div><strong>Everyday favourites</strong><span>Comfortable pieces to love</span></div><span class="bf-xmas-card-icon" aria-hidden="true">🧣</span><span class="bf-xmas-arrow" aria-hidden="true">→</span></a></div>';
-          hero.insertAdjacentElement('afterend',section);
-        }
-      }
+
+    // Elegant, low-density falling snow. Decorative only and never blocks interaction.
+    if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+      const layer=document.createElement('div');
+      layer.className='bf-snow-layer';layer.setAttribute('aria-hidden','true');
+      const flakes=['❄','❅','❆','❄','❅','❆','❄','❅'];
+      flakes.forEach((glyph,i)=>{
+        const flake=document.createElement('span');flake.className='bf-snowflake';flake.textContent=glyph;
+        flake.style.setProperty('--snow-left',`${(i*12.4+4)%100}%`);
+        flake.style.setProperty('--snow-size',`${8+(i%3)*3}px`);
+        flake.style.setProperty('--snow-opacity',`${.12+(i%3)*.06}`);
+        flake.style.setProperty('--snow-duration',`${28+(i%4)*6}s`);
+        flake.style.setProperty('--snow-delay',`${-(i*3.2)}s`);
+        flake.style.setProperty('--snow-drift',`${(i%2?1:-1)*(7+(i%3)*5)}px`);
+        layer.appendChild(flake);
+      });
+      body.appendChild(layer);
     }
-    if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
-    const layer=document.createElement('div');layer.className='bf-snow-layer';layer.setAttribute('aria-hidden','true');
-    const snow=['❄','❅','❄','❅','❄','❅','❄','❅','❄','❅','❄','❅'];
-    snow.forEach((glyph,i)=>{const flake=document.createElement('span');flake.className='bf-snowflake';flake.textContent=glyph;flake.style.setProperty('--snow-left',`${(i*8.35+3)%100}%`);flake.style.setProperty('--snow-size',`${8+(i%3)*4}px`);flake.style.setProperty('--snow-opacity',`${.16+(i%3)*.09}`);flake.style.setProperty('--snow-duration',`${22+(i%5)*5}s`);flake.style.setProperty('--snow-delay',`${-(i*2.1)}s`);flake.style.setProperty('--snow-drift',`${(i%2?1:-1)*(8+(i%3)*8)}px`);layer.appendChild(flake)});
-    body.appendChild(layer);
+
+    // Hide the header while scrolling down, reveal it while scrolling up.
+    const header=document.querySelector('.site-header');
+    if(header){
+      let lastY=Math.max(0,window.scrollY||0),scheduled=false;
+      const update=()=>{
+        const y=Math.max(0,window.scrollY||0),delta=y-lastY;
+        if(document.body.classList.contains('menu-open'))header.classList.remove('bf-header-hidden');
+        else if(y<130)header.classList.remove('bf-header-hidden');
+        else if(delta>7)header.classList.add('bf-header-hidden');
+        else if(delta<-5)header.classList.remove('bf-header-hidden');
+        lastY=y;scheduled=false;
+      };
+      window.addEventListener('scroll',()=>{if(!scheduled){window.requestAnimationFrame(update);scheduled=true;}},{passive:true});
+    }
+
+    // Close the full-screen mobile menu when tapping outside the panel or navigating.
+    const menu=document.querySelector('.mobile-menu');
+    if(menu){
+      menu.addEventListener('click',event=>{if(event.target===menu){menu.classList.remove('open');document.body.classList.remove('menu-open');document.querySelector('.mobile-toggle')?.setAttribute('aria-expanded','false');}});
+    }
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();

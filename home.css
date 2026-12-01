@@ -2864,3 +2864,13 @@
   .home-distribution-inner p{font-size:12px}
   .home-distribution-inner>a{width:100%;min-height:50px}
 }
+
+
+/* Christmas carousel and editorial wholesale panel overrides */
+.bf-christmas-season .home-category-card{display:block;text-decoration:none}
+.bf-christmas-season .home-category-carousel{min-width:0}
+.bf-christmas-season .bf-home-wholesale .ws-image{order:2}
+.bf-christmas-season .bf-home-wholesale .ws-copy{order:1}
+.bf-christmas-season .bf-home-wholesale .ws-image:after{content:"";position:absolute;inset:0;border:12px solid rgba(17,49,35,.18);pointer-events:none}
+.bf-christmas-season .bf-home-wholesale .btn{min-width:190px}
+@media(max-width:760px){.bf-christmas-season .bf-home-wholesale .ws-image{order:1}.bf-christmas-season .bf-home-wholesale .ws-copy{order:2}}

@@ -602,7 +602,7 @@ async function initWholesale() {
     BFStore.getDoc('products/catalog', {items:[]}),
     BFCatalog.loadCategories()
   ]);
-  const visibleCategoryIds=new Set((categories||[]).filter(c=>c.visible!==false).map(c=>c.id));document.querySelectorAll('[data-material]').forEach(btn=>{const visible=visibleCategoryIds.has(btn.dataset.material);btn.hidden=!visible;btn.disabled=!visible});if(!visibleCategoryIds.has(wholesaleMaterial))wholesaleMaterial=visibleCategoryIds.has('smooth')?'smooth':visibleCategoryIds.has('ribbed')?'ribbed':wholesaleMaterial;
+  const visibleCategoryIds=new Set((categories||[]).filter(c=>c.visible!==false&&c.deleted!==true).map(c=>c.id));document.querySelectorAll('[data-material]').forEach(btn=>{const visible=visibleCategoryIds.has(btn.dataset.material);btn.hidden=!visible;btn.disabled=!visible});if(!visibleCategoryIds.has(wholesaleMaterial))wholesaleMaterial=visibleCategoryIds.has('smooth')?'smooth':visibleCategoryIds.has('ribbed')?'ribbed':wholesaleMaterial;
   productData = products || { colors: {} };
   catalogItems=(catalog.items&&catalog.items.length?catalog.items:(window.BF_CATALOG_DEFAULTS||[]));
   storeSettings = settings || {};
