@@ -3071,16 +3071,25 @@ function bfLocalProductImage(item){
   const mapped=window.BF_IMAGE?.(item?.imageKey||item?.id,bfCategoryPlaceholder(item?.category));
   return mapped||bfCategoryPlaceholder(item?.category);
 }
+function bfAllowedCatalogImage(value){
+  const url=String(value||'').trim();
+  if(!url)return '';
+  // Keep Store Editor Cloudinary uploads visible after a storefront refresh.
+  if(/^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/upload\//i.test(url))return url;
+  // The repo's own image paths are safe to keep as well.
+  if(/^(?:\.\.\/|\.\/)?images\/[a-z0-9_./-]+(?:\?[a-z0-9_=&.-]*)?$/i.test(url))return url;
+  return '';
+}
 function bfSanitiseCatalogItem(item){
   const fallback=bfLocalProductImage(item);
-  if(!item.image||bfIsCloudinaryAsset(item.image))item.image=fallback;
-  item.images=(Array.isArray(item.images)?item.images:[]).filter(url=>url&&!bfIsCloudinaryAsset(url));
-  if(bfIsCloudinaryAsset(item.twistedImage))item.twistedImage='';
-  if(Array.isArray(item.variants))item.variants=item.variants.map(v=>({...v,image:bfIsCloudinaryAsset(v?.image)?'':(v?.image||''),images:(Array.isArray(v?.images)?v.images:[]).filter(url=>url&&!bfIsCloudinaryAsset(url))}));
+  item.image=bfAllowedCatalogImage(item.image)||fallback;
+  item.images=(Array.isArray(item.images)?item.images:[]).map(bfAllowedCatalogImage).filter(Boolean);
+  item.twistedImage=bfAllowedCatalogImage(item.twistedImage)||'';
+  if(Array.isArray(item.variants))item.variants=item.variants.map(v=>({...v,image:bfAllowedCatalogImage(v?.image)||'',images:(Array.isArray(v?.images)?v.images:[]).map(bfAllowedCatalogImage).filter(Boolean)}));
   return item;
 }
 function bfSanitiseCategory(category){
-  if(!category.image||bfIsCloudinaryAsset(category.image))category.image=bfCategoryPlaceholder(category.id);
+  category.image=bfAllowedCatalogImage(category.image)||bfCategoryPlaceholder(category.id);
   return category;
 }
 
@@ -3109,7 +3118,7 @@ window.BFCatalog = {
       item.stock=Number(item.styles.flat.stock??0);
       const flatLive=item.styles.flat.available!==false&&Number(item.styles.flat.stock||0)>0;
       const twistedLive=item.styles.twisted.available!==false&&Number(item.styles.twisted.stock||0)>0;
-      item.available=flatLive||twistedLive;
+      item.available=item.manualOutOfStock===true?false:(flatLive||twistedLive);
     }
     return items.filter(x=>x.deleted!==true);
   },
@@ -3164,8 +3173,8 @@ window.BFCatalog = {
   price(item,settings={}){const ribbedDefault=Number(settings.ribbedPrice||settings.retailPrice||10);return Number(item?.price ?? (item?.category==='ribbed'?ribbedDefault:0) ?? 0);},
   compareAtPrice(item,settings={}){const current=this.price(item,settings);const fallback=item?.category==='ribbed'?settings.ribbedCompareAtPrice:null;const old=Number(item?.compareAtPrice ?? fallback ?? 0);return old>current?old:0;},
   discountPercent(price,compareAt){const current=Number(price||0),old=Number(compareAt||0);return old>current&&current>=0?Math.max(1,Math.round(((old-current)/old)*100)):0;},
-  savingsHtml(price,compareAt){const current=Number(price||0),old=Number(compareAt||0),pct=this.discountPercent(current,old);if(!pct)return '';return `<div class="sale-saving-note"><i class="fa-solid fa-tag" aria-hidden="true"></i><span>You save <strong>${BF.money(old-current)}</strong> · ${pct}% off</span></div>`;},
-  priceHtml(price,compareAt=0,extraClass=''){const current=Number(price||0),old=Number(compareAt||0);if(!current)return 'View product';return old>current?`<span class="sale-price-wrap ${extraClass}"><del>${BF.money(old)}</del><strong>${BF.money(current)}</strong><span class="sale-pill">Sale</span></span>`:`<span class="sale-price-wrap ${extraClass}"><strong>${BF.money(current)}</strong></span>`;},
+  savingsHtml(price,compareAt){const current=Number(price||0),old=Number(compareAt||0),pct=this.discountPercent(current,old);if(!pct)return '';return `<div class="sale-saving-note"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Festive saving: <strong>${BF.money(old-current)}</strong> · ${pct}% off</span></div>`;},
+  priceHtml(price,compareAt=0,extraClass=''){const current=Number(price||0),old=Number(compareAt||0),pct=this.discountPercent(current,old);if(!current)return 'View product';return old>current?`<span class="sale-price-wrap ${extraClass}"><del>${BF.money(old)}</del><strong>${BF.money(current)}</strong><span class="sale-pill">🎄 Christmas · ${pct}% OFF</span></span>`:`<span class="sale-price-wrap ${extraClass}"><strong>${BF.money(current)}</strong></span>`;},
   stock(item,size='',variantId=''){
     const v=variantId&&this.hasVariants(item)?this.variant(item,variantId):item;
     if(this.isPreorder(item)){

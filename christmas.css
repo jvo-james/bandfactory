@@ -1,0 +1,25 @@
+/* Band Factory festive season theme, applied consistently across every page. */
+.bf-christmas-banner{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;
+  min-height:54px;padding:11px 18px 12px;overflow:hidden;text-align:center;color:#fff8e8;
+  background:radial-gradient(ellipse at 12% 0%,rgba(224,185,93,.18),transparent 38%),linear-gradient(105deg,#123b2b 0%,#174a35 42%,#70243a 100%);
+  border-bottom:1px solid rgba(224,190,119,.72);box-shadow:0 4px 18px rgba(35,28,22,.12);z-index:20;
+}
+.bf-christmas-banner:before,.bf-christmas-banner:after{content:"✦  ·  ✧  ·  ✦";position:absolute;top:4px;color:#e9c77a;font-size:10px;letter-spacing:13px;opacity:.72;pointer-events:none;white-space:nowrap}
+.bf-christmas-banner:before{left:15px}.bf-christmas-banner:after{right:15px}
+.bf-christmas-lights{position:absolute;left:0;right:0;top:0;height:9px;pointer-events:none;opacity:.95;background-image:radial-gradient(circle at 8px 5px,#f8dc91 0 2px,transparent 3.5px),radial-gradient(circle at 28px 5px,#f08b75 0 2px,transparent 3.5px),radial-gradient(circle at 48px 5px,#9dd4a8 0 2px,transparent 3.5px),radial-gradient(circle at 68px 5px,#f5d58c 0 2px,transparent 3.5px);background-size:80px 9px;animation:bf-christmas-glow 2.8s ease-in-out infinite alternate}
+@keyframes bf-christmas-glow{from{filter:brightness(.75);opacity:.65}to{filter:brightness(1.35);opacity:1}}
+.bf-christmas-copy{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;min-width:0}
+.bf-christmas-kicker{font-size:8px;line-height:1.2;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#f2d48d}
+.bf-christmas-message{font-family:Georgia,serif;font-size:16px;line-height:1.2;letter-spacing:.015em;color:#fffdf6}
+.bf-christmas-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:30px;padding:6px 12px;border:1px solid rgba(244,220,161,.75);border-radius:999px;background:linear-gradient(135deg,#f5dc9c,#d9ad55);color:#3b2a17!important;text-decoration:none!important;font-size:8px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 3px 12px rgba(0,0,0,.16);transition:transform .2s ease,filter .2s ease}
+.bf-christmas-cta:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.bf-christmas-season .sale-pill{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:5px 8px;border:1px solid #e6c57c;border-radius:999px;background:linear-gradient(135deg,#174a35,#722238);color:#fff8e9;font-size:7px;line-height:1.25;font-weight:900;letter-spacing:.045em;text-transform:uppercase;white-space:normal;box-shadow:0 3px 9px rgba(92,34,52,.16)}
+.bf-christmas-season .sale-saving-note{border-color:#e8d7ad;background:linear-gradient(100deg,#fff9e9,#fff5f6);color:#6c5126}
+.bf-christmas-season .sale-saving-note i{color:#a33146}
+.bf-christmas-season .small-btn.primary,.bf-christmas-season .btn.primary,.bf-christmas-season button.primary{background:linear-gradient(120deg,#174a35,#236242);border-color:#174a35;color:#fff}
+.bf-snow-layer{position:fixed;inset:0;z-index:1000;overflow:hidden;pointer-events:none;contain:strict}
+.bf-snowflake{position:absolute;top:-32px;left:var(--snow-left);font-family:Georgia,serif;font-size:var(--snow-size);line-height:1;color:#fff;opacity:var(--snow-opacity);text-shadow:0 1px 5px rgba(25,54,42,.45);animation:bf-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;will-change:transform}
+@keyframes bf-snow-fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}50%{transform:translate3d(var(--snow-drift),52vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--snow-drift) * -1),110vh,0) rotate(360deg)}}
+@media(max-width:620px){.bf-christmas-banner{gap:7px;padding:10px 12px}.bf-christmas-banner:before,.bf-christmas-banner:after{display:none}.bf-christmas-copy{gap:5px}.bf-christmas-message{font-size:14px}.bf-christmas-cta{min-height:27px;padding:5px 10px}}
+@media(prefers-reduced-motion:reduce){.bf-snowflake{display:none!important}.bf-christmas-lights{animation:none!important}.bf-christmas-cta{transition:none}}

@@ -7,7 +7,8 @@
    <link rel="icon" href="logo.jpg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="admin.css">
-<link rel="canonical" href="https://bandfactory.store/admin.html"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="catalog.css"></head>
+<link rel="canonical" href="https://bandfactory.store/admin.html"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="catalog.css">  <link rel="stylesheet" href="christmas.css">
+</head>
 <body class="admin-body">
   <div class="admin-shell">
     <aside class="admin-side" id="adminSidebar" aria-label="Admin navigation">
@@ -190,7 +191,7 @@
 
       <section class="admin-section" id="storeEditorPanel">
         <div class="page-intro catalog-page-intro"><div><span class="editor-kicker">STORE EDITOR</span><h2>Store Editor</h2><p>This is the easy place to add or update what customers see in the store. Choose what you want to work on, then edit it in a simple side panel.</p></div><div class="catalog-top-actions"><button class="small-btn" type="button" onclick="openCategoryStudio()"><i class="fa-solid fa-folder-plus"></i> New category</button><button class="small-btn" type="button" onclick="openHairbandChooser()"><i class="fa-solid fa-ribbon"></i> New hairband</button><button class="small-btn primary" type="button" onclick="openProductStudio()"><i class="fa-solid fa-plus"></i> New product</button></div></div>
-        <div class="editor-tip"><i class="fa-solid fa-wand-magic-sparkles"></i><div><strong>Everything stays connected.</strong><p>Save a category, product or hairband here and the customer-facing pages will use the same information automatically.</p></div></div>
+        <div class="editor-tip"><i class="fa-solid fa-wand-magic-sparkles"></i><div><strong>Quick guide: build your shop in three steps.</strong><p><b>1.</b> Add a category with New category, give it a name and cover image, then save. <b>2.</b> Add a product, choose its category, then set photos, colours, sizes, stock and wholesale options. <b>3.</b> Use Out of stock or Make available beside any product for a quick stock update. <b>4.</b> For a Christmas sale, enter the festive selling price and the higher regular price in the product editor. Changes appear across the storefront automatically.</p></div></div>
         <div class="catalog-studio-grid">
           <div class="admin-panel catalog-studio-panel"><div class="panel-head"><div><h3>Categories</h3><p class="panel-help">Shop sections such as Smooth, Ribbed, Tops and Sets.</p></div><span class="studio-count"><b id="studioCategoryCount">0</b> categories</span></div><div id="studioCategories" class="studio-category-list"></div></div>
           <div class="admin-panel catalog-studio-panel products"><div class="panel-head"><div><h3>Products</h3><p class="panel-help">Search or filter, then click Manage to edit without leaving this page.</p></div><span class="studio-count"><b id="studioProductCount">0</b> products</span></div><div class="studio-toolbar"><input id="studioProductSearch" type="search" placeholder="Search by product name" aria-label="Search products"><select id="studioProductFilter" aria-label="Filter products"></select></div><div id="studioProducts" class="studio-product-list"></div></div>
@@ -310,5 +311,6 @@
   <script src="email.js"></script>
   <script src="script.js"></script>
   <script src="catalog.js"></script><script src="fulfilment.js"></script><script src="admin.js"></script><script src="hairband-editor.js"></script>
+  <script src="christmas.js"></script>
 </body>
 </html>
