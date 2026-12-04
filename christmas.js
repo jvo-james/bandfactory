@@ -106,62 +106,91 @@
       return img;
     };
 
-    // Keep the main header clean. Only two small, clickable jingle bells remain.
-    // Remove ornaments/garlands from older cached versions before adding the bells.
-    if(header){
-      header.querySelectorAll('.bf-transparent-garland,.bf-header-ornament-cluster,.bf-header-hanging')
-        .forEach(node=>node.remove());
-      const headerBells=[
-        {left:'30%',delay:'-.45s'},
-        {left:'70%',delay:'-1.05s'}
+    // A transparent garland cut-out frames the upper header edge. Navigation stays above it.
+    if(header&&!header.querySelector('.bf-transparent-garland')){
+      header.appendChild(cutout('bf-transparent-garland','https://cdn.pixabay.com/photo/2017/12/02/21/09/frame-2993725_1280.png','eager'));
+    }
+
+    // Use a user-triggered chime for every interactive bell, never autoplay.
+    const playBellChime=()=>{
+      try{
+        const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+        if(!AudioContextClass)return;
+        const ctx=new AudioContextClass();
+        const now=ctx.currentTime;
+        [1760,2217,1976,2637].forEach((frequency,index)=>{
+          const osc=ctx.createOscillator();
+          const gain=ctx.createGain();
+          const onset=now+index*.115;
+          osc.type='sine';
+          osc.frequency.setValueAtTime(frequency,onset);
+          gain.gain.setValueAtTime(.0001,onset);
+          gain.gain.exponentialRampToValueAtTime(.04,onset+.012);
+          gain.gain.exponentialRampToValueAtTime(.0001,onset+.4);
+          osc.connect(gain);gain.connect(ctx.destination);
+          osc.start(onset);osc.stop(onset+.43);
+        });
+        window.setTimeout(()=>ctx.close().catch(()=>{}),900);
+      }catch(error){/* Decorative sound is optional. */}
+    };
+    const makeBell=({className='',src=holidayAssets.bells,label='Play a Christmas bell chime'}={})=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.className=`bf-hanging-cutout bf-hanging-bell ${className}`.trim();
+      button.setAttribute('aria-label',label);
+      button.title=label;
+      button.appendChild(cutout('bf-hanging-cutout-image',src,'eager'));
+      button.addEventListener('click',()=>{
+        button.classList.remove('is-jingling');
+        void button.offsetWidth;
+        button.classList.add('is-jingling');
+        window.setTimeout(()=>button.classList.remove('is-jingling'),850);
+        playBellChime();
+      });
+      return button;
+    };
+
+    // Two small garland clusters and bells finish the header without sitting over the logo.
+    if(header&&!header.querySelector('.bf-header-ornament-cluster')){
+      const left=cutout('bf-header-ornament-cluster bf-header-ornament-left',holidayAssets.ornaments,'eager');
+      const right=cutout('bf-header-ornament-cluster bf-header-ornament-right',holidayAssets.ornaments,'eager');
+      header.append(left,right);
+    }
+
+    // More hanging ornaments and bells, spaced around the announcement copy.
+    const banner=document.querySelector('.bf-christmas-banner');
+    if(banner&&!banner.querySelector('.bf-hanging-cutout')){
+      const hanging=[
+        {kind:'ornament',left:'4%',delay:'-.4s',scale:'.92'},
+        {kind:'bell',left:'14%',delay:'-.9s',scale:'.82'},
+        {kind:'ornament',left:'26%',delay:'-.2s',scale:'.84'},
+        {kind:'ornament',left:'74%',delay:'-.7s',scale:'.84'},
+        {kind:'bell',left:'86%',delay:'-.5s',scale:'.82'},
+        {kind:'ornament',left:'96%',delay:'-.1s',scale:'.92'}
       ];
-      headerBells.forEach((item,index)=>{
-        const bell=makeBell({className:'bf-header-hanging'});
-        bell.classList.add(`bf-header-hanging-${index}`);
-        bell.style.setProperty('--decor-left',item.left);
-        bell.style.setProperty('--decor-delay',item.delay);
-        bell.style.setProperty('--decor-scale','.68');
-        header.appendChild(bell);
+      hanging.forEach((item,index)=>{
+        let node;
+        if(item.kind==='bell'){
+          node=makeBell({className:'bf-banner-hanging-cutout'});
+        }else{
+          node=document.createElement('span');
+          node.className='bf-hanging-cutout bf-hanging-ornament bf-banner-hanging-cutout';
+          node.setAttribute('aria-hidden','true');
+          node.appendChild(cutout('bf-hanging-cutout-image',holidayAssets.ornaments,'eager'));
+        }
+        node.style.setProperty('--decor-left',item.left);
+        node.style.setProperty('--decor-delay',item.delay);
+        node.style.setProperty('--decor-scale',item.scale);
+        node.dataset.decorIndex=String(index);
+        banner.appendChild(node);
       });
     }
 
-    // Keep the announcement copy clear. No ornaments or garlands are placed here.
-    document.querySelectorAll('.bf-christmas-banner .bf-banner-hanging-cutout')
-      .forEach(node=>node.remove());
-
-    // Bring the same Christmas details to both wholesale entry points.
-    // These are transparent cut-outs layered only at the edges of the hero.
-    const wholesaleHeroes=[...document.querySelectorAll('.wholesale-hub-hero,.wholesale-hero')];
-    wholesaleHeroes.forEach((wholesaleHero,index)=>{
-      wholesaleHero.classList.add('bf-wholesale-christmas-hero');
-      if(!wholesaleHero.querySelector('.bf-wholesale-garland')){
-        wholesaleHero.appendChild(cutout('bf-wholesale-garland',holidayAssets.garland,'eager'));
-      }
-      if(!wholesaleHero.querySelector('.bf-wholesale-tree-cutout')){
-        wholesaleHero.appendChild(cutout('bf-wholesale-tree-cutout',holidayAssets.tree,'eager'));
-      }
-      if(!wholesaleHero.querySelector('.bf-wholesale-hanging')){
-        const pieces=[
-          {kind:'ornament',left:'7%',delay:'-.35s',scale:'.72'},
-          {kind:'bell',left:'93%',delay:'-.7s',scale:'.76'}
-        ];
-        pieces.forEach(item=>{
-          let node;
-          if(item.kind==='bell'){
-            node=makeBell({className:'bf-wholesale-hanging'});
-          }else{
-            node=document.createElement('span');
-            node.className='bf-hanging-cutout bf-hanging-ornament bf-wholesale-hanging';
-            node.setAttribute('aria-hidden','true');
-            node.appendChild(cutout('bf-hanging-cutout-image',holidayAssets.ornaments,'eager'));
-          }
-          node.style.setProperty('--decor-left',item.left);
-          node.style.setProperty('--decor-delay',item.delay);
-          node.style.setProperty('--decor-scale',item.scale);
-          wholesaleHero.appendChild(node);
-        });
-      }
-    });
+    // A transparent tree-and-presents cut-out decorates the homepage hero only.
+    const hero=document.querySelector('.hero-slider');
+    if(hero&&!hero.querySelector('.bf-seasonal-tree-cutout')){
+      hero.appendChild(cutout('bf-seasonal-tree-cutout',holidayAssets.tree,'eager'));
+    }
 
     // The bell artwork includes holly leaves and berries, so footer accents remain transparent.
     const footer=document.querySelector('.footer');
