@@ -423,3 +423,91 @@
 @media(prefers-reduced-motion:reduce){
   .bf-christmas-season .bf-snow-layer{display:none!important}
 }
+
+/* -------------------------------------------------------------------------
+   Photographic Christmas layer.
+   The earlier CSS-drawn baubles, lights, ring motifs and faux hat are disabled.
+   Every decorative object below is an actual photo asset inserted by christmas.js.
+   ------------------------------------------------------------------------- */
+.bf-christmas-season .site-header,
+.bf-christmas-season.home-page .site-header{overflow:visible!important;isolation:isolate}
+.bf-christmas-season .site-header:before,
+.bf-christmas-season .brand-with-logo:after,
+.bf-christmas-season.home-page .hero-slider:after,
+.bf-christmas-season.home-page .hero-slide:first-child .hero-content:before,
+.bf-christmas-season .hero-slider .hero-slide:after,
+.bf-christmas-season .shop-hub-hero:after,
+.bf-christmas-season .wholesale-hero:after{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
+.bf-christmas-season .bf-christmas-banner:before{display:none!important}
+.bf-christmas-season .bf-christmas-lights{display:none!important}
+.bf-christmas-season .hero-slider .hero-slide:before{background:linear-gradient(90deg,rgba(48,23,36,.78) 0%,rgba(74,41,56,.47) 51%,rgba(74,41,56,.12) 100%)!important}
+.bf-christmas-season .dynamic-collection-hero:after{background:linear-gradient(0deg,rgba(52,24,38,.22),transparent 64%)!important}
+.bf-christmas-season .wholesale-product-page:before{background:linear-gradient(115deg,rgba(232,144,174,.08),transparent 55%)!important}
+
+.bf-real-garland{position:relative;z-index:2;width:100%;height:31px;overflow:hidden;background:#f7e8ee;border-bottom:1px solid rgba(168,117,135,.16)}
+.bf-real-garland img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 47%;filter:saturate(.82) contrast(1.03);opacity:.95}
+.bf-real-ornament-rail{position:absolute;z-index:8;top:100%;left:0;right:0;height:0;pointer-events:none}
+.bf-real-ornament{position:absolute;top:-1px;width:48px;height:74px;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;transform-origin:50% 0;filter:drop-shadow(0 5px 7px rgba(70,35,48,.16));}
+.bf-real-ornament-1{left:14%}.bf-real-ornament-2{left:50%;transform:translateX(-50%)}.bf-real-ornament-3{right:14%}
+.bf-real-ornament-thread{position:absolute;top:0;left:50%;width:1px;height:23px;background:linear-gradient(#b08a54,#e0c99c);transform:translateX(-50%);box-shadow:0 0 1px rgba(255,255,255,.8)}
+.bf-real-ornament-photo{position:absolute;top:18px;left:50%;width:44px;height:49px;object-fit:cover;object-position:center;border-radius:50%;transform:translateX(-50%);border:1px solid rgba(255,255,255,.72);box-shadow:0 4px 10px rgba(58,29,42,.18)}
+.bf-real-ornament--bell .bf-real-ornament-photo{width:38px;height:48px;border-radius:42% 42% 48% 48%;object-position:center 43%}
+.bf-real-ornament:focus-visible{outline:2px solid #D9789B;outline-offset:3px;border-radius:20px}
+.bf-real-ornament.is-swinging,.bf-real-ornament.is-ringing{animation:bf-real-swing .88s ease-in-out 1}
+@keyframes bf-real-swing{0%,100%{rotate:0deg}18%{rotate:9deg}38%{rotate:-8deg}58%{rotate:5deg}78%{rotate:-3deg}}
+
+.bf-real-photo-host{position:relative;isolation:isolate;overflow:hidden}
+.bf-real-photo{position:absolute;z-index:1;display:block;pointer-events:none;user-select:none;object-fit:cover;filter:saturate(.86) contrast(1.02);}
+.bf-real-photo-tree{right:0;bottom:-1%;width:clamp(220px,36vw,500px);height:90%;object-position:53% 52%;opacity:.83;mask-image:radial-gradient(ellipse at 59% 57%,#000 35%,rgba(0,0,0,.88) 54%,transparent 81%);}
+.bf-real-photo-bauble{right:2%;top:5%;width:clamp(190px,27vw,365px);height:84%;object-position:center 46%;opacity:.66;mask-image:radial-gradient(ellipse at 58% 48%,#000 32%,rgba(0,0,0,.82) 54%,transparent 78%);}
+.bf-real-photo-garland{right:-2%;bottom:-8%;width:clamp(250px,37vw,500px);height:62%;object-position:center 42%;opacity:.72;mask-image:radial-gradient(ellipse at 58% 57%,#000 34%,rgba(0,0,0,.82) 57%,transparent 83%);}
+.bf-real-photo-holly{right:-26px;top:-20px;width:clamp(150px,20vw,280px);height:clamp(125px,17vw,225px);object-position:center 48%;opacity:.48;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse at 53% 50%,#000 28%,rgba(0,0,0,.8) 52%,transparent 80%);}
+.bf-christmas-season .bf-real-photo-host>.container,
+.bf-christmas-season .bf-real-photo-host>.hero-content,
+.bf-christmas-season .bf-real-photo-host>.wholesale-hero-copy{position:relative;z-index:2}
+.bf-christmas-season .hero-slider .hero-slide{isolation:isolate}
+.bf-christmas-season .hero-slider .hero-content{position:relative;z-index:4}
+.bf-christmas-season .hero-slider .hero-shade{z-index:2}
+.bf-christmas-season .hero-slider .bf-real-photo{z-index:3}
+.bf-christmas-season .shop-hub-hero .bf-real-photo-tree,
+.bf-christmas-season .wholesale-hero .bf-real-photo-garland,
+.bf-christmas-season .wholesale-hub-hero .bf-real-photo-garland{opacity:.54}
+.bf-christmas-season .dynamic-collection-hero .bf-real-photo-holly,
+.bf-christmas-season .polished-category-head .bf-real-photo-holly{z-index:0;opacity:.42}
+.bf-christmas-season .pdp .bf-real-photo-holly,
+.bf-christmas-season .wholesale-product-page .bf-real-photo-holly{z-index:0;opacity:.25;width:190px;height:150px}
+
+.bf-real-footer-holly{position:absolute;z-index:0;bottom:-30px;width:clamp(125px,18vw,230px);height:clamp(105px,14vw,175px);object-fit:cover;opacity:.46;pointer-events:none;filter:saturate(.82);mask-image:radial-gradient(ellipse at center,#000 28%,rgba(0,0,0,.76) 54%,transparent 81%)}
+.bf-real-footer-holly-left{left:-30px;transform:rotate(-9deg)}
+.bf-real-footer-holly-right{right:-30px;transform:scaleX(-1) rotate(-8deg)}
+.bf-christmas-season .footer{position:relative;isolation:isolate;overflow:hidden}
+.bf-christmas-season .footer>.container,.bf-christmas-season .footer>.footer-wordmark,.bf-christmas-season .footer>.footer-bottom{position:relative;z-index:1}
+
+.bf-real-hat-anchor{position:relative!important;overflow:visible!important}
+.bf-real-santa-hat{position:absolute;z-index:7;top:4px;left:5px;width:clamp(48px,5.4vw,70px);height:auto;max-height:54px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(60,28,40,.2));transform:rotate(-13deg);transform-origin:70% 80%}
+
+.bf-real-confetti-burst{position:fixed;z-index:120;display:block;width:clamp(170px,21vw,255px);height:clamp(170px,21vw,255px);object-fit:cover;pointer-events:none;user-select:none;mix-blend-mode:multiply;filter:saturate(1.18) contrast(1.08);mask-image:radial-gradient(circle at center,#000 32%,rgba(0,0,0,.86) 53%,transparent 78%);transform:translate(-50%,-50%);animation:bf-real-confetti-pop .82s cubic-bezier(.16,.8,.22,1) both}
+@keyframes bf-real-confetti-pop{0%{opacity:0;scale:.12;rotate:-14deg}24%{opacity:.96;scale:.96;rotate:7deg}100%{opacity:0;scale:1.2;rotate:15deg}}
+
+@media(max-width:700px){
+  .bf-real-garland{height:24px}
+  .bf-real-ornament{width:37px;height:59px}
+  .bf-real-ornament-1{left:9%}.bf-real-ornament-2{display:none}.bf-real-ornament-3{right:9%}
+  .bf-real-ornament-thread{height:17px}
+  .bf-real-ornament-photo{top:14px;width:35px;height:39px}
+  .bf-real-ornament--bell .bf-real-ornament-photo{width:32px;height:38px}
+  .bf-real-photo-tree{right:-35px;width:57%;height:58%;opacity:.48}
+  .bf-real-photo-bauble{right:-8px;top:auto;bottom:3%;width:49%;height:52%;opacity:.38}
+  .bf-real-photo-garland{right:-40px;width:66%;height:46%;opacity:.43}
+  .bf-real-photo-holly{right:-28px;top:-15px;width:150px;height:125px;opacity:.34}
+  .bf-real-santa-hat{width:46px;max-height:39px;top:4px;left:4px}
+  .bf-real-footer-holly{width:112px;height:94px;opacity:.3;bottom:-22px}
+  .bf-real-confetti-burst{width:180px;height:180px}
+}
+@media(prefers-reduced-motion:reduce){
+  .bf-real-ornament.is-swinging,.bf-real-ornament.is-ringing{animation:none!important}
+  .bf-real-confetti-burst{display:none!important}
+}
+.bf-christmas-season .pdp>*:not(.bf-real-photo),
+.bf-christmas-season .wholesale-product-page>*:not(.bf-real-photo),
+.bf-christmas-season .polished-category-head>*:not(.bf-real-photo){position:relative;z-index:2}
