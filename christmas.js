@@ -1,4 +1,4 @@
-/* Band Factory seasonal storefront treatment. Admin remains untouched. */
+/* Band Factory seasonal storefront treatment. Admin stays completely untouched. */
 (()=>{
   const boot=()=>{
     const body=document.body;
@@ -6,7 +6,7 @@
     if(body.classList.contains('bf-christmas-ready'))return;
     body.classList.add('bf-christmas-season','bf-christmas-ready');
 
-    // Keep public category navigation aligned with the admin-visible catalogue.
+    // Keep every storefront category menu in step with the admin's visible catalogue.
     const syncCategoryNavigation=async()=>{
       try{
         const categories=await window.BFCatalog?.loadCategories?.();
@@ -17,13 +17,14 @@
           menu.innerHTML=visible.map(c=>`<a href="${escapeMarkup(window.BFCatalog.categoryUrl(c))}" role="menuitem"><span>${escapeMarkup(c.name||'Collection')}</span><i aria-hidden="true">→</i></a>`).join('');
         });
         document.querySelectorAll('.category-switcher [data-cat]').forEach(link=>{
-          link.hidden=!visible.some(c=>c.id===link.dataset.cat);
+          const category=visible.find(c=>c.id===link.dataset.cat);
+          link.hidden=!category;
         });
       }catch(error){console.warn('Category navigation could not be refreshed.',error);}
     };
     syncCategoryNavigation();
 
-    // Remove stale injected shopping modules from older Christmas versions.
+    // Remove any older injected campaign content that may remain in cached markup.
     document.querySelectorAll('.bf-xmas-shopping,.bf-holiday-shop').forEach(node=>node.remove());
 
     const bar=document.createElement('aside');
@@ -33,12 +34,14 @@
     bar.innerHTML='<div class="bf-christmas-copy"><span class="bf-christmas-message">Christmas is here! Find something special for your loved ones.</span></div><a class="bf-christmas-cta" href="shop.html">Shop now <span aria-hidden="true">→</span></a>';
     body.insertBefore(bar,body.firstChild);
 
-    // Keep the existing natural snowfall and reduced-motion support.
+    // Natural, layered snowfall across the storefront. Tiny particles replace decorative snowflake glyphs.
+    // The effect stays behind navigation and never intercepts clicks.
     if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
       const layer=document.createElement('div');
       layer.className='bf-snow-layer';
       layer.setAttribute('aria-hidden','true');
-      const count=window.matchMedia?.('(max-width: 700px)').matches?46:76;
+      const mobile=window.matchMedia?.('(max-width: 700px)').matches;
+      const count=mobile?46:76;
       for(let i=0;i<count;i++){
         const flake=document.createElement('span');
         flake.className='bf-snowflake';
@@ -61,13 +64,14 @@
       body.appendChild(layer);
     }
 
-    // Existing scroll behavior: hide on down, reveal on up.
+    // Hide the header while scrolling down, reveal it while scrolling up.
     const header=document.querySelector('.site-header');
     if(header){
       let lastY=Math.max(0,window.scrollY||0),scheduled=false;
       const update=()=>{
         const y=Math.max(0,window.scrollY||0),delta=y-lastY;
-        if(document.body.classList.contains('menu-open')||y<130)header.classList.remove('bf-header-hidden');
+        if(document.body.classList.contains('menu-open'))header.classList.remove('bf-header-hidden');
+        else if(y<130)header.classList.remove('bf-header-hidden');
         else if(delta>7)header.classList.add('bf-header-hidden');
         else if(delta<-5)header.classList.remove('bf-header-hidden');
         lastY=y;scheduled=false;
@@ -75,134 +79,173 @@
       window.addEventListener('scroll',()=>{if(!scheduled){window.requestAnimationFrame(update);scheduled=true;}},{passive:true});
     }
 
+    // Close the full-screen mobile menu when tapping outside the panel or navigating.
     const menu=document.querySelector('.mobile-menu');
     if(menu){
-      menu.addEventListener('click',event=>{
-        if(event.target===menu){
-          menu.classList.remove('open');body.classList.remove('menu-open');
-          document.querySelector('.mobile-toggle')?.setAttribute('aria-expanded','false');
-        }
-      });
+      menu.addEventListener('click',event=>{if(event.target===menu){menu.classList.remove('open');document.body.classList.remove('menu-open');document.querySelector('.mobile-toggle')?.setAttribute('aria-expanded','false');}});
     }
 
-    // Authentic seasonal assets selected from Pixabay. No stock thumbnails are
-    // cropped into fake icons; images are used as complete photos/cutouts.
-    const assets={
-      garland:'https://cdn.pixabay.com/photo/2018/12/23/13/59/christmas-garland-3891232_1280.jpg',
-      bells:'https://cdn.pixabay.com/photo/2019/12/15/16/58/bells-4697562_1280.jpg',
-      holly:'https://cdn.pixabay.com/photo/2021/12/04/10/44/holly-6844951_1280.jpg',
+    // Transparent seasonal cut-outs. No rectangular photography is used for decorations.
+    const holidayAssets={
+      garland:'https://cdn.pixabay.com/photo/2017/12/02/21/09/frame-2993725_1280.png',
+      ornaments:'https://pngaz.com/media/png/8d/christmasornaments-3966a7.png',
+      bells:'https://pngaz.com/media/png/a7/christmas-bells-227546.png',
       tree:'https://cdn.pixabay.com/photo/2020/12/07/08/29/christmas-5810921_1280.png',
-      redBauble:'https://cdn.pixabay.com/photo/2022/12/17/22/02/christmas-7662441_1280.jpg',
-      goldBauble:'https://cdn.pixabay.com/photo/2019/12/06/19/08/christmas-4678027_1280.jpg',
-      santaHat:'https://cdn.pixabay.com/photo/2016/12/09/21/41/santa-hat-1896083_1280.jpg'
+      santaHat:'https://cdn.pixabay.com/photo/2012/04/28/18/17/santas-hat-43847_1280.png'
     };
-    const photo=(className,src,loading='lazy')=>{
+    const cutout=(className,src,loading='lazy')=>{
       const img=document.createElement('img');
-      img.className=className;img.src=src;img.alt='';img.setAttribute('aria-hidden','true');
-      img.decoding='async';img.loading=loading;img.draggable=false;
+      img.className=className;
+      img.src=src;
+      img.alt='';
+      img.setAttribute('aria-hidden','true');
+      img.decoding='async';
+      img.loading=loading;
+      img.draggable=false;
+      img.addEventListener('error',()=>{img.remove();},{once:true});
       return img;
     };
 
-    // Real pine garland details frame the outer header corners without covering navigation.
-    if(header&&!header.querySelector('.bf-real-garland-corner')){
-      header.append(photo('bf-real-garland-corner bf-real-garland-left',assets.garland,'eager'));
-      header.append(photo('bf-real-garland-corner bf-real-garland-right',assets.garland,'eager'));
+    // A transparent garland cut-out frames the upper header edge. Navigation stays above it.
+    if(header&&!header.querySelector('.bf-transparent-garland')){
+      header.appendChild(cutout('bf-transparent-garland','https://cdn.pixabay.com/photo/2017/12/02/21/09/frame-2993725_1280.png','eager'));
     }
 
-    // Two full photographic bauble crops hang from the announcement strip.
-    if(!bar.querySelector('.bf-photo-bauble')){
-      [
-        {src:assets.goldBauble,tone:'is-gold',side:'13%'},
-        {src:assets.redBauble,tone:'is-rose',side:'82%'}
-      ].forEach(item=>{
-        const ornament=document.createElement('span');
-        ornament.className=`bf-photo-bauble ${item.tone}`;
-        ornament.style.left=item.side;
-        ornament.setAttribute('aria-hidden','true');
-        ornament.append(photo('',item.src,'eager'));
-        bar.append(ornament);
+    // Use a user-triggered chime for every interactive bell, never autoplay.
+    const playBellChime=()=>{
+      try{
+        const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+        if(!AudioContextClass)return;
+        const ctx=new AudioContextClass();
+        const now=ctx.currentTime;
+        [1760,2217,1976,2637].forEach((frequency,index)=>{
+          const osc=ctx.createOscillator();
+          const gain=ctx.createGain();
+          const onset=now+index*.115;
+          osc.type='sine';
+          osc.frequency.setValueAtTime(frequency,onset);
+          gain.gain.setValueAtTime(.0001,onset);
+          gain.gain.exponentialRampToValueAtTime(.04,onset+.012);
+          gain.gain.exponentialRampToValueAtTime(.0001,onset+.4);
+          osc.connect(gain);gain.connect(ctx.destination);
+          osc.start(onset);osc.stop(onset+.43);
+        });
+        window.setTimeout(()=>ctx.close().catch(()=>{}),900);
+      }catch(error){/* Decorative sound is optional. */}
+    };
+    const makeBell=({className='',src=holidayAssets.bells,label='Play a Christmas bell chime'}={})=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.className=`bf-hanging-cutout bf-hanging-bell ${className}`.trim();
+      button.setAttribute('aria-label',label);
+      button.title=label;
+      button.appendChild(cutout('bf-hanging-cutout-image',src,'eager'));
+      button.addEventListener('click',()=>{
+        button.classList.remove('is-jingling');
+        void button.offsetWidth;
+        button.classList.add('is-jingling');
+        window.setTimeout(()=>button.classList.remove('is-jingling'),850);
+        playBellChime();
       });
-      const bell=document.createElement('button');
-      bell.type='button';bell.className='bf-real-bell-trigger';
-      bell.setAttribute('aria-label','Play a Christmas bell chime');
-      bell.title='Play a Christmas chime';
-      bell.append(photo('',assets.bells,'eager'));
-      bar.append(bell);
-      bell.addEventListener('click',()=>{
-        bell.classList.remove('is-jingling');void bell.offsetWidth;bell.classList.add('is-jingling');
-        window.setTimeout(()=>bell.classList.remove('is-jingling'),800);
-        try{
-          const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-          if(!AudioContextClass)return;
-          const ctx=new AudioContextClass(),now=ctx.currentTime;
-          [1760,2217,1976,2637].forEach((frequency,index)=>{
-            const osc=ctx.createOscillator(),gain=ctx.createGain(),start=now+index*.12;
-            osc.type='sine';osc.frequency.setValueAtTime(frequency,start);
-            gain.gain.setValueAtTime(.0001,start);
-            gain.gain.exponentialRampToValueAtTime(.038,start+.014);
-            gain.gain.exponentialRampToValueAtTime(.0001,start+.40);
-            osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.43);
-          });
-          window.setTimeout(()=>ctx.close().catch(()=>{}),1000);
-        }catch(error){/* A sound effect is optional; visual movement still works. */}
+      return button;
+    };
+
+    // Two small garland clusters and bells finish the header without sitting over the logo.
+    if(header&&!header.querySelector('.bf-header-ornament-cluster')){
+      const left=cutout('bf-header-ornament-cluster bf-header-ornament-left',holidayAssets.ornaments,'eager');
+      const right=cutout('bf-header-ornament-cluster bf-header-ornament-right',holidayAssets.ornaments,'eager');
+      header.append(left,right);
+    }
+
+    // More hanging ornaments and bells, spaced around the announcement copy.
+    const banner=document.querySelector('.bf-christmas-banner');
+    if(banner&&!banner.querySelector('.bf-hanging-cutout')){
+      const hanging=[
+        {kind:'ornament',left:'4%',delay:'-.4s',scale:'.92'},
+        {kind:'bell',left:'14%',delay:'-.9s',scale:'.82'},
+        {kind:'ornament',left:'26%',delay:'-.2s',scale:'.84'},
+        {kind:'ornament',left:'74%',delay:'-.7s',scale:'.84'},
+        {kind:'bell',left:'86%',delay:'-.5s',scale:'.82'},
+        {kind:'ornament',left:'96%',delay:'-.1s',scale:'.92'}
+      ];
+      hanging.forEach((item,index)=>{
+        let node;
+        if(item.kind==='bell'){
+          node=makeBell({className:'bf-banner-hanging-cutout'});
+        }else{
+          node=document.createElement('span');
+          node.className='bf-hanging-cutout bf-hanging-ornament bf-banner-hanging-cutout';
+          node.setAttribute('aria-hidden','true');
+          node.appendChild(cutout('bf-hanging-cutout-image',holidayAssets.ornaments,'eager'));
+        }
+        node.style.setProperty('--decor-left',item.left);
+        node.style.setProperty('--decor-delay',item.delay);
+        node.style.setProperty('--decor-scale',item.scale);
+        node.dataset.decorIndex=String(index);
+        banner.appendChild(node);
       });
     }
 
-    // A single transparent tree-and-presents cutout decorates the homepage hero.
+    // A transparent tree-and-presents cut-out decorates the homepage hero only.
     const hero=document.querySelector('.hero-slider');
-    if(hero&&!hero.querySelector('.bf-seasonal-tree-corner'))hero.append(photo('bf-seasonal-tree-corner',assets.tree,'eager'));
-
-    // Photographic holly details sit at the footer edges across public pages.
-    const footer=document.querySelector('.footer');
-    if(footer&&!footer.querySelector('.bf-footer-holly-photo')){
-      footer.append(photo('bf-footer-holly-photo bf-footer-holly-left',assets.holly));
-      footer.append(photo('bf-footer-holly-photo bf-footer-holly-right',assets.holly));
+    if(hero&&!hero.querySelector('.bf-seasonal-tree-cutout')){
+      hero.appendChild(cutout('bf-seasonal-tree-cutout',holidayAssets.tree,'eager'));
     }
 
-    // A small real Santa-hat photograph appears only on two selected product cards.
+    // The bell artwork includes holly leaves and berries, so footer accents remain transparent.
+    const footer=document.querySelector('.footer');
+    if(footer&&!footer.querySelector('.bf-footer-holly-cutout')){
+      footer.appendChild(cutout('bf-footer-holly-cutout bf-footer-holly-left',holidayAssets.bells));
+      footer.appendChild(cutout('bf-footer-holly-cutout bf-footer-holly-right',holidayAssets.bells));
+    }
+
+    // Only selected cards get a tiny hat pinned to the card's top-right corner.
+    // Never fall back to the image element, so the product photo cannot be covered.
     const decorateSelectedCards=()=>{
       const cards=[...document.querySelectorAll('.home-product,.product-card,.catalog-tile')];
       cards.forEach((card,index)=>{
         if(index!==0&&index!==5)return;
-        if(card.querySelector('.bf-santa-photo-badge'))return;
-        const media=card.querySelector('.image,.product-media,.catalog-tile-media')||card;
-        media.classList.add('bf-card-hat-anchor');
-        media.append(photo('bf-santa-photo-badge',assets.santaHat));
+        if(card.querySelector(':scope > .bf-santa-hat-corner'))return;
+        card.classList.add('bf-santa-hat-card-anchor');
+        card.appendChild(cutout('bf-santa-hat-corner',holidayAssets.santaHat));
       });
     };
     decorateSelectedCards();
-    const roots=['#homeProducts','.catalog-page-grid','.catalog','.product-grid','#shopProducts']
+    const cardRoots=['#homeProducts','.catalog-page-grid','.catalog','.product-grid','#shopProducts']
       .map(selector=>document.querySelector(selector)).filter(Boolean);
-    if(roots.length&&'MutationObserver'in window){
-      const observer=new MutationObserver(decorateSelectedCards);
-      roots.forEach(root=>observer.observe(root,{childList:true,subtree:true}));
+    if(cardRoots.length&&'MutationObserver'in window){
+      const cardObserver=new MutationObserver(decorateSelectedCards);
+      cardRoots.forEach(root=>cardObserver.observe(root,{childList:true,subtree:true}));
     }
 
-    // Small, short-lived paper confetti, triggered only by deliberate shop actions.
-    const palette=['#E890AE','#F4B6CA','#D8B77B','#FFFFFF','#A94F70'];
+    // Small paper confetti bursts are triggered only by a deliberate shopping click.
+    const confettiColors=['#E890AE','#F4B6CA','#D8B77B','#FFFFFF','#A94F70'];
     const burstConfetti=(x,y)=>{
-      const burst=document.createElement('div');burst.className='bf-confetti-burst';
+      const burst=document.createElement('div');
+      burst.className='bf-confetti-burst';
       burst.style.left=`${x}px`;burst.style.top=`${y}px`;
-      for(let i=0;i<18;i++){
+      for(let i=0;i<20;i++){
         const bit=document.createElement('i');
-        const angle=(Math.PI*2*i/18)+(Math.random()-.5)*.32;
-        const distance=30+Math.random()*62;
+        const angle=(Math.PI*2*i/20)+(Math.random()-.5)*.34;
+        const distance=34+Math.random()*72;
         bit.style.setProperty('--piece-x',`${Math.cos(angle)*distance}px`);
-        bit.style.setProperty('--piece-y',`${Math.sin(angle)*distance-14}px`);
-        bit.style.setProperty('--piece-rotate',`${Math.round(Math.random()*460-230)}deg`);
-        bit.style.setProperty('--piece-color',palette[i%palette.length]);
-        bit.style.setProperty('--piece-w',`${3+Math.random()*3.5}px`);
-        bit.style.setProperty('--piece-h',`${5+Math.random()*6}px`);
-        bit.style.setProperty('--piece-delay',`${Math.round(Math.random()*45)}ms`);
-        burst.append(bit);
+        bit.style.setProperty('--piece-y',`${Math.sin(angle)*distance-18}px`);
+        bit.style.setProperty('--piece-rotate',`${Math.round(Math.random()*520-260)}deg`);
+        bit.style.setProperty('--piece-color',confettiColors[i%confettiColors.length]);
+        bit.style.setProperty('--piece-w',`${3+Math.random()*4}px`);
+        bit.style.setProperty('--piece-h',`${5+Math.random()*7}px`);
+        if(i%4===0)bit.style.setProperty('--piece-radius','50%');
+        bit.style.setProperty('--piece-delay',`${Math.round(Math.random()*55)}ms`);
+        burst.appendChild(bit);
       }
-      document.body.append(burst);window.setTimeout(()=>burst.remove(),1050);
+      document.body.appendChild(burst);
+      window.setTimeout(()=>burst.remove(),1150);
     };
     document.addEventListener('click',event=>{
       const trigger=event.target.closest('a.btn:not(.ghost),button.btn:not(.ghost),.bf-christmas-cta,.product-buy,.small-btn.primary,.wholesale-product-add,.wholesale-add-selection');
       if(!trigger||trigger.disabled||trigger.classList.contains('bf-real-bell-trigger'))return;
       const rect=trigger.getBoundingClientRect();
-      burstConfetti(rect.left+rect.width/2,rect.top+Math.min(rect.height/2,22));
+      burstConfetti(rect.left+rect.width/2,rect.top+Math.min(rect.height/2,24));
     },{passive:true});
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
