@@ -876,3 +876,407 @@
   .bf-hanging-bell.is-jingling,
   .bf-confetti-burst i{animation:none!important}
 }
+
+
+/* ==========================================================================
+   DECEMBER 2026 VISUAL FIXES
+   Header controls sit above seasonal artwork, hero photos keep their natural
+   proportions on desktop, and every wholesale route receives the same
+   Band Factory holiday treatment.
+   ========================================================================== */
+
+/* Header: keep the Christmas garland visible without letting it compete with
+   the hamburger, navigation labels, logo or shopping bag. */
+.bf-christmas-season .site-header{
+  z-index:110;
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  background:rgba(255,254,253,.985);
+  color:#30232a;
+}
+.bf-christmas-season .site-header .nav-wrap{
+  position:relative;
+  z-index:12;
+  isolation:isolate;
+}
+.bf-christmas-season .site-header .nav-left,
+.bf-christmas-season .site-header .nav-right{
+  position:relative;
+  z-index:14;
+}
+.bf-christmas-season .site-header .brand-with-logo{
+  position:relative;
+  z-index:15;
+  padding:5px 13px;
+  border:1px solid rgba(168,117,135,.2);
+  border-radius:14px;
+  background:rgba(255,254,253,.96);
+  box-shadow:0 3px 13px rgba(74,41,56,.09);
+  color:#30232a!important;
+}
+.bf-christmas-season .site-header .nav-left>.nav-link,
+.bf-christmas-season .site-header .nav-left .shop-nav-trigger,
+.bf-christmas-season .site-header .nav-right>.nav-link{
+  position:relative;
+  z-index:14;
+  min-height:34px;
+  padding:6px 11px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(168,117,135,.2);
+  border-radius:999px;
+  background:rgba(255,254,253,.96);
+  box-shadow:0 3px 12px rgba(74,41,56,.07);
+  color:#4a2938!important;
+  white-space:nowrap;
+}
+.bf-christmas-season .site-header .nav-left .shop-nav-trigger{
+  gap:4px;
+  padding:0 8px 0 11px;
+}
+.bf-christmas-season .site-header .nav-left .shop-nav-trigger .shop-main-link{
+  color:#4a2938!important;
+}
+.bf-christmas-season .site-header .nav-left .shop-dropdown-toggle{
+  width:24px;
+  height:24px;
+  border:1px solid rgba(168,117,135,.22);
+  border-radius:50%;
+  color:#4a2938;
+}
+.bf-christmas-season .site-header .nav-right .bag-button{
+  position:relative;
+  z-index:15;
+  width:40px;
+  height:40px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(168,117,135,.24);
+  border-radius:50%;
+  background:rgba(255,254,253,.97);
+  box-shadow:0 3px 12px rgba(74,41,56,.09);
+  color:#4a2938!important;
+}
+.bf-christmas-season .site-header .bag-mark{
+  background:transparent!important;
+  color:inherit;
+}
+.bf-christmas-season .site-header .bag-count{
+  border-color:#fffefd!important;
+  background:#4a2938;
+  color:#fff;
+}
+.bf-christmas-season .bf-transparent-garland{
+  z-index:1;
+  top:0;
+  height:100%;
+  opacity:.56;
+  object-fit:cover;
+  object-position:center top;
+}
+.bf-christmas-season .bf-header-ornament-cluster{
+  z-index:2;
+  opacity:.68;
+  pointer-events:none;
+}
+.bf-christmas-season .site-header .nav-link:after{
+  bottom:3px;
+  left:12px;
+  right:calc(100% - 12px);
+  background:#a87587;
+}
+.bf-christmas-season .site-header .nav-link:hover:after{
+  right:12px;
+}
+
+@media(max-width:900px){
+  .bf-christmas-season .site-header{
+    min-height:64px;
+  }
+  .bf-christmas-season .site-header .nav-wrap{
+    width:calc(100% - 22px);
+    height:64px;
+    min-height:64px;
+    gap:7px;
+  }
+  .bf-christmas-season .bf-transparent-garland{
+    top:0;
+    height:64px;
+    opacity:.62;
+    object-fit:cover;
+    object-position:center top;
+  }
+  .bf-christmas-season .bf-header-ornament-cluster{
+    top:-5px;
+    width:clamp(72px,20vw,94px);
+    height:68px;
+    opacity:.72;
+  }
+  .bf-christmas-season .bf-header-ornament-left{left:-17px}
+  .bf-christmas-season .bf-header-ornament-right{right:-17px}
+  .bf-christmas-season .site-header .mobile-toggle{
+    position:relative;
+    z-index:15;
+    width:40px;
+    height:40px;
+    border:1px solid rgba(168,117,135,.24);
+    border-radius:50%;
+    background:rgba(255,254,253,.97);
+    box-shadow:0 3px 12px rgba(74,41,56,.09);
+    color:#4a2938!important;
+  }
+  .bf-christmas-season .site-header .mobile-toggle span,
+  .bf-christmas-season .site-header .mobile-toggle:before,
+  .bf-christmas-season .site-header .mobile-toggle:after{
+    background:#4a2938!important;
+  }
+  .bf-christmas-season .site-header .brand-with-logo{
+    padding:4px 9px;
+    border-radius:12px;
+    gap:7px;
+  }
+  .bf-christmas-season .site-header .brand-with-logo img{
+    width:34px;
+    height:34px;
+  }
+  .bf-christmas-season .site-header .brand-with-logo>span{
+    font-size:13px;
+    letter-spacing:.14em;
+  }
+  .bf-christmas-season .site-header .brand-with-logo>span small{
+    font-size:5px;
+    margin-top:5px;
+  }
+  .bf-christmas-season .site-header .nav-right .bag-button{
+    width:40px;
+    height:40px;
+  }
+  .bf-christmas-season .site-header .bag-mark{
+    width:28px;
+    height:30px;
+  }
+  .bf-christmas-season .site-header .bag-icon{
+    width:22px;
+    height:22px;
+  }
+}
+@media(max-width:360px){
+  .bf-christmas-season .site-header .brand-with-logo{
+    gap:5px;
+    padding:4px 6px;
+  }
+  .bf-christmas-season .site-header .brand-with-logo img{
+    width:30px;
+    height:30px;
+  }
+  .bf-christmas-season .site-header .brand-with-logo>span{
+    font-size:11px;
+  }
+}
+
+/* Homepage hero: the first and third campaign files are portrait photos. Fit
+   them to the hero height on desktop instead of enlarging them until their
+   edges and key details disappear outside the viewport. */
+@media(min-width:901px){
+  .bf-christmas-season.home-page .hero-slider{
+    height:clamp(560px,82svh,790px);
+    min-height:clamp(560px,82svh,790px);
+  }
+  .bf-christmas-season.home-page .hero-slider .hero-slide{
+    background-size:auto 100%;
+    background-position:right center;
+    background-repeat:no-repeat;
+  }
+  .bf-christmas-season.home-page .hero-slider .hero-shade{
+    background:
+      linear-gradient(90deg,rgba(23,20,22,.93) 0%,rgba(23,20,22,.78) 38%,rgba(23,20,22,.2) 72%,rgba(23,20,22,.035) 100%),
+      linear-gradient(0deg,rgba(15,14,15,.18),transparent 62%);
+  }
+  .bf-christmas-season.home-page .hero-slider .hero-content{
+    max-width:min(720px,56%);
+    padding-bottom:clamp(72px,9vh,100px);
+  }
+  .bf-christmas-season.home-page .bf-seasonal-tree-cutout{
+    right:clamp(20px,4vw,64px);
+    width:clamp(98px,10vw,150px);
+    max-height:44%;
+    opacity:.66;
+  }
+}
+@media(max-width:900px){
+  .bf-christmas-season.home-page .hero-slider .hero-slide{
+    background-size:cover;
+    background-position:center 34%;
+  }
+}
+
+/* Wholesale hub: festive pink, berry and champagne detailing that feels
+   related to the seasonal storefront without making the page hard to read. */
+.bf-christmas-season .wholesale-hub-hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,255,255,.16) 0 1px,transparent 3px),
+    radial-gradient(circle at 82% 24%,rgba(216,183,123,.28) 0 2px,transparent 5px),
+    radial-gradient(circle at 70% 78%,rgba(255,255,255,.12) 0 1px,transparent 4px),
+    linear-gradient(118deg,#3d2431 0%,#6d4055 56%,#a87587 100%);
+  border-bottom:1px solid rgba(216,183,123,.62);
+}
+.bf-christmas-season .wholesale-hub-hero:after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:14px;
+  border:1px solid rgba(244,182,202,.24);
+  pointer-events:none;
+}
+.bf-christmas-season .wholesale-hub-hero .container{
+  position:relative;
+  z-index:2;
+}
+.bf-christmas-season .wholesale-hub-hero-shape{
+  border-color:rgba(244,182,202,.34);
+  box-shadow:0 0 0 70px rgba(216,183,123,.045),0 0 0 140px rgba(255,255,255,.025);
+}
+.bf-christmas-season .wholesale-hub-card{
+  border-color:rgba(168,117,135,.24);
+}
+.bf-christmas-season .wholesale-hub-card-tag{
+  background:linear-gradient(110deg,#4a2938,#87536a);
+  color:#fff8fb;
+  border:1px solid rgba(216,183,123,.7);
+}
+.bf-christmas-season .wholesale-distribution-callout{
+  background:linear-gradient(110deg,#4a2938 0%,#71445a 70%,#87536a 100%);
+  border-color:rgba(216,183,123,.58);
+}
+.bf-christmas-season .wholesale-distribution-callout>a{
+  color:#f5dfb0;
+  border-color:#d8b77b;
+}
+
+/* Other Products Wholesale: bring its hero, catalogue cards and controls into
+   the same seasonal visual system as the hairband wholesale builder. */
+.bf-christmas-season .wholesale-products-page{
+  background:linear-gradient(180deg,#fff7fa 0%,#fffefd 52%,#fff8fa 100%);
+}
+.bf-christmas-season .wholesale-products-hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 11% 18%,rgba(255,255,255,.15) 0 1px,transparent 3px),
+    radial-gradient(circle at 88% 28%,rgba(216,183,123,.3) 0 2px,transparent 5px),
+    linear-gradient(118deg,#4a2938 0%,#87536a 68%,#b67a91 100%);
+  border-bottom:1px solid rgba(216,183,123,.58);
+}
+.bf-christmas-season .wholesale-products-hero:after{
+  content:"";
+  position:absolute;
+  inset:13px;
+  border:1px solid rgba(244,182,202,.22);
+  pointer-events:none;
+}
+.bf-christmas-season .wholesale-products-hero>.container{
+  position:relative;
+  z-index:1;
+}
+.bf-christmas-season .wholesale-products-crumb{
+  color:rgba(255,248,251,.72);
+}
+.bf-christmas-season .wholesale-products-crumb a,
+.bf-christmas-season .wholesale-products-eyebrow{
+  color:#f7dce7;
+}
+.bf-christmas-season .wholesale-products-hero h1{
+  color:#fff;
+}
+.bf-christmas-season .wholesale-products-hero p{
+  color:rgba(255,248,251,.86);
+}
+.bf-christmas-season .wholesale-products-kicker{
+  color:#a87587;
+}
+.bf-christmas-season .wholesale-products-toolbar{
+  border-color:rgba(168,117,135,.25);
+}
+.bf-christmas-season .wholesale-products-toolbar h2{
+  color:#34252d;
+}
+.bf-christmas-season .wholesale-product-card{
+  border-color:rgba(168,117,135,.22);
+  box-shadow:0 8px 24px rgba(74,41,56,.045);
+}
+.bf-christmas-season .wholesale-product-card:hover{
+  border-color:#d8a5b8;
+  box-shadow:0 18px 42px rgba(74,41,56,.11);
+}
+.bf-christmas-season .wholesale-product-media{
+  background:linear-gradient(145deg,#fff2f7,#f7e8ee);
+}
+.bf-christmas-season .wholesale-product-media:after{
+  border-color:rgba(168,117,135,.2);
+}
+.bf-christmas-season .wholesale-product-badge{
+  background:#4a2938;
+  color:#fff8fb;
+  border-color:rgba(216,183,123,.48);
+}
+.bf-christmas-season .wholesale-product-badge.preorder{
+  background:#a87587;
+  color:#fff;
+}
+.bf-christmas-season .wholesale-save-pill{
+  background:#fadce7;
+  color:#674454;
+}
+.bf-christmas-season .wholesale-price-line{
+  background:#fff7fa;
+  border-color:rgba(168,117,135,.18);
+}
+.bf-christmas-season .wholesale-price-line span,
+.bf-christmas-season .wholesale-product-date{
+  color:#946c7b;
+}
+.bf-christmas-season .wholesale-search,
+.bf-christmas-season .wholesale-sort{
+  border-color:rgba(168,117,135,.25);
+  background:#fff;
+}
+.bf-christmas-season .wholesale-products-empty,
+.bf-christmas-season .wholesale-products-loading{
+  border-color:rgba(168,117,135,.22);
+  background:#fff;
+}
+
+/* Keep the bundle-builder hero festive but give its message a clear, framed
+   reading area over the holiday campaign photo. */
+.bf-christmas-season .wholesale-hero{
+  position:relative;
+  isolation:isolate;
+}
+.bf-christmas-season .wholesale-hero:before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:14px;
+  border:1px solid rgba(244,182,202,.24);
+  pointer-events:none;
+}
+.bf-christmas-season .wholesale-hero-copy{
+  position:relative;
+  z-index:2;
+}
+.bf-christmas-season .wholesale-hero .hero-note{
+  z-index:3;
+}
+@media(max-width:700px){
+  .bf-christmas-season .wholesale-hub-hero:after,
+  .bf-christmas-season .wholesale-products-hero:after,
+  .bf-christmas-season .wholesale-hero:before{
+    inset:8px;
+  }
+}
