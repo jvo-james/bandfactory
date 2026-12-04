@@ -150,11 +150,38 @@
       return button;
     };
 
-    // Two small garland clusters and bells finish the header without sitting over the logo.
+    // Two small garland clusters frame the header while the navigation stays readable.
     if(header&&!header.querySelector('.bf-header-ornament-cluster')){
       const left=cutout('bf-header-ornament-cluster bf-header-ornament-left',holidayAssets.ornaments,'eager');
       const right=cutout('bf-header-ornament-cluster bf-header-ornament-right',holidayAssets.ornaments,'eager');
       header.append(left,right);
+    }
+
+    // Add a few separate hanging cut-outs to the header garland. They sit in the
+    // gaps around the logo/navigation, not over the actual controls.
+    if(header&&!header.querySelector('.bf-header-hanging')){
+      const headerDecor=[
+        {kind:'ornament',left:'8%',delay:'-.6s',scale:'.68'},
+        {kind:'bell',left:'39%',delay:'-.25s',scale:'.7'},
+        {kind:'bell',left:'61%',delay:'-.8s',scale:'.7'},
+        {kind:'ornament',left:'92%',delay:'-.4s',scale:'.68'}
+      ];
+      headerDecor.forEach((item,index)=>{
+        let node;
+        if(item.kind==='bell'){
+          node=makeBell({className:'bf-header-hanging'});
+        }else{
+          node=document.createElement('span');
+          node.className='bf-hanging-cutout bf-hanging-ornament bf-header-hanging';
+          node.setAttribute('aria-hidden','true');
+          node.appendChild(cutout('bf-hanging-cutout-image',holidayAssets.ornaments,'eager'));
+        }
+        node.classList.add(`bf-header-hanging-${index}`);
+        node.style.setProperty('--decor-left',item.left);
+        node.style.setProperty('--decor-delay',item.delay);
+        node.style.setProperty('--decor-scale',item.scale);
+        header.appendChild(node);
+      });
     }
 
     // More hanging ornaments and bells, spaced around the announcement copy.
@@ -186,11 +213,45 @@
       });
     }
 
-    // A transparent tree-and-presents cut-out decorates the homepage hero only.
+    // The homepage tree stays deliberately small so it never competes with campaign photography.
     const hero=document.querySelector('.hero-slider');
     if(hero&&!hero.querySelector('.bf-seasonal-tree-cutout')){
       hero.appendChild(cutout('bf-seasonal-tree-cutout',holidayAssets.tree,'eager'));
     }
+
+    // Bring the same Christmas details to both wholesale entry points.
+    // These are transparent cut-outs layered only at the edges of the hero.
+    const wholesaleHeroes=[...document.querySelectorAll('.wholesale-hub-hero,.wholesale-hero')];
+    wholesaleHeroes.forEach((wholesaleHero,index)=>{
+      wholesaleHero.classList.add('bf-wholesale-christmas-hero');
+      if(!wholesaleHero.querySelector('.bf-wholesale-garland')){
+        wholesaleHero.appendChild(cutout('bf-wholesale-garland',holidayAssets.garland,'eager'));
+      }
+      if(!wholesaleHero.querySelector('.bf-wholesale-tree-cutout')){
+        wholesaleHero.appendChild(cutout('bf-wholesale-tree-cutout',holidayAssets.tree,'eager'));
+      }
+      if(!wholesaleHero.querySelector('.bf-wholesale-hanging')){
+        const pieces=[
+          {kind:'ornament',left:'7%',delay:'-.35s',scale:'.72'},
+          {kind:'bell',left:'93%',delay:'-.7s',scale:'.76'}
+        ];
+        pieces.forEach(item=>{
+          let node;
+          if(item.kind==='bell'){
+            node=makeBell({className:'bf-wholesale-hanging'});
+          }else{
+            node=document.createElement('span');
+            node.className='bf-hanging-cutout bf-hanging-ornament bf-wholesale-hanging';
+            node.setAttribute('aria-hidden','true');
+            node.appendChild(cutout('bf-hanging-cutout-image',holidayAssets.ornaments,'eager'));
+          }
+          node.style.setProperty('--decor-left',item.left);
+          node.style.setProperty('--decor-delay',item.delay);
+          node.style.setProperty('--decor-scale',item.scale);
+          wholesaleHero.appendChild(node);
+        });
+      }
+    });
 
     // The bell artwork includes holly leaves and berries, so footer accents remain transparent.
     const footer=document.querySelector('.footer');
