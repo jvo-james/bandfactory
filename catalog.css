@@ -97,13 +97,13 @@
 
 /* Show complete garment photography on the new product cards */
 .bf-luxe-catalog-card[data-product-id="dresses-ribbed-tube-maxi"] .catalog-tile-media,
-.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi-dress"] .catalog-tile-media,
+.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi"] .catalog-tile-media,
 .bf-luxe-catalog-card[data-product-id="sets-basic-lounge-set"] .catalog-tile-media,
-.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi-dress"] .catalog-tile-media{background:#fff}
+.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi"] .catalog-tile-media{background:#fff}
 .bf-luxe-catalog-card[data-product-id="dresses-ribbed-tube-maxi"] .catalog-tile-media img,
-.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi-dress"] .catalog-tile-media img,
+.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi"] .catalog-tile-media img,
 .bf-luxe-catalog-card[data-product-id="sets-basic-lounge-set"] .catalog-tile-media img,
-.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi-dress"] .catalog-tile-media img{object-fit:contain;object-position:center center;background:#fff}
+.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi"] .catalog-tile-media img{object-fit:contain;object-position:center center;background:#fff}
 .bf-luxe-offer.compact>span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#7b3f58;color:#fff}
 
 /* Product gallery: keep the photograph clean and place thumbnails beneath it */
@@ -144,11 +144,32 @@
 @media(max-width:980px){.catalog-pdp-image>img{max-height:none}}
 @media(max-width:600px){.catalog-pdp-image{aspect-ratio:auto!important}.catalog-pdp-image>img{max-height:74vh;width:100%;object-fit:contain}.catalog-pdp-image .item-gallery{justify-content:flex-start;padding:0 14px 12px}.item-bundle-builder{padding:13px;margin:8px 0 22px}.item-bundle-builder-head{grid-template-columns:34px minmax(0,1fr);gap:9px}.item-bundle-builder-icon{width:32px;height:32px;font-size:13px}.item-bundle-builder-heading>strong{font-size:20px}.item-bundle-builder-price{grid-column:2;grid-row:2;font-size:13px}.item-bundle-piece{grid-template-columns:60px minmax(0,1fr);gap:8px;padding:7px}.item-bundle-piece-image{width:60px;height:76px}.item-bundle-piece-fields{grid-template-columns:1fr;gap:7px}.item-bundle-piece-fields select{height:38px}.item-bundle-builder-button{font-size:9px;min-height:46px}.item-bundle-builder-button span{font-size:13px}}
 .bf-luxe-catalog-card[data-product-id="dresses-ribbed-tube-maxi"]:hover .catalog-tile-media img,
-.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi-dress"]:hover .catalog-tile-media img,
+.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi"]:hover .catalog-tile-media img,
 .bf-luxe-catalog-card[data-product-id="sets-basic-lounge-set"]:hover .catalog-tile-media img,
-.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi-dress"]:hover .catalog-tile-media img{transform:none!important}
+.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi"]:hover .catalog-tile-media img{transform:none!important}
 
 
 /* Keep the product photograph completely clean, without colour tint or framing */
 .catalog-pdp-image #itemImage{display:block;width:100%;height:auto;max-height:calc(100vh - var(--header-h));padding:0!important;object-fit:contain!important;object-position:center center;background:#fff!important;box-shadow:none!important;filter:none!important;mix-blend-mode:normal!important}
 .catalog-pdp-image:before{display:none!important}
+
+
+/* Match the fitted and thin-strap dress card frames to their 2:3 source photos.
+   This prevents the top and hem from being cropped in the Dresses collection. */
+.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi"] .catalog-tile-media,
+.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi"] .catalog-tile-media{
+  aspect-ratio:2 / 3 !important;
+  background:#fff !important;
+}
+.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi"] .catalog-tile-media img,
+.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi"] .catalog-tile-media img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  background:#fff !important;
+}
+.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi"]:hover .catalog-tile-media img,
+.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi"]:hover .catalog-tile-media img{
+  transform:none !important;
+}
