@@ -2973,6 +2973,552 @@ const BF_CATALOG_DEFAULTS = [
     "imageKey": "eyelet-hairbands-babyblue-eyelet-hairband",
     "twistedImage": ""
   }
+,
+  {
+    "id": "dresses-ribbed-tube-maxi",
+    "category": "dresses",
+    "name": "Ribbed Tube Maxi",
+    "subtitle": "The sculpted ribbed essential",
+    "description": "Soft ribbed cotton texture. Made to fit and snatch.",
+    "price": 135,
+    "compareAtPrice": null,
+    "available": true,
+    "stock": 0,
+    "packSize": 1,
+    "featuredOrder": 1,
+    "homeFeatured": true,
+    "featuredVariantId": "pink",
+    "featuredColor": "Pink",
+    "image": "images/ribbed-tube-maxi-pink.jpeg",
+    "images": [],
+    "quantityOffers": [
+      {
+        "qty": 3,
+        "totalPrice": 380,
+        "label": "3 for GHS 380"
+      }
+    ],
+    "variants": [
+      {
+        "id": "pink",
+        "color": "Pink",
+        "hex": "#ed4ca5",
+        "image": "images/ribbed-tube-maxi-pink.jpeg",
+        "images": [
+          "images/ribbed-tube-maxi-pink.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 5,
+            "available": true
+          },
+          "8": {
+            "stock": 5,
+            "available": true
+          },
+          "10": {
+            "stock": 5,
+            "available": true
+          },
+          "12": {
+            "stock": 5,
+            "available": true
+          },
+          "14": {
+            "stock": 5,
+            "available": true
+          },
+          "16": {
+            "stock": 5,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1
+      },
+      {
+        "id": "black",
+        "color": "Black",
+        "hex": "#171717",
+        "image": "images/ribbed-tube-maxi-black.jpeg",
+        "images": [
+          "images/ribbed-tube-maxi-black.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 5,
+            "available": true
+          },
+          "8": {
+            "stock": 5,
+            "available": true
+          },
+          "10": {
+            "stock": 5,
+            "available": true
+          },
+          "12": {
+            "stock": 5,
+            "available": true
+          },
+          "14": {
+            "stock": 5,
+            "available": true
+          },
+          "16": {
+            "stock": 5,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1
+      },
+      {
+        "id": "purple",
+        "color": "Purple",
+        "hex": "#9e79c8",
+        "image": "images/ribbed-tube-maxi-purple.jpeg",
+        "images": [
+          "images/ribbed-tube-maxi-purple.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 5,
+            "available": true
+          },
+          "8": {
+            "stock": 5,
+            "available": true
+          },
+          "10": {
+            "stock": 5,
+            "available": true
+          },
+          "12": {
+            "stock": 5,
+            "available": true
+          },
+          "14": {
+            "stock": 5,
+            "available": true
+          },
+          "16": {
+            "stock": 5,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1
+      }
+    ]
+  },
+  {
+    "id": "dresses-fitted-maxi",
+    "category": "dresses",
+    "name": "Fitted Maxi Dress",
+    "subtitle": "A clean, close-fit silhouette",
+    "description": "A fitted maxi dress with a smooth, body-skimming silhouette. Available in plain colours and an olive-and-pink stripe statement colourway.",
+    "price": 200,
+    "compareAtPrice": null,
+    "available": true,
+    "stock": 0,
+    "packSize": 1,
+    "featuredOrder": 2,
+    "homeFeatured": true,
+    "featuredVariantId": "olive-pink-stripes",
+    "featuredColor": "Olive & Pink Stripes",
+    "image": "images/fitted-maxi-dress-olive-pink-stripes.jpeg",
+    "images": [],
+    "variants": [
+      {
+        "id": "olive-pink-stripes",
+        "color": "Olive & Pink Stripes",
+        "hex": "#89966e",
+        "image": "images/fitted-maxi-dress-olive-pink-stripes.jpeg",
+        "images": [
+          "images/fitted-maxi-dress-olive-pink-stripes.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 5,
+            "available": true
+          },
+          "8": {
+            "stock": 5,
+            "available": true
+          },
+          "10": {
+            "stock": 5,
+            "available": true
+          },
+          "12": {
+            "stock": 5,
+            "available": true
+          },
+          "14": {
+            "stock": 5,
+            "available": true
+          },
+          "16": {
+            "stock": 5,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1,
+        "swatch": "linear-gradient(135deg, #89966e 0 50%, #ed9eb2 50% 100%)",
+        "price": 230
+      },
+      {
+        "id": "mint-green",
+        "color": "Mint Green",
+        "hex": "#7dcdb1",
+        "image": "images/fitted-maxi-dress-mint-green.jpeg",
+        "images": [
+          "images/fitted-maxi-dress-mint-green.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 5,
+            "available": true
+          },
+          "8": {
+            "stock": 5,
+            "available": true
+          },
+          "10": {
+            "stock": 5,
+            "available": true
+          },
+          "12": {
+            "stock": 5,
+            "available": true
+          },
+          "14": {
+            "stock": 5,
+            "available": true
+          },
+          "16": {
+            "stock": 5,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1
+      },
+      {
+        "id": "black",
+        "color": "Black",
+        "hex": "#171717",
+        "image": "images/fitted-maxi-dress-black.jpeg",
+        "images": [
+          "images/fitted-maxi-dress-black.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 5,
+            "available": true
+          },
+          "8": {
+            "stock": 5,
+            "available": true
+          },
+          "10": {
+            "stock": 5,
+            "available": true
+          },
+          "12": {
+            "stock": 5,
+            "available": true
+          },
+          "14": {
+            "stock": 5,
+            "available": true
+          },
+          "16": {
+            "stock": 5,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1
+      },
+      {
+        "id": "pink",
+        "color": "Pink",
+        "hex": "#e75b91",
+        "image": "images/fitted-maxi-dress-pink.jpeg",
+        "images": [
+          "images/fitted-maxi-dress-pink.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 5,
+            "available": true
+          },
+          "8": {
+            "stock": 5,
+            "available": true
+          },
+          "10": {
+            "stock": 5,
+            "available": true
+          },
+          "12": {
+            "stock": 5,
+            "available": true
+          },
+          "14": {
+            "stock": 5,
+            "available": true
+          },
+          "16": {
+            "stock": 5,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1
+      }
+    ]
+  },
+  {
+    "id": "sets-basic-lounge-set",
+    "category": "sets",
+    "name": "Basic Lounge Set",
+    "subtitle": "The off-duty two-piece",
+    "description": "An easy, coordinated lounge set made for relaxed everyday dressing.",
+    "price": 200,
+    "compareAtPrice": null,
+    "available": true,
+    "stock": 0,
+    "packSize": 1,
+    "featuredOrder": 3,
+    "homeFeatured": true,
+    "featuredVariantId": "brown",
+    "featuredColor": "Brown",
+    "image": "images/basic-lounge-set-brown.jpeg",
+    "images": [],
+    "variants": [
+      {
+        "id": "brown",
+        "color": "Brown",
+        "hex": "#795039",
+        "image": "images/basic-lounge-set-brown.jpeg",
+        "images": [
+          "images/basic-lounge-set-brown.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 3,
+            "available": true
+          },
+          "8": {
+            "stock": 3,
+            "available": true
+          },
+          "10": {
+            "stock": 3,
+            "available": true
+          },
+          "12": {
+            "stock": 3,
+            "available": true
+          },
+          "14": {
+            "stock": 3,
+            "available": true
+          },
+          "16": {
+            "stock": 3,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1
+      },
+      {
+        "id": "black",
+        "color": "Black",
+        "hex": "#171717",
+        "image": "images/basic-lounge-set-black.jpeg",
+        "images": [
+          "images/basic-lounge-set-black.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 3,
+            "available": true
+          },
+          "8": {
+            "stock": 3,
+            "available": true
+          },
+          "10": {
+            "stock": 3,
+            "available": true
+          },
+          "12": {
+            "stock": 3,
+            "available": true
+          },
+          "14": {
+            "stock": 3,
+            "available": true
+          },
+          "16": {
+            "stock": 3,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1
+      }
+    ]
+  },
+  {
+    "id": "dresses-thin-strap-maxi",
+    "category": "dresses",
+    "name": "Thin Strap Maxi Dress",
+    "subtitle": "Minimal lines. Maximum impact.",
+    "description": "A sleek thin-strap maxi dress with a clean, flattering silhouette.",
+    "price": 205,
+    "compareAtPrice": null,
+    "available": true,
+    "stock": 0,
+    "packSize": 1,
+    "featuredOrder": 4,
+    "homeFeatured": true,
+    "featuredVariantId": "burgundy",
+    "featuredColor": "Burgundy",
+    "image": "images/thin-strap-maxi-dress-burgundy.jpeg",
+    "images": [],
+    "variants": [
+      {
+        "id": "burgundy",
+        "color": "Burgundy",
+        "hex": "#6f243d",
+        "image": "images/thin-strap-maxi-dress-burgundy.jpeg",
+        "images": [
+          "images/thin-strap-maxi-dress-burgundy.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 5,
+            "available": true
+          },
+          "8": {
+            "stock": 5,
+            "available": true
+          },
+          "10": {
+            "stock": 5,
+            "available": true
+          },
+          "12": {
+            "stock": 5,
+            "available": true
+          },
+          "14": {
+            "stock": 5,
+            "available": true
+          },
+          "16": {
+            "stock": 5,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1
+      },
+      {
+        "id": "black",
+        "color": "Black",
+        "hex": "#171717",
+        "image": "images/thin-strap-maxi-dress-black.jpeg",
+        "images": [
+          "images/thin-strap-maxi-dress-black.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 5,
+            "available": true
+          },
+          "8": {
+            "stock": 5,
+            "available": true
+          },
+          "10": {
+            "stock": 5,
+            "available": true
+          },
+          "12": {
+            "stock": 5,
+            "available": true
+          },
+          "14": {
+            "stock": 5,
+            "available": true
+          },
+          "16": {
+            "stock": 5,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1
+      },
+      {
+        "id": "brown",
+        "color": "Brown",
+        "hex": "#795039",
+        "image": "images/thin-strap-maxi-dress-brown.jpeg",
+        "images": [
+          "images/thin-strap-maxi-dress-brown.jpeg"
+        ],
+        "sizes": {
+          "6": {
+            "stock": 5,
+            "available": true
+          },
+          "8": {
+            "stock": 5,
+            "available": true
+          },
+          "10": {
+            "stock": 5,
+            "available": true
+          },
+          "12": {
+            "stock": 5,
+            "available": true
+          },
+          "14": {
+            "stock": 5,
+            "available": true
+          },
+          "16": {
+            "stock": 5,
+            "available": true
+          }
+        },
+        "stock": 0,
+        "available": true,
+        "featuredOrder": 1
+      }
+    ]
+  }
 ];
 window.BF_CATALOG_DEFAULTS = BF_CATALOG_DEFAULTS;
 
@@ -3022,6 +3568,17 @@ window.BF_CATEGORY_DEFAULTS = [
     "system": true
   },
   {
+    "visible": true,
+    "name": "Dresses",
+    "image": "images/fitted-maxi-dress-olive-pink-stripes.jpeg",
+    "description": "Statement maxis, flattering fits and effortless silhouettes.",
+    "url": "collection.html?category=dresses",
+    "id": "dresses",
+    "sortOrder": 5,
+    "eyebrow": "The dress edit",
+    "system": true
+  },
+  {
     "name": "Buttoms",
     "description": "",
     "image": "images/placeholder-fashion.svg",
@@ -3029,7 +3586,7 @@ window.BF_CATEGORY_DEFAULTS = [
     "id": "buttoms",
     "system": false,
     "visible": true,
-    "sortOrder": 5
+    "sortOrder": 6
   },
   {
     "eyebrow": "Collection",
@@ -3038,7 +3595,7 @@ window.BF_CATEGORY_DEFAULTS = [
     "image": "images/placeholder-ribbed-print.svg",
     "id": "eyelet-hairbands",
     "description": "",
-    "sortOrder": 6,
+    "sortOrder": 7,
     "system": false
   }
 ];
@@ -3059,7 +3616,9 @@ function bfNormaliseVariant(v,index=0){
   const images=Array.isArray(source.images)?source.images.filter(Boolean):[];
   const image=source.image||images[0]||'';
   const hex=String(source.hex||source.colorHex||'').trim();
-  return {id,color,hex,image,images,sizes,stock:Math.max(0,Number(source.stock??0)),available:source.available!==false,featuredOrder:Number(source.featuredOrder||index+1)};
+  const rawSwatch=String(source.swatch||hex||'#d9d9d9').trim();
+  const safeSwatch=/^#[0-9a-f]{3,8}$/i.test(rawSwatch)||/^linear-gradient\(135deg,\s*#[0-9a-f]{3,8}\s+0\s+50%,\s*#[0-9a-f]{3,8}\s+50%\s+100%\)$/i.test(rawSwatch)?rawSwatch:(hex||'#d9d9d9');
+  return {id,color,hex,swatch:safeSwatch,image,images,sizes,stock:Math.max(0,Number(source.stock??0)),available:source.available!==false,price:source.price==null||source.price===''?null:Math.max(0,Number(source.price)),compareAtPrice:source.compareAtPrice==null||source.compareAtPrice===''?null:Math.max(0,Number(source.compareAtPrice)),featuredOrder:Number(source.featuredOrder||index+1)};
 }
 function bfVariantSource(item){return Array.isArray(item?.variants)?item.variants.map(bfNormaliseVariant).filter(Boolean):[];}
 
@@ -3170,8 +3729,9 @@ window.BFCatalog = {
     for(const item of items){const vars=this.variants(item);if(!vars.length)out.push({...item,masterProductId:item.id,variantId:''});else vars.forEach(v=>out.push(this.variantView(item,v.id)));}
     return out;
   },
-  price(item,settings={}){const ribbedDefault=Number(settings.ribbedPrice||settings.retailPrice||10);return Number(item?.price ?? (item?.category==='ribbed'?ribbedDefault:0) ?? 0);},
-  compareAtPrice(item,settings={}){const current=this.price(item,settings);const fallback=item?.category==='ribbed'?settings.ribbedCompareAtPrice:null;const old=Number(item?.compareAtPrice ?? fallback ?? 0);return old>current?old:0;},
+  price(item,settings={},variantId=''){const ribbedDefault=Number(settings.ribbedPrice||settings.retailPrice||10),variant=variantId&&this.hasVariants(item)?this.variant(item,variantId):null,raw=variant?.price??item?.price;return Number(raw ?? (item?.category==='ribbed'?ribbedDefault:0) ?? 0);},
+  compareAtPrice(item,settings={},variantId=''){const current=this.price(item,settings,variantId),variant=variantId&&this.hasVariants(item)?this.variant(item,variantId):null,fallback=item?.category==='ribbed'?settings.ribbedCompareAtPrice:null,raw=variant?.compareAtPrice??item?.compareAtPrice??fallback,old=Number(raw||0);return old>current?old:0;},
+  quantityTotalPrice(item,qty=1,variantId=''){const count=Math.max(1,Math.floor(Number(qty||1))),unit=this.price(item,{},variantId),offers=(Array.isArray(item?.quantityOffers)?item.quantityOffers:[]).filter(o=>Number(o?.qty)>=2&&Number(o?.totalPrice)>0).sort((a,b)=>Number(a.qty)-Number(b.qty));if(!offers.length)return unit*count;const offer=offers[0],offerQty=Math.floor(Number(offer.qty)),offerTotal=Number(offer.totalPrice),packs=Math.floor(count/offerQty),remainder=count%offerQty;return packs*offerTotal+remainder*unit;},
   discountPercent(price,compareAt){const current=Number(price||0),old=Number(compareAt||0);return old>current&&current>=0?Math.max(1,Math.round(((old-current)/old)*100)):0;},
   savingsHtml(price,compareAt){const current=Number(price||0),old=Number(compareAt||0),pct=this.discountPercent(current,old);if(!pct)return '';return `<div class="sale-saving-note"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Festive saving: <strong>${BF.money(old-current)}</strong> · ${pct}% off</span></div>`;},
   priceHtml(price,compareAt=0,extraClass=''){const current=Number(price||0),old=Number(compareAt||0),pct=this.discountPercent(current,old);if(!current)return 'View product';return old>current?`<span class="sale-price-wrap ${extraClass}"><del>${BF.money(old)}</del><strong>${BF.money(current)}</strong><span class="sale-pill">🎄 Christmas · ${pct}% OFF</span></span>`:`<span class="sale-price-wrap ${extraClass}"><strong>${BF.money(current)}</strong></span>`;},
@@ -3237,40 +3797,54 @@ window.BFCatalog = {
   variantImage(item,variantId='',allItems=[],categories=[]){const v=variantId&&this.hasVariants(item)?this.variant(item,variantId):this.featuredVariant(item);const direct=v?.image||item?.image||'';return direct&&direct!=='images/placeholder-product.svg'?direct:this.fallbackImage(item,allItems,categories);},
   bindVariantCards(root=document,lookup=()=>null){
     root.querySelectorAll('[data-bf-variant-card]').forEach(card=>{
+      if(card.dataset.variantBound==='true')return;
       const product=lookup(card.dataset.productId||'');
       if(!product)return;
+      card.dataset.variantBound='true';
       const image=card.querySelector('[data-card-image]');
       const colourLabel=card.querySelector('[data-card-colour]');
-      const link=card.querySelector('[data-card-link]')||card.querySelector('a');
-      const wholesaleLink=card.querySelector('[data-card-wholesale-link]');
-      const retailLink=card.querySelector('[data-card-retail-link]');
+      const links=[...card.querySelectorAll('[data-card-link],[data-card-retail-link]')];
+      const wholesaleLinks=[...card.querySelectorAll('[data-card-wholesale-link]')];
+      const priceNode=card.querySelector('[data-card-price]');
       const buttons=[...card.querySelectorAll('[data-card-variant]')];
-      const variants=this.variants(product);
+      const variants=this.variants(product).filter(v=>v.available!==false);
+      if(!variants.length)return;
       const fallback=this.storefrontImage(product,[],[]);
-      const setVariant=(id,scroll=false)=>{
+      if(typeof Image!=='undefined')variants.forEach(v=>{const preload=new Image();preload.src=v.image||fallback;});
+      let selectedId='';
+      const setVariant=(id)=>{
         const variant=this.variant(product,id); if(!variant)return;
+        selectedId=variant.id;
         const src=variant.image||fallback;
-        if(image){image.src=src;image.alt=`${product.name||'Product'}${variant.color?' in '+variant.color:''}`;}
+        if(image){if(image.getAttribute('src')!==src){image.classList.add('is-changing');image.onload=()=>image.classList.remove('is-changing');image.src=src;}image.alt=`${product.name||'Product'}${variant.color?' in '+variant.color:''}`;}
         if(colourLabel)colourLabel.textContent=variant.color||'';
         const status=card.querySelector('.catalog-status');
-        if(status){const preorder=this.isPreorder(product),available=this.purchasable(product,variant.id);status.textContent=preorder?'Pre-order':available?'Available':'Sold out';status.classList.toggle('preorder',preorder);}
+        if(status){const preorder=this.isPreorder(product),available=this.purchasable(product,variant.id);status.textContent=preorder?'Pre-order':available?'Available':'Sold out';status.classList.toggle('preorder',preorder);status.classList.toggle('out-of-stock',!available&&!preorder);}
+        if(priceNode){const amount=this.price(product,{},variant.id),old=this.compareAtPrice(product,{},variant.id);priceNode.innerHTML=this.priceHtml(amount,old);}
         buttons.forEach(btn=>{const active=btn.dataset.cardVariant===variant.id;btn.classList.toggle('is-active',active);btn.setAttribute('aria-pressed',active?'true':'false');});
         const retailUrl=`item.html?id=${encodeURIComponent(product.id)}&variant=${encodeURIComponent(variant.id)}`;
         const wholesaleUrl=`wholesale-product.html?id=${encodeURIComponent(product.id)}&variant=${encodeURIComponent(variant.id)}`;
-        const primaryMode=String(link?.dataset.cardLinkMode||card.dataset.bfLinkMode||'').toLowerCase();
-        if(link)link.href=primaryMode==='wholesale'?wholesaleUrl:retailUrl;
-        if(retailLink)retailLink.href=retailUrl;
-        if(wholesaleLink)wholesaleLink.href=wholesaleUrl;
+        const primaryMode=String(card.querySelector('[data-card-link]')?.dataset.cardLinkMode||card.dataset.bfLinkMode||'').toLowerCase();
+        links.forEach(link=>link.href=primaryMode==='wholesale'&&link.hasAttribute('data-card-link')?wholesaleUrl:retailUrl);
+        wholesaleLinks.forEach(link=>link.href=wholesaleUrl);
       };
       const defaultId=product.featuredVariantId||product.featuredColour||variants[0]?.id||'';
       setVariant(defaultId);
+      let timer=null,hovered=false,focused=false,visible=true,index=Math.max(0,variants.findIndex(v=>v.id===selectedId));
+      const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+      const start=()=>{stop();if(variants.length<2||hovered||focused||!visible||window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;timer=setInterval(()=>{index=(index+1)%variants.length;setVariant(variants[index].id);},3600);};
       buttons.forEach(btn=>{
-        const choose=()=>setVariant(btn.dataset.cardVariant||defaultId);
-        btn.addEventListener('mouseenter',choose);
-        btn.addEventListener('focus',choose);
-        btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();choose();});
+        const choose=()=>{const next=variants.findIndex(v=>v.id===btn.dataset.cardVariant);if(next>=0)index=next;setVariant(btn.dataset.cardVariant||defaultId);};
+        btn.addEventListener('mouseenter',()=>{hovered=true;stop();choose();});
+        btn.addEventListener('focus',()=>{focused=true;stop();choose();});
+        btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();choose();start();});
       });
-      card.addEventListener('mouseleave',()=>setVariant(defaultId));
+      card.addEventListener('mouseenter',()=>{hovered=true;stop();});
+      card.addEventListener('mouseleave',()=>{hovered=false;start();});
+      card.addEventListener('focusin',()=>{focused=true;stop();});
+      card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget)){focused=false;start();}});
+      if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);if(visible)start();else stop();},{threshold:.12});observer.observe(card);card._bfVariantObserver=observer;}
+      start();
     });
-  },
+  }
 };

@@ -505,6 +505,7 @@ function renderHomeCategories(){
 function homeVariantSwatch(v){
     const name=String(v?.color||'').trim().toLowerCase();
     const known=Object.fromEntries((BF.colors||[]).map(([label,hex])=>[String(label).trim().toLowerCase(),hex]));
+    if(v?.swatch)return v.swatch;
     if(v?.hex)return v.hex;
     if(known[name])return known[name];
     const exact=Object.keys(known).find(k=>name.includes(k));
@@ -570,10 +571,31 @@ function renderHomePreorders(){
 function renderHomeProducts() {
     const productGrid=document.getElementById('homeProducts'); if(!productGrid)return;
     const visibleIds=new Set(homeCategories.filter(c=>c.visible!==false&&c.deleted!==true).map(c=>c.id));
-    const smoothCandidates=(visibleIds.has('smooth')?[['Black','flat'],['Pink','twisted'],['Burgundy','flat'],['Royal Blue','twisted'],['Nude','flat']]:[]).filter(([colour,style])=>BF.variantAvailable(homeInventory,homeSettings,style,colour)).map(([colour,style])=>({kind:'smooth',name:`Smooth ${style[0].toUpperCase()+style.slice(1)} · ${colour}`,image:BF.imageForProduct(style,colour),price:BF.retailPrice(style),url:`product.html?color=${encodeURIComponent(colour)}&style=${style}`,preorder:false}));
-    const catalogCandidates=BFCatalog.expandVariants(homeCatalog.filter(item=>item.available!==false&&visibleIds.has(item.category))).map(item=>({kind:'catalog',name:item.variantId&&item.color?`${item.name} · ${item.color}`:item.name,image:BFCatalog.image(item,'flat',item.variantId)||BFCatalog.fallbackImage(item,homeCatalog,homeCategories),price:BFCatalog.price(item,homeSettings),compareAt:BFCatalog.compareAtPrice(item,homeSettings),url:`item.html?id=${encodeURIComponent(item.masterProductId||item.id)}${item.variantId?`&variant=${encodeURIComponent(item.variantId)}`:''}`,preorder:BFCatalog.isPreorder(item),date:BFCatalog.preorderDate(item)}));
-    const pool=[...catalogCandidates,...smoothCandidates],shuffled=[...pool].sort(()=>Math.random()-.5),picks=[];for(const item of shuffled){if(picks.length===4)break;if(!picks.some(p=>p.name===item.name))picks.push(item)}
-    productGrid.innerHTML=picks.map(item=>`<article class="home-product"><a href="${item.url}"><div class="image"><img src="${item.image}" alt="${escapeHTML(item.name)}" loading="lazy">${item.preorder?'<span class="home-stock-chip preorder-chip">Pre-order</span>':''}</div></a><div class="meta"><h3>${escapeHTML(item.name)}</h3><p>${item.price?BFCatalog.priceHtml(item.price,item.compareAt||0):'View product'}${item.preorder&&item.date?`<small>From ${escapeHTML(window.BFFulfilment?.shortDate?.(item.date)||item.date)}</small>`:''}</p></div></article>`).join('');
+    const featured=homeCatalog.filter(item=>item.deleted!==true&&item.available!==false&&visibleIds.has(item.category)&&item.homeFeatured===true);
+    featured.sort((a,b)=>Number(a.featuredOrder||99)-Number(b.featuredOrder||99));
+    const fallback=homeCatalog.filter(item=>item.deleted!==true&&item.available!==false&&visibleIds.has(item.category)&&!featured.some(x=>x.id===item.id)).sort((a,b)=>Number(a.featuredOrder||99)-Number(b.featuredOrder||99));
+    const picks=[...featured,...fallback].slice(0,4);
+    productGrid.innerHTML=picks.map((item,index)=>{
+        const variants=BFCatalog.variants(item).filter(v=>v.available!==false),selected=homeFeaturedVariant(item)||variants[0],selectedId=selected?.id||'',available=BFCatalog.purchasable(item,selectedId),price=BFCatalog.price(item,homeSettings,selectedId),compare=BFCatalog.compareAtPrice(item,homeSettings,selectedId),img=BFCatalog.variantImage(item,selectedId,homeCatalog,homeCategories),offer=item.quantityOffers?.[0];
+        const swatches=variants.length>1?`<div class="bf-luxe-swatches" role="group" aria-label="Choose ${escapeHTML(item.name)} colour"><span class="bf-luxe-swatch-label">Colour story</span><div>${variants.map(v=>`<button type="button" class="bf-luxe-swatch ${v.id===selectedId?'is-active':''}" data-card-variant="${escapeHTML(v.id)}" title="${escapeHTML(v.color)}" aria-label="${escapeHTML(v.color)}" aria-pressed="${v.id===selectedId?'true':'false'}" style="--swatch:${escapeHTML(homeVariantSwatch(v))}"><span></span></button>`).join('')}</div></div>`:'';
+        const url=`item.html?id=${encodeURIComponent(item.id)}${selectedId?`&variant=${encodeURIComponent(selectedId)}`:''}`;
+        const category=homeCategories.find(c=>c.id===item.category)?.name||'The collection';
+        return `<article class="home-product bf-luxe-home-card" data-bf-variant-card data-product-id="${escapeHTML(item.id)}">
+          <a class="image bf-luxe-home-media" href="${url}" data-card-link aria-label="View ${escapeHTML(item.name)}">
+            <img data-card-image src="${escapeHTML(img)}" alt="${escapeHTML(item.name)}${selected?.color?` in ${escapeHTML(selected.color)}`:''}" loading="lazy">
+            <span class="bf-luxe-edition">The new edit · 0${index+1}</span>
+            <span class="catalog-status ${available?'available':'out-of-stock'}">${available?'Available':'Out of stock'}</span>
+          </a>
+          <div class="meta bf-luxe-home-copy">
+            <div class="bf-luxe-title-line"><div><span class="bf-luxe-category">${escapeHTML(category)}</span><h3><a href="${url}" data-card-retail-link>${escapeHTML(item.name)}</a></h3></div><span class="bf-luxe-index">0${index+1}</span></div>
+            <p class="bf-luxe-selected-colour" data-card-colour>${escapeHTML(selected?.color||item.subtitle||'')}</p>
+            ${swatches}
+            <div class="bf-luxe-price-row"><div class="bf-luxe-price" data-card-price>${BFCatalog.priceHtml(price,compare)}</div><a class="bf-luxe-discover" href="${url}" data-card-retail-link>Discover <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+            ${offer?`<div class="bf-luxe-offer"><span class="bf-luxe-offer-star">✳</span><span><strong>${escapeHTML(offer.label||`${offer.qty} for ${BF.money(offer.totalPrice)}`)}</strong><small>Mix colours and sizes. The saving is applied in your bag.</small></span></div>`:''}
+          </div>
+        </article>`;
+    }).join('');
+    BFCatalog.bindVariantCards(productGrid,id=>picks.find(x=>x.id===id));
 }
 
 

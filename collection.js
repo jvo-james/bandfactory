@@ -5,14 +5,28 @@ function renderDynamicCollection(){
   let list=dynamicCollectionItems.slice();
   const sort=document.getElementById('collectionSort')?.value||'featured';
   if(sort==='name')list.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-  else if(sort==='low')list.sort((a,b)=>BFCatalog.price(a,dynamicCollectionSettings)-BFCatalog.price(b,dynamicCollectionSettings));
-  else if(sort==='high')list.sort((a,b)=>BFCatalog.price(b,dynamicCollectionSettings)-BFCatalog.price(a,dynamicCollectionSettings));
+  else if(sort==='low')list.sort((a,b)=>BFCatalog.price(a,dynamicCollectionSettings,BFCatalog.featuredVariant(a)?.id||'')-BFCatalog.price(b,dynamicCollectionSettings,BFCatalog.featuredVariant(b)?.id||''));
+  else if(sort==='high')list.sort((a,b)=>BFCatalog.price(b,dynamicCollectionSettings,BFCatalog.featuredVariant(b)?.id||'')-BFCatalog.price(a,dynamicCollectionSettings,BFCatalog.featuredVariant(a)?.id||''));
   else list.sort((a,b)=>Number(a.featuredOrder||99)-Number(b.featuredOrder||99)||String(a.name||'').localeCompare(String(b.name||'')));
   document.getElementById('collectionCount').textContent=`${list.length} product${list.length===1?'':'s'}`;empty.hidden=!!list.length;
   grid.innerHTML=list.map(product=>{
-    const v=BFCatalog.featuredVariant(product),pre=BFCatalog.isPreorder(product),available=BFCatalog.purchasable(product,v?.id||''),price=BFCatalog.price(product,dynamicCollectionSettings),compare=BFCatalog.compareAtPrice(product,dynamicCollectionSettings),img=BFCatalog.variantImage(product,v?.id||'',dynamicCollectionItems,dynamicCategories),url=`item.html?id=${encodeURIComponent(product.id)}${v?.id?`&variant=${encodeURIComponent(v.id)}`:''}`;
-    const swatches=BFCatalog.variants(product).length>1?`<div class="bf-card-swatches" aria-label="Choose colour">${BFCatalog.variants(product).map(x=>`<button class="bf-card-swatch${x.id===v?.id?' is-active':''}" type="button" data-card-variant="${esc(x.id)}" title="${esc(x.color)}" aria-label="${esc(x.color)}" aria-pressed="${x.id===v?.id?'true':'false'}"><span style="--swatch:${esc(x.hex||'#ddd')}"></span><small>${esc(x.color)}</small></button>`).join('')}</div>`:'';
-    return `<article class="catalog-tile bf-variant-card" data-bf-variant-card data-product-id="${esc(product.id)}"><a class="catalog-tile-link" href="${url}" data-card-link><div class="catalog-tile-media"><img data-card-image src="${esc(img)}" alt="${esc(product.name)}${v?.color?' in '+esc(v.color):''}" loading="lazy">${pre&&available?'<span class="catalog-tile-badge preorder">Pre-order</span>':''}<span class="catalog-status ${pre&&available?'preorder':available?'available':'out-of-stock'}">${pre&&available?'Pre-order':available?'Available':'Out of stock'}</span></div><div class="catalog-tile-copy"><h3>${esc(product.name)}</h3><p data-card-colour>${esc(v?.color||product.subtitle||dynamicCategory.name)}</p>${swatches}<strong>${available?BFCatalog.priceHtml(price,compare):BFCatalog.priceHtml(price,0)}</strong>${!available?'<small class="catalog-unavailable-copy">Currently unavailable</small>':''}${pre&&available&&BFCatalog.preorderDate(product)?`<small class="catalog-fulfilment-date">Fulfilment from ${esc(window.BFFulfilment?.shortDate?.(BFCatalog.preorderDate(product))||BFCatalog.preorderDate(product))}</small>`:''}</div></a></article>`;
+    const v=BFCatalog.featuredVariant(product),pre=BFCatalog.isPreorder(product),available=BFCatalog.purchasable(product,v?.id||''),price=BFCatalog.price(product,dynamicCollectionSettings,v?.id||''),compare=BFCatalog.compareAtPrice(product,dynamicCollectionSettings,v?.id||''),img=BFCatalog.variantImage(product,v?.id||'',dynamicCollectionItems,dynamicCategories),url=`item.html?id=${encodeURIComponent(product.id)}${v?.id?`&variant=${encodeURIComponent(v.id)}`:''}`,offer=product.quantityOffers?.[0];
+    const variants=BFCatalog.variants(product),swatches=variants.length>1?`<div class="bf-card-swatches" aria-label="Choose colour">${variants.map(x=>`<button class="bf-card-swatch${x.id===v?.id?' is-active':''}" type="button" data-card-variant="${esc(x.id)}" title="${esc(x.color)}" aria-label="${esc(x.color)}" aria-pressed="${x.id===v?.id?'true':'false'}"><span style="--swatch:${esc(x.swatch||x.hex||'#ddd')}"></span><small>${esc(x.color)}</small></button>`).join('')}</div>`:'';
+    const categoryLabel=dynamicCategory?.name||product.category||'Band Factory';
+    return `<article class="catalog-tile bf-variant-card bf-luxe-catalog-card" data-bf-variant-card data-product-id="${esc(product.id)}">
+      <a class="catalog-tile-link bf-luxe-catalog-media-link" href="${url}" data-card-link>
+        <div class="catalog-tile-media"><img data-card-image src="${esc(img)}" alt="${esc(product.name)}${v?.color?' in '+esc(v.color):''}" loading="lazy"><span class="bf-luxe-edition">${esc(categoryLabel)}</span>${pre&&available?'<span class="catalog-tile-badge preorder">Pre-order</span>':''}<span class="catalog-status ${pre&&available?'preorder':available?'available':'out-of-stock'}">${pre&&available?'Pre-order':available?'Available':'Out of stock'}</span></div>
+      </a>
+      <div class="catalog-tile-copy bf-luxe-catalog-copy">
+        <a class="bf-luxe-product-title" href="${url}" data-card-retail-link><h3>${esc(product.name)}</h3></a>
+        <p class="bf-card-colour" data-card-colour>${esc(v?.color||product.subtitle||categoryLabel)}</p>
+        ${swatches}
+        <div class="bf-luxe-collection-price" data-card-price>${available?BFCatalog.priceHtml(price,compare):BFCatalog.priceHtml(price,0)}</div>
+        ${offer?`<div class="bf-luxe-offer compact"><span>✳</span><strong>${esc(offer.label||`${offer.qty} for ${BF.money(offer.totalPrice)}`)}</strong></div>`:''}
+        ${!available?'<small class="catalog-unavailable-copy">Currently unavailable</small>':''}
+        ${pre&&available&&BFCatalog.preorderDate(product)?`<small class="catalog-fulfilment-date">Fulfilment from ${esc(window.BFFulfilment?.shortDate?.(BFCatalog.preorderDate(product))||BFCatalog.preorderDate(product))}</small>`:''}
+      </div>
+    </article>`;
   }).join('');
   BFCatalog.bindVariantCards(grid,id=>list.find(x=>x.id===id));
 }

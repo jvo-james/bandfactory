@@ -378,7 +378,25 @@ imageForProduct(style='flat', name='Pink', material='smooth') {
     return Number(style==='twisted' ? (this.settings.twistedRetailPrice ?? this.settings.retailPrice ?? 10) : (this.settings.retailPrice ?? 10));
   },
   getCart(){ try{return JSON.parse(localStorage.getItem('bf_cart'))||[]}catch{return[]} },
-  saveCart(cart){ localStorage.setItem('bf_cart',JSON.stringify(cart)); this.updateBagUI(); },
+  applyCartQuantityOffers(cart=[]){
+    const groups=new Map();
+    for(const line of cart){
+      if(line?.type!=='catalog')continue;
+      const base=Number(line.basePrice??line.price??0);line.basePrice=base;
+      const offer=(Array.isArray(line.quantityOffers)?line.quantityOffers:[]).filter(x=>Number(x?.qty)>=2&&Number(x?.totalPrice)>0).sort((a,b)=>Number(a.qty)-Number(b.qty))[0];
+      if(!offer){line.price=base;delete line.quantityOfferApplied;continue;}
+      const key=`${line.productId||line.key}::${Number(offer.qty)}::${Number(offer.totalPrice)}`;
+      if(!groups.has(key))groups.set(key,{offer,lines:[]});groups.get(key).lines.push(line);
+    }
+    for(const group of groups.values()){
+      const qty=group.lines.reduce((sum,line)=>sum+Math.max(0,Math.floor(Number(line.qty||0))),0);
+      if(qty<Number(group.offer.qty)){group.lines.forEach(line=>{line.price=Number(line.basePrice||0);delete line.quantityOfferApplied;});continue;}
+      const baseTotal=group.lines.reduce((sum,line)=>sum+Number(line.basePrice||0)*Math.max(0,Math.floor(Number(line.qty||0))),0),averageBase=qty?baseTotal/qty:0,offerQty=Math.floor(Number(group.offer.qty)),packs=Math.floor(qty/offerQty),remainder=qty%offerQty,total=packs*Number(group.offer.totalPrice)+remainder*averageBase,unit=total/qty,savings=Math.max(0,baseTotal-total);
+      group.lines.forEach(line=>{line.price=unit;line.quantityOfferApplied={qty:offerQty,totalPrice:Number(group.offer.totalPrice),label:group.offer.label||`${offerQty} for ${this.money(group.offer.totalPrice)}`,savings};});
+    }
+    return cart;
+  },
+  saveCart(cart){ const normalized=this.applyCartQuantityOffers(cart);localStorage.setItem('bf_cart',JSON.stringify(normalized)); this.updateBagUI(); },
   addRetail(color='Pink',qty=1,style='flat',material='smooth'){
     const cleanStyle=style==='twisted'?'twisted':'flat';
     const cleanMaterial=material==='ribbed'?'ribbed':'smooth';
@@ -405,8 +423,8 @@ imageForProduct(style='flat', name='Pink', material='smooth') {
     const cleanSize=String(size||''),cleanStyle=style==='twisted'?'twisted':'flat',cleanVariant=String(variantId||''),cart=this.getCart();
     const styleKey=item.category==='ribbed'?`-${cleanStyle}`:'',variantKey=cleanVariant?`-v-${cleanVariant}`:'',key=`catalog-${item.id}${variantKey}${styleKey}-${cleanSize||'one'}`;
     const found=cart.find(i=>i.key===key),fulfilment=window.BFCatalog?.fulfilment?.(item)||{type:'standard',date:''},view=cleanVariant&&window.BFCatalog?.variantView?.(item,cleanVariant)?window.BFCatalog.variantView(item,cleanVariant):item;
-    const line={key,type:'catalog',productId:item.id,variantId:cleanVariant,name:item.category==='ribbed'?`${cleanStyle[0].toUpperCase()+cleanStyle.slice(1)} ${item.name}`:(cleanVariant&&view.color?`${item.name} · ${view.color}`:item.name),size:cleanSize,color:view.color||item.color||'',category:item.category,material:item.category==='ribbed'?'ribbed':undefined,style:item.category==='ribbed'?cleanStyle:undefined,qty,price:amount,image:image||window.BFCatalog?.image?.(item,cleanStyle,cleanVariant)||'',packSize:Number(item.packSize||1),fulfilmentType:fulfilment.type,fulfilmentDate:fulfilment.date||''};
-    if(found){found.qty+=qty;found.price=amount;found.fulfilmentType=line.fulfilmentType;found.fulfilmentDate=line.fulfilmentDate;found.color=line.color;found.image=line.image;}else cart.push(line);
+    const line={key,type:'catalog',productId:item.id,variantId:cleanVariant,name:item.category==='ribbed'?`${cleanStyle[0].toUpperCase()+cleanStyle.slice(1)} ${item.name}`:(cleanVariant&&view.color?`${item.name} · ${view.color}`:item.name),size:cleanSize,color:view.color||item.color||'',category:item.category,material:item.category==='ribbed'?'ribbed':undefined,style:item.category==='ribbed'?cleanStyle:undefined,qty,price:amount,basePrice:amount,quantityOffers:Array.isArray(item.quantityOffers)?item.quantityOffers:[],image:image||window.BFCatalog?.image?.(item,cleanStyle,cleanVariant)||'',packSize:Number(item.packSize||1),fulfilmentType:fulfilment.type,fulfilmentDate:fulfilment.date||''};
+    if(found){found.qty+=qty;found.basePrice=amount;found.price=amount;found.quantityOffers=line.quantityOffers;found.fulfilmentType=line.fulfilmentType;found.fulfilmentDate=line.fulfilmentDate;found.color=line.color;found.image=line.image;}else cart.push(line);
     this.saveCart(cart);this.toast(`${item.name} added to your Bag`);this.openDrawer('bagDrawer');
   },
   addWholesaleProduct(item,size='',qty=1,variantId=''){
@@ -483,15 +501,15 @@ imageForProduct(style='flat', name='Pink', material='smooth') {
     this.saveCart(cart); this.toast('Wholesale bundle added to your Bag'); this.openDrawer('bagDrawer');
   },
   cartCount(){return this.getCart().reduce((n,i)=>n+Number(i.qty||1),0)},
-  cartSubtotal(){return this.getCart().reduce((s,i)=>s+i.price*i.qty,0)},
+  cartSubtotal(){return this.applyCartQuantityOffers(this.getCart()).reduce((s,i)=>s+Number(i.price||0)*Number(i.qty||0),0)},
   money(v){return `GHS ${Number(v).toFixed(2).replace('.00','')}`},
   updateBagUI(){document.querySelectorAll('[data-bag-count]').forEach(el=>el.textContent=this.cartCount());this.renderBag()},
   renderBag(){
-    const body=document.querySelector('[data-bag-body]'); if(!body)return; const cart=this.getCart();
+    const body=document.querySelector('[data-bag-body]'); if(!body)return; const cart=this.applyCartQuantityOffers(this.getCart());
     const totalEl=document.querySelector('[data-bag-total]'); if(totalEl) totalEl.textContent=this.money(this.cartSubtotal());
     const countText=document.querySelector('[data-bag-items-text]'); if(countText) countText.textContent=`${this.cartCount()} ${this.cartCount()===1?'item':'items'}`;
     if(!cart.length){body.innerHTML=`<div class="empty-state"><h3>Your Bag is waiting.</h3><p>Choose a product you love or build a wholesale order.</p><a class="btn" href="shop.html">Shop the collection</a></div>`;return}
-    body.innerHTML=cart.map((i,idx)=>{const meta=i.type==='wholesale'?`${(i.material||'smooth')[0].toUpperCase()+(i.material||'smooth').slice(1)} · ${(i.style||'flat')[0].toUpperCase()+(i.style||'flat').slice(1)} · ${i.summary}`:i.type==='wholesale-product'?`Wholesale${i.color?` · ${i.color}`:''}${i.size?` · Size ${i.size}`:''} · ${i.qty} units`:i.type==='apparel'?`Black · Size ${i.size}`:i.type==='simple'?'Band Factory collection':`${i.color||i.category||'Product'}${i.style?` · ${(i.style||'flat')[0].toUpperCase()+(i.style||'flat').slice(1)}`:''}`;const preorder=(i.fulfilmentType==='preorder'||i.preorder===true);return `<div class="bag-row"><div class="bag-thumb"><img src="${i.image}" alt="${i.name}"></div><div><p class="bag-name">${i.name}</p><p class="bag-meta">${meta}${preorder?' · Pre-order':''}</p><div class="bag-line"><strong>${this.money(i.price*i.qty)}</strong><div class="qty-control"><button data-cart-minus="${idx}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button data-cart-plus="${idx}" aria-label="Increase quantity">+</button></div></div><button class="remove-link" data-cart-remove="${idx}">Remove</button></div></div>`}).join('');
+    body.innerHTML=cart.map((i,idx)=>{const meta=i.type==='wholesale'?`${(i.material||'smooth')[0].toUpperCase()+(i.material||'smooth').slice(1)} · ${(i.style||'flat')[0].toUpperCase()+(i.style||'flat').slice(1)} · ${i.summary}`:i.type==='wholesale-product'?`Wholesale${i.color?` · ${i.color}`:''}${i.size?` · Size ${i.size}`:''} · ${i.qty} units`:i.type==='apparel'?`Black · Size ${i.size}`:i.type==='simple'?'Band Factory collection':`${i.color||i.category||'Product'}${i.style?` · ${(i.style||'flat')[0].toUpperCase()+(i.style||'flat').slice(1)}`:''}`;const preorder=(i.fulfilmentType==='preorder'||i.preorder===true);return `<div class="bag-row"><div class="bag-thumb"><img src="${i.image}" alt="${i.name}"></div><div><p class="bag-name">${i.name}</p><p class="bag-meta">${meta}${preorder?' · Pre-order':''}${i.quantityOfferApplied?` · ${i.quantityOfferApplied.label} applied`:''}</p><div class="bag-line"><strong>${this.money(i.price*i.qty)}</strong><div class="qty-control"><button data-cart-minus="${idx}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button data-cart-plus="${idx}" aria-label="Increase quantity">+</button></div></div><button class="remove-link" data-cart-remove="${idx}">Remove</button></div></div>`}).join('');
     body.querySelectorAll('[data-cart-plus]').forEach(b=>b.onclick=()=>this.changeQty(+b.dataset.cartPlus,1));body.querySelectorAll('[data-cart-minus]').forEach(b=>b.onclick=()=>this.changeQty(+b.dataset.cartMinus,-1));body.querySelectorAll('[data-cart-remove]').forEach(b=>b.onclick=()=>this.remove(+b.dataset.cartRemove));
   },
   async managedCartStockError(cart){
@@ -515,7 +533,7 @@ imageForProduct(style='flat', name='Pink', material='smooth') {
         if(total<need)throw new Error(`Only ${total} ${style} wholesale piece${total===1?' is':'s are'} available for ${label} right now.`);
         for(const [color,stock] of choices){if(need<=0)break;const used=Math.min(stock,need);remaining[style][color]-=used;need-=used;}
       };
-      const ribbedItems=JSON.parse(JSON.stringify(catalogData?.items?.length?catalogData.items:(window.BF_CATALOG_DEFAULTS||[])));
+      const stockCatalogById=Object.fromEntries((window.BF_CATALOG_DEFAULTS||[]).map(x=>[x.id,x]));(catalogData?.items||[]).forEach(x=>{stockCatalogById[x.id]={...(stockCatalogById[x.id]||{}),...x};});const ribbedItems=JSON.parse(JSON.stringify(Object.values(stockCatalogById)));
       const printIds=new Set(['ribbed-cherry-milk','ribbed-navy-milk','ribbed-noir-gold']);
       const ribbedVariant=(product,style)=>{product.styles=product.styles||{};return {...(style==='flat'?{stock:Number(product.stock||0),available:product.available!==false}:{stock:0,available:false}),...(product.styles[style]||{})}};
       const takeRibbedProduct=(product,style,qty,label)=>{style=style==='twisted'?'twisted':'flat';qty=Math.max(0,Number(qty||0));const d=ribbedVariant(product,style),have=d.available===false?0:Math.max(0,Number(d.stock||0));if(qty>have)throw new Error(have>0?`Only ${have} ${label} ${have===1?'is':'are'} available right now.`:`${label} is sold out right now.`);product.styles[style]={...d,stock:have-qty};if(style==='flat')product.stock=have-qty;};
@@ -549,9 +567,9 @@ imageForProduct(style='flat', name='Pink', material='smooth') {
             const style=item.style==='twisted'?'twisted':'flat';takeStandard(style,Number(item.bundlePieces||0)*mult,`this Standard ${style} bundle`);
           }
         }else if(item.type==='catalog'){
-          const product=((catalogData?.items?.length?catalogData.items:(window.BF_CATALOG_DEFAULTS||[]))).find(x=>x.id===item.productId);if(product&&!((item.fulfilmentType==='preorder'||item.preorder===true))){const view=item.variantId&&product.variants?.length?window.BFCatalog.variantView(product,item.variantId):product;const need=Math.max(0,Number(item.qty||0));let have=0;if(view.sizes&&Object.keys(view.sizes).length){const d=view.sizes?.[item.size]||{};have=d.available===false?0:Math.max(0,Number(d.stock||0));}else have=view.available===false?0:Math.max(0,Number(view.stock||0));if(need>have)throw new Error(have>0?`Only ${have} ${product.name}${have===1?' is':'s are'} available right now.`:`${product.name} is sold out right now.`);}
+          const product=ribbedItems.find(x=>x.id===item.productId);if(product&&!((item.fulfilmentType==='preorder'||item.preorder===true))){const view=item.variantId&&product.variants?.length?window.BFCatalog.variantView(product,item.variantId):product;const need=Math.max(0,Number(item.qty||0));let have=0;if(view.sizes&&Object.keys(view.sizes).length){const d=view.sizes?.[item.size]||{};have=d.available===false?0:Math.max(0,Number(d.stock||0));}else have=view.available===false?0:Math.max(0,Number(view.stock||0));if(need>have)throw new Error(have>0?`Only ${have} ${product.name}${have===1?' is':'s are'} available right now.`:`${product.name} is sold out right now.`);}
         }else if(item.type==='wholesale-product'){
-          const product=((catalogData?.items?.length?catalogData.items:(window.BF_CATALOG_DEFAULTS||[]))).find(x=>x.id===item.productId);if(!product||product.deleted===true||product.available===false)throw new Error(`${item.name||'This product'} is not available for wholesale right now.`);if(item.fulfilmentType==='preorder'||item.preorder===true)continue;const view=item.variantId&&product.variants?.length?window.BFCatalog.variantView(product,item.variantId):product,need=Math.max(0,Number(item.qty||0));let have=0;if(view.sizes&&Object.keys(view.sizes).length){const d=view.sizes?.[item.size]||{};have=d.available===false?0:Math.max(0,Number(d.stock||0));}else have=view.available===false?0:Math.max(0,Number(view.stock||0));if(need>have)throw new Error(have>0?`Only ${have} ${item.name} unit${have===1?' is':'s are'} available right now.`:`${item.name} is sold out right now.`);
+          const product=ribbedItems.find(x=>x.id===item.productId);if(!product||product.deleted===true||product.available===false)throw new Error(`${item.name||'This product'} is not available for wholesale right now.`);if(item.fulfilmentType==='preorder'||item.preorder===true)continue;const view=item.variantId&&product.variants?.length?window.BFCatalog.variantView(product,item.variantId):product,need=Math.max(0,Number(item.qty||0));let have=0;if(view.sizes&&Object.keys(view.sizes).length){const d=view.sizes?.[item.size]||{};have=d.available===false?0:Math.max(0,Number(d.stock||0));}else have=view.available===false?0:Math.max(0,Number(view.stock||0));if(need>have)throw new Error(have>0?`Only ${have} ${item.name} unit${have===1?' is':'s are'} available right now.`:`${item.name} is sold out right now.`);
         }else if(item.type==='apparel'&&item.productId==='spandex-tube-top'){
           const size=String(item.size||'').toUpperCase(),sizeData=apparelData?.sizes?.[size]||{},have=sizeData.available===false?0:Math.max(0,Number(sizeData.stock??0)),need=Math.max(0,Number(item.qty||0));
           if(need>have)throw new Error(have>0?`Only ${have} Spandex Tube Top${have===1?' is':'s are'} left in size ${size}.`:`Size ${size} is sold out right now.`);

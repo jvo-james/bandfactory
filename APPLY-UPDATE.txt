@@ -1,0 +1,33 @@
+BAND FACTORY PRODUCT UPDATE PATCH
+
+WHAT IS INCLUDED
+- Only files changed for the new product/catalogue update and their new product photos.
+- The four products are added as single master listings with clickable, automatically rotating colour swatches.
+- Product detail pages show colour photo selectors. Selecting a colour updates the main product image and selected variant.
+- The new Dresses category is available in the shop navigation and dynamic collection page.
+- All four products are marked for the homepage Popular right now section.
+- Admin product studio supports product-level selling price and old price, plus colour-specific selling price and old price. The existing Christmas sale label appears whenever the old price is higher than the selling price.
+- Ribbed Tube Maxi has a multi-buy offer of 3 for GHS 380. The offer applies to mixed colours and sizes of that product in the bag.
+
+HOW TO APPLY
+1. Make a backup of your current repository.
+2. Extract this ZIP at the root of the existing repository, keeping the included folder structure. Allow the files to overwrite files with the same names.
+3. Commit and push the changed files to the Git repository connected to Netlify, then allow the site to deploy.
+4. After deployment, sign in to the Admin dashboard once and refresh it. The new default catalogue records and Dresses category are seeded into the Firestore catalogue/category documents when the Admin loads. This also makes the products available to the stock reservation flow.
+5. Open the Admin product studio and review prices, old prices, colour availability and stock before taking orders.
+
+INITIAL PRICES
+- Ribbed Tube Maxi: GHS 135 each, or 3 for GHS 380.
+- Fitted Maxi Dress: GHS 230 for Olive & Pink Stripes; GHS 200 for Mint Green, Black and Pink.
+- Basic Lounge Set: GHS 200.
+- Thin Strap Maxi Dress: GHS 205.
+
+INVENTORY ASSUMPTIONS TO REVIEW IN ADMIN
+- Fitted Maxi Dress: the brief gave 5 pieces available but did not specify the size range. It has been initially configured as sizes 6, 8, 10, 12, 14 and 16, with 5 pieces per size per colour. Adjust this if the intended size breakdown is different.
+- Basic Lounge Set: it has been initially configured with sizes 6, 8, 10, 12, 14 and 16 and 3 pieces per size per colour. The brief said 3 pieces were available in sizes 6-16 but did not say whether 3 meant per size, per colour or total, so please review and correct the quantities in Admin.
+- Ribbed Tube Maxi and Thin Strap Maxi Dress use sizes 6, 8, 10, 12, 14 and 16 with 5 pieces per size per colour, as specified.
+
+NOTES
+- All new product photos are in images/ and use descriptive, colour-specific filenames.
+- Prices are in Ghana cedis (GHS).
+- No full repository is included in this patch.

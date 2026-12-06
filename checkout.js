@@ -651,7 +651,7 @@ async function refreshCatalogCartMetadata(){
   if(!relevant.length){cart=current;return;}
   try{
     const saved=await BFStore.getDoc('products/catalog',{items:[]});
-    const byId=Object.fromEntries((Array.isArray(saved?.items)?saved.items:[]).map(item=>[item.id,item]));
+    const byId=Object.fromEntries((window.BF_CATALOG_DEFAULTS||[]).map(item=>[item.id,item]));(Array.isArray(saved?.items)?saved.items:[]).forEach(item=>{byId[item.id]={...(byId[item.id]||{}),...item};});
     let changed=false;
     for(const item of current){
       if(item?.type!=='catalog'&&item?.type!=='wholesale-product')continue;
@@ -967,7 +967,8 @@ async function validateCartStock(){
     for(const [color,stock] of choices){if(need<=0)break;const used=Math.min(stock,need);remaining[style][color]-=used;need-=used;}
   };
   const apparelRemaining={};for(const [size,data] of Object.entries(apparelData?.sizes||{}))apparelRemaining[String(size).toUpperCase()]=data?.available===false?0:Math.max(0,Number(data?.stock??0));
-  const catalogItems=Array.isArray(catalogData.items)?catalogData.items:[];
+  const catalogSeedById=Object.fromEntries((window.BF_CATALOG_DEFAULTS||[]).map(item=>[item.id,item]));(Array.isArray(catalogData.items)?catalogData.items:[]).forEach(item=>{catalogSeedById[item.id]={...(catalogSeedById[item.id]||{}),...item};});
+  const catalogItems=Object.values(catalogSeedById);
   const catalogRemaining=Object.fromEntries(catalogItems.map(item=>[item.id,{flat:{stock:Number(item.styles?.flat?.stock??item.stock??0),available:item.styles?.flat?.available??item.available!==false},twisted:{stock:Number(item.styles?.twisted?.stock??0),available:item.styles?.twisted?.available===true}}]));
   const catalogById=Object.fromEntries(catalogItems.map(item=>[item.id,item]));
   const genericRemaining=new Map();
