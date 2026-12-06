@@ -15,14 +15,14 @@ function renderDynamicCollection(){
     const categoryLabel=dynamicCategory?.name||product.category||'Band Factory';
     return `<article class="catalog-tile bf-variant-card bf-luxe-catalog-card" data-bf-variant-card data-product-id="${esc(product.id)}">
       <a class="catalog-tile-link bf-luxe-catalog-media-link" href="${url}" data-card-link>
-        <div class="catalog-tile-media"><img data-card-image src="${esc(img)}" alt="${esc(product.name)}${v?.color?' in '+esc(v.color):''}" loading="lazy"><span class="bf-luxe-edition">${esc(categoryLabel)}</span>${pre&&available?'<span class="catalog-tile-badge preorder">Pre-order</span>':''}<span class="catalog-status ${pre&&available?'preorder':available?'available':'out-of-stock'}">${pre&&available?'Pre-order':available?'Available':'Out of stock'}</span></div>
+        <div class="catalog-tile-media"><img data-card-image src="${esc(img)}" alt="${esc(product.name)}${v?.color?' in '+esc(v.color):''}" loading="lazy">${pre&&available?'<span class="catalog-tile-badge preorder">Pre-order</span>':''}</div>
       </a>
       <div class="catalog-tile-copy bf-luxe-catalog-copy">
         <a class="bf-luxe-product-title" href="${url}" data-card-retail-link><h3>${esc(product.name)}</h3></a>
         <p class="bf-card-colour" data-card-colour>${esc(v?.color||product.subtitle||categoryLabel)}</p>
         ${swatches}
         <div class="bf-luxe-collection-price" data-card-price>${available?BFCatalog.priceHtml(price,compare):BFCatalog.priceHtml(price,0)}</div>
-        ${offer?`<div class="bf-luxe-offer compact"><span>✳</span><strong>${esc(offer.label||`${offer.qty} for ${BF.money(offer.totalPrice)}`)}</strong></div>`:''}
+        ${offer?`<div class="bf-luxe-offer compact"><span><i class="fa-solid fa-tags" aria-hidden="true"></i></span><strong>${esc(offer.label||`${offer.qty} for ${BF.money(offer.totalPrice)}`)}</strong></div>`:''}
         ${!available?'<small class="catalog-unavailable-copy">Currently unavailable</small>':''}
         ${pre&&available&&BFCatalog.preorderDate(product)?`<small class="catalog-fulfilment-date">Fulfilment from ${esc(window.BFFulfilment?.shortDate?.(BFCatalog.preorderDate(product))||BFCatalog.preorderDate(product))}</small>`:''}
       </div>

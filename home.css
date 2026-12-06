@@ -2875,7 +2875,7 @@
 .bf-christmas-season .bf-home-wholesale .btn{min-width:190px}
 @media(max-width:760px){.bf-christmas-season .bf-home-wholesale .ws-image{order:1}.bf-christmas-season .bf-home-wholesale .ws-copy{order:2}}
 
-/* ===== THE NEW BAND FACTORY PRODUCT EDIT ===== */
+/* ===== PRODUCT CARD STYLING ===== */
 .bf-luxe-home-card{min-width:0;background:#fff;border:1px solid #eadfe3;box-shadow:0 12px 34px rgba(47,27,35,.045);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
 .bf-luxe-home-card:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(47,27,35,.11);border-color:#d8bdc7}
 .bf-luxe-home-media{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(145deg,#f6edf0,#eee1e6)}
@@ -2919,3 +2919,23 @@
 @media(max-width:900px){.bf-luxe-home-copy{padding:13px 12px!important}.bf-luxe-title-line h3{font-size:18px!important}}
 @media(max-width:600px){.bf-luxe-home-card{box-shadow:0 7px 18px rgba(47,27,35,.05)}.bf-luxe-home-copy{gap:8px!important;padding:11px 10px 12px!important}.bf-luxe-edition{left:8px;top:8px;padding:7px 8px;font-size:6px}.bf-luxe-home-media .catalog-status{right:8px;top:8px;padding:6px 7px;font-size:6px}.bf-luxe-category{font-size:6px;margin-bottom:4px}.bf-luxe-title-line h3{font-size:15px!important}.bf-luxe-index{font-size:12px}.bf-luxe-selected-colour{font-size:8px!important}.bf-luxe-swatch{width:22px;height:22px}.bf-luxe-price{font-size:15px}.bf-luxe-price .sale-price-wrap>strong{font-size:15px}.bf-luxe-price .sale-price-wrap del{font-size:10px}.bf-luxe-discover{font-size:7px;gap:4px}.bf-luxe-offer{padding:8px;gap:7px}.bf-luxe-offer-star{width:20px;height:20px;flex-basis:20px;font-size:11px}.bf-luxe-offer strong{font-size:8px}.bf-luxe-offer small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.bf-luxe-home-card,.bf-luxe-home-media img,.bf-luxe-discover i,.bf-luxe-swatch{transition:none!important}}
+
+/* Clean product photography for the new apparel styles */
+.bf-luxe-home-media:after{display:none!important}
+.bf-luxe-home-card[data-product-id="dresses-ribbed-tube-maxi"] .bf-luxe-home-media,
+.bf-luxe-home-card[data-product-id="dresses-fitted-maxi-dress"] .bf-luxe-home-media,
+.bf-luxe-home-card[data-product-id="sets-basic-lounge-set"] .bf-luxe-home-media,
+.bf-luxe-home-card[data-product-id="dresses-thin-strap-maxi-dress"] .bf-luxe-home-media{background:#fff}
+.bf-luxe-home-card[data-product-id="dresses-ribbed-tube-maxi"] .bf-luxe-home-media img,
+.bf-luxe-home-card[data-product-id="dresses-fitted-maxi-dress"] .bf-luxe-home-media img,
+.bf-luxe-home-card[data-product-id="sets-basic-lounge-set"] .bf-luxe-home-media img,
+.bf-luxe-home-card[data-product-id="dresses-thin-strap-maxi-dress"] .bf-luxe-home-media img{object-fit:contain;object-position:center center;background:#fff}
+.bf-luxe-offer-star i{font-size:12px}
+.bf-luxe-home-card[data-product-id="dresses-ribbed-tube-maxi"] .bf-luxe-home-media img,
+.bf-luxe-home-card[data-product-id="dresses-fitted-maxi-dress"] .bf-luxe-home-media img,
+.bf-luxe-home-card[data-product-id="sets-basic-lounge-set"] .bf-luxe-home-media img,
+.bf-luxe-home-card[data-product-id="dresses-thin-strap-maxi-dress"] .bf-luxe-home-media img,
+.bf-luxe-home-card[data-product-id="dresses-ribbed-tube-maxi"]:hover .bf-luxe-home-media img,
+.bf-luxe-home-card[data-product-id="dresses-fitted-maxi-dress"]:hover .bf-luxe-home-media img,
+.bf-luxe-home-card[data-product-id="sets-basic-lounge-set"]:hover .bf-luxe-home-media img,
+.bf-luxe-home-card[data-product-id="dresses-thin-strap-maxi-dress"]:hover .bf-luxe-home-media img{transform:none!important}

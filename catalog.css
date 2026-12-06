@@ -94,3 +94,61 @@
 .bf-luxe-catalog-card .catalog-unavailable-copy{margin-top:2px;color:#9b586f;font-size:9px}
 @media(max-width:650px){.bf-luxe-catalog-card{box-shadow:0 6px 18px rgba(47,27,35,.045)}.bf-luxe-catalog-copy{padding:11px 10px 12px!important;gap:7px}.bf-luxe-product-title h3{font-size:18px}.bf-luxe-catalog-card .bf-luxe-edition{left:8px;top:8px;padding:6px 7px;font-size:6px}.bf-luxe-catalog-card .catalog-status{right:8px;top:8px;padding:6px 7px;font-size:6px}.bf-luxe-catalog-copy .bf-card-colour{font-size:8px}.bf-luxe-catalog-copy .bf-card-swatch span{width:22px;height:22px}.bf-luxe-collection-price{font-size:16px;padding-top:9px}.bf-luxe-collection-price .sale-price-wrap>strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.bf-luxe-catalog-card,.bf-luxe-catalog-card .catalog-tile-media img{transition:none!important}}
+
+/* Show complete garment photography on the new product cards */
+.bf-luxe-catalog-card[data-product-id="dresses-ribbed-tube-maxi"] .catalog-tile-media,
+.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi-dress"] .catalog-tile-media,
+.bf-luxe-catalog-card[data-product-id="sets-basic-lounge-set"] .catalog-tile-media,
+.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi-dress"] .catalog-tile-media{background:#fff}
+.bf-luxe-catalog-card[data-product-id="dresses-ribbed-tube-maxi"] .catalog-tile-media img,
+.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi-dress"] .catalog-tile-media img,
+.bf-luxe-catalog-card[data-product-id="sets-basic-lounge-set"] .catalog-tile-media img,
+.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi-dress"] .catalog-tile-media img{object-fit:contain;object-position:center center;background:#fff}
+.bf-luxe-offer.compact>span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#7b3f58;color:#fff}
+
+/* Product gallery: keep the photograph clean and place thumbnails beneath it */
+.catalog-pdp-image{height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important;display:flex;flex-direction:column;align-items:center;background:#fff!important}
+.catalog-pdp-image:before{display:none!important}
+.catalog-pdp-image>img{display:block;width:100%;height:auto;max-height:calc(100vh - var(--header-h));object-fit:contain;object-position:center;background:#fff}
+.catalog-pdp-image .shade-tab{display:none!important}
+.catalog-pdp-image .item-gallery{position:static;left:auto;right:auto;bottom:auto;z-index:auto;width:100%;display:flex;justify-content:center;gap:9px;margin:12px 0 0;padding:0 12px 14px;overflow-x:auto;background:#fff}
+.catalog-pdp-image .item-gallery[hidden]{display:none!important}
+.catalog-pdp-image .item-gallery button{width:66px;height:78px;flex:0 0 66px;padding:2px;border:1px solid #e8dfe3;border-radius:0;background:#fff}
+.catalog-pdp-image .item-gallery button.active{outline:1px solid #211f1d;outline-offset:1px}
+.catalog-pdp-image .item-gallery img{width:100%;height:100%;object-fit:contain;border-radius:0}
+
+/* Guided three-piece selection */
+.item-bundle-builder{margin:10px 0 25px;padding:16px;border:1px solid #ead7df;background:linear-gradient(135deg,#fff9fb 0%,#fff 72%);color:#33232b;box-shadow:0 10px 28px rgba(54,29,41,.045)}
+.item-bundle-builder[hidden]{display:none!important}
+.item-bundle-builder-head{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:11px;align-items:center;padding-bottom:14px;border-bottom:1px solid #f0e4e9}
+.item-bundle-builder-icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#7b3f58;color:#fff;font-size:15px}
+.item-bundle-builder-heading{display:grid;gap:3px;min-width:0}
+.item-bundle-builder-heading>small{font-size:8px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#9a6379}
+.item-bundle-builder-heading>strong{font-family:var(--serif);font-size:23px;line-height:1.05;font-weight:600;color:#4e2939}
+.item-bundle-builder-heading p{margin:2px 0 0;color:#806e76;font-size:10px;line-height:1.45}
+.item-bundle-builder-price{font-family:var(--serif);font-size:15px;font-weight:700;color:#713c54;white-space:nowrap}
+.item-bundle-pieces{display:grid;gap:8px;padding:13px 0 3px}
+.item-bundle-piece{display:grid;grid-template-columns:72px minmax(0,1fr);gap:11px;align-items:center;padding:8px;border:1px solid #eee4e8;background:#fff}
+.item-bundle-piece-image{display:block;width:72px;height:88px;object-fit:contain;object-position:center;background:#fff}
+.item-bundle-piece-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-width:0}
+.item-bundle-piece-fields label{display:grid;gap:5px;color:#78636d;font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.item-bundle-piece-fields select{width:100%;min-width:0;height:40px;padding:0 26px 0 9px;border:1px solid #e5d8df;border-radius:0;background:#fff;color:#33232b;font-family:var(--sans);font-size:11px;letter-spacing:0;text-transform:none}
+.item-bundle-piece-fields select:focus{outline:1px solid #9d6279;outline-offset:1px}
+.item-bundle-builder-guidance,.item-bundle-builder-error{margin:8px 0 10px;font-size:10px;line-height:1.5;color:#856c77}
+.item-bundle-builder-error{color:#a12f49;font-weight:700}
+.item-bundle-builder-error[hidden]{display:none}
+.item-bundle-builder-button{width:100%;min-height:48px;padding:11px 14px;border:0;background:#281d23;color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.item-bundle-builder-button span{margin-left:auto;font-family:var(--serif);font-size:15px;letter-spacing:0;text-transform:none}
+.item-bundle-builder-button:hover:not(:disabled){background:#7b3f58;transform:translateY(-1px)}
+.item-bundle-builder-button:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:980px){.catalog-pdp-image>img{max-height:none}}
+@media(max-width:600px){.catalog-pdp-image{aspect-ratio:auto!important}.catalog-pdp-image>img{max-height:74vh;width:100%;object-fit:contain}.catalog-pdp-image .item-gallery{justify-content:flex-start;padding:0 14px 12px}.item-bundle-builder{padding:13px;margin:8px 0 22px}.item-bundle-builder-head{grid-template-columns:34px minmax(0,1fr);gap:9px}.item-bundle-builder-icon{width:32px;height:32px;font-size:13px}.item-bundle-builder-heading>strong{font-size:20px}.item-bundle-builder-price{grid-column:2;grid-row:2;font-size:13px}.item-bundle-piece{grid-template-columns:60px minmax(0,1fr);gap:8px;padding:7px}.item-bundle-piece-image{width:60px;height:76px}.item-bundle-piece-fields{grid-template-columns:1fr;gap:7px}.item-bundle-piece-fields select{height:38px}.item-bundle-builder-button{font-size:9px;min-height:46px}.item-bundle-builder-button span{font-size:13px}}
+.bf-luxe-catalog-card[data-product-id="dresses-ribbed-tube-maxi"]:hover .catalog-tile-media img,
+.bf-luxe-catalog-card[data-product-id="dresses-fitted-maxi-dress"]:hover .catalog-tile-media img,
+.bf-luxe-catalog-card[data-product-id="sets-basic-lounge-set"]:hover .catalog-tile-media img,
+.bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi-dress"]:hover .catalog-tile-media img{transform:none!important}
+
+
+/* Keep the product photograph completely clean, without colour tint or framing */
+.catalog-pdp-image #itemImage{display:block;width:100%;height:auto;max-height:calc(100vh - var(--header-h));padding:0!important;object-fit:contain!important;object-position:center center;background:#fff!important;box-shadow:none!important;filter:none!important;mix-blend-mode:normal!important}
+.catalog-pdp-image:before{display:none!important}

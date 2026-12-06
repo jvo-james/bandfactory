@@ -575,23 +575,21 @@ function renderHomeProducts() {
     featured.sort((a,b)=>Number(a.featuredOrder||99)-Number(b.featuredOrder||99));
     const fallback=homeCatalog.filter(item=>item.deleted!==true&&item.available!==false&&visibleIds.has(item.category)&&!featured.some(x=>x.id===item.id)).sort((a,b)=>Number(a.featuredOrder||99)-Number(b.featuredOrder||99));
     const picks=[...featured,...fallback].slice(0,4);
-    productGrid.innerHTML=picks.map((item,index)=>{
+    productGrid.innerHTML=picks.map(item=>{
         const variants=BFCatalog.variants(item).filter(v=>v.available!==false),selected=homeFeaturedVariant(item)||variants[0],selectedId=selected?.id||'',available=BFCatalog.purchasable(item,selectedId),price=BFCatalog.price(item,homeSettings,selectedId),compare=BFCatalog.compareAtPrice(item,homeSettings,selectedId),img=BFCatalog.variantImage(item,selectedId,homeCatalog,homeCategories),offer=item.quantityOffers?.[0];
-        const swatches=variants.length>1?`<div class="bf-luxe-swatches" role="group" aria-label="Choose ${escapeHTML(item.name)} colour"><span class="bf-luxe-swatch-label">Colour story</span><div>${variants.map(v=>`<button type="button" class="bf-luxe-swatch ${v.id===selectedId?'is-active':''}" data-card-variant="${escapeHTML(v.id)}" title="${escapeHTML(v.color)}" aria-label="${escapeHTML(v.color)}" aria-pressed="${v.id===selectedId?'true':'false'}" style="--swatch:${escapeHTML(homeVariantSwatch(v))}"><span></span></button>`).join('')}</div></div>`:'';
+        const swatches=variants.length>1?`<div class="bf-luxe-swatches" role="group" aria-label="Choose ${escapeHTML(item.name)} colour"><span class="bf-luxe-swatch-label">Colours</span><div>${variants.map(v=>`<button type="button" class="bf-luxe-swatch ${v.id===selectedId?'is-active':''}" data-card-variant="${escapeHTML(v.id)}" title="${escapeHTML(v.color)}" aria-label="${escapeHTML(v.color)}" aria-pressed="${v.id===selectedId?'true':'false'}" style="--swatch:${escapeHTML(homeVariantSwatch(v))}"><span></span></button>`).join('')}</div></div>`:'';
         const url=`item.html?id=${encodeURIComponent(item.id)}${selectedId?`&variant=${encodeURIComponent(selectedId)}`:''}`;
         const category=homeCategories.find(c=>c.id===item.category)?.name||'The collection';
         return `<article class="home-product bf-luxe-home-card" data-bf-variant-card data-product-id="${escapeHTML(item.id)}">
           <a class="image bf-luxe-home-media" href="${url}" data-card-link aria-label="View ${escapeHTML(item.name)}">
             <img data-card-image src="${escapeHTML(img)}" alt="${escapeHTML(item.name)}${selected?.color?` in ${escapeHTML(selected.color)}`:''}" loading="lazy">
-            <span class="bf-luxe-edition">The new edit · 0${index+1}</span>
-            <span class="catalog-status ${available?'available':'out-of-stock'}">${available?'Available':'Out of stock'}</span>
           </a>
           <div class="meta bf-luxe-home-copy">
-            <div class="bf-luxe-title-line"><div><span class="bf-luxe-category">${escapeHTML(category)}</span><h3><a href="${url}" data-card-retail-link>${escapeHTML(item.name)}</a></h3></div><span class="bf-luxe-index">0${index+1}</span></div>
+            <div class="bf-luxe-title-line"><div><span class="bf-luxe-category">${escapeHTML(category)}</span><h3><a href="${url}" data-card-retail-link>${escapeHTML(item.name)}</a></h3></div></div>
             <p class="bf-luxe-selected-colour" data-card-colour>${escapeHTML(selected?.color||item.subtitle||'')}</p>
             ${swatches}
             <div class="bf-luxe-price-row"><div class="bf-luxe-price" data-card-price>${BFCatalog.priceHtml(price,compare)}</div><a class="bf-luxe-discover" href="${url}" data-card-retail-link>Discover <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
-            ${offer?`<div class="bf-luxe-offer"><span class="bf-luxe-offer-star">✳</span><span><strong>${escapeHTML(offer.label||`${offer.qty} for ${BF.money(offer.totalPrice)}`)}</strong><small>Mix colours and sizes. The saving is applied in your bag.</small></span></div>`:''}
+            ${offer?`<div class="bf-luxe-offer"><span class="bf-luxe-offer-star"><i class="fa-solid fa-tags" aria-hidden="true"></i></span><span><strong>${escapeHTML(offer.label||`${offer.qty} for ${BF.money(offer.totalPrice)}`)}</strong><small>Choose a colour and size for each piece. The offer is applied in your bag.</small></span></div>`:''}
           </div>
         </article>`;
     }).join('');

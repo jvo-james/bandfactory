@@ -20,6 +20,86 @@ function itemTitle(){if(currentItem?.category==='ribbed'&&!hasColorVariants()){c
 function renderVariantPicker(){const box=$id('itemVariantArea');if(!box)return;if(!hasColorVariants()){box.hidden=true;box.innerHTML='';return;}const variants=BFCatalog.variants(currentItem);box.hidden=false;box.innerHTML=`<div class="option-label"><span>Choose your colour</span><small id="selectedVariantLabel">${esc(activeProduct().color||'Choose one to continue')}</small></div><div class="item-variant-grid" role="group" aria-label="Product colours">${variants.map(v=>`<button type="button" class="item-variant-option ${v.id===selectedVariantId?'active':''}" data-variant-id="${esc(v.id)}" aria-pressed="${v.id===selectedVariantId?'true':'false'}"><span class="item-variant-thumb">${(v.image||v.images?.[0])?`<img src="${esc(v.image||v.images?.[0])}" alt="${esc(v.color)} colour preview">`:'<i class="fa-regular fa-image"></i>'}</span><span class="item-variant-name">${esc(v.color)}</span><i class="item-variant-check fa-solid fa-check" aria-hidden="true"></i></button>`).join('')}</div>`;box.querySelectorAll('[data-variant-id]').forEach(btn=>btn.onclick=()=>{selectedVariantId=btn.dataset.variantId||'';selectedSize='';qty=1;history.replaceState(null,'',`item.html?id=${encodeURIComponent(currentItem.id)}&variant=${encodeURIComponent(selectedVariantId)}`);renderItemView();if(window.innerWidth<=700)requestAnimationFrame(()=>document.querySelector('.catalog-pdp-image')?.scrollIntoView({behavior:'smooth',block:'start'}));});}
 function renderSizePicker(){const area=$id('itemSizeArea'),box=$id('itemSizes');if(!area||!box)return;const entries=BFCatalog.sizeEntries(currentItem,hasColorVariants()?selectedVariantId:''),sizes=Object.fromEntries(entries),preorder=itemIsPreorder();if(!entries.length){area.hidden=true;box.innerHTML='';return;}area.hidden=false;box.innerHTML=sortedSizes(sizes).map(([size,d])=>{const disabled=!preorder&&(d.available===false||Number(d.stock||0)<=0);return `<button class="tube-size-btn ${size===selectedSize?'active':''}" data-size="${esc(size)}" ${disabled?'disabled':''}>${esc(size)}</button>`}).join('');box.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{selectedSize=b.dataset.size||'';qty=1;showError();$id('selectedSizeLabel').textContent=`Selected: ${selectedSize}`;box.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));updateBuy();});}
 function renderFulfilmentNotice(){const box=$id('itemFulfilmentNotice');if(!box)return;const preorder=itemIsPreorder();if(!preorder){box.hidden=true;box.innerHTML='';return;}const date=window.BFFulfilment?.formatDate?.(BFCatalog.preorderDate(currentItem))||BFCatalog.preorderDate(currentItem)||'the announced date';box.hidden=false;box.innerHTML=`<i class="fa-regular fa-calendar" aria-hidden="true"></i><div><strong>Pre-order</strong><span>This item is not ready for immediate delivery yet. You can pay for it now and we will prepare it for fulfilment from <strong>${esc(date)}</strong>.</span><small>When you add ready-to-ship items to the same bag, checkout will let you choose whether to receive those items first or have everything delivered together.</small></div>`;}
+function addBundleSelectionsToBag(selections){
+  const cart=BF.getCart(),fulfilment=BFCatalog.fulfilment(currentItem)||{type:'standard',date:''};
+  selections.forEach(selection=>{
+    const variantId=selection.variantId,size=selection.size,variant=BFCatalog.variant(currentItem,variantId),view=BFCatalog.variantView(currentItem,variantId),price=BFCatalog.price(currentItem,currentSettings,variantId),image=variant?.image||BFCatalog.variantImage(currentItem,variantId,allItems,allCategories),key=`catalog-${currentItem.id}-v-${variantId}-${size}`;
+    const line={key,type:'catalog',productId:currentItem.id,variantId,name:`${currentItem.name}${view?.color?` · ${view.color}`:''}`,size,color:view?.color||'',category:currentItem.category,qty:1,price,basePrice:price,quantityOffers:Array.isArray(currentItem.quantityOffers)?currentItem.quantityOffers:[],image,packSize:Number(currentItem.packSize||1),fulfilmentType:fulfilment.type,fulfilmentDate:fulfilment.date||''};
+    const found=cart.find(item=>item.key===key);
+    if(found){found.qty+=1;found.price=price;found.basePrice=price;found.quantityOffers=line.quantityOffers;found.image=image;found.color=line.color;}
+    else cart.push(line);
+  });
+  BF.saveCart(cart);
+  BF.toast('Your three-piece offer has been added to your Bag.');
+  BF.openDrawer('bagDrawer');
+}
+function renderBundleBuilder(){
+  const box=$id('itemBundleBuilder');if(!box)return;
+  const offer=currentItem?.id==='dresses-ribbed-tube-maxi'?(currentItem.quantityOffers||[]).find(entry=>Number(entry.qty)===3&&Number(entry.totalPrice)>0):null;
+  if(!offer){box.hidden=true;box.innerHTML='';return;}
+  const variants=BFCatalog.variants(currentItem).filter(variant=>variant.available!==false);
+  if(!variants.length){box.hidden=true;box.innerHTML='';return;}
+  const defaultVariant=variants.find(variant=>variant.id===selectedVariantId)?.id||variants.find(variant=>variant.id===currentItem.featuredVariantId)?.id||variants[0].id;
+  const variantOptions=variants.map(variant=>`<option value="${esc(variant.id)}">${esc(variant.color||'Colour')}</option>`).join('');
+  const total=BF.money(offer.totalPrice),label=esc(offer.label||`${offer.qty} for ${total}`);
+  box.hidden=false;
+  box.innerHTML=`
+    <div class="item-bundle-builder-head">
+      <span class="item-bundle-builder-icon" aria-hidden="true"><i class="fa-solid fa-tags"></i></span>
+      <div class="item-bundle-builder-heading"><small>Mix and match</small><strong>${label}</strong><p>Choose a colour and size for each piece. You can mix them any way you like.</p></div>
+      <span class="item-bundle-builder-price">${total}</span>
+    </div>
+    <div class="item-bundle-pieces">
+      ${Array.from({length:3},(_,index)=>`<article class="item-bundle-piece" data-bundle-piece="${index}">
+        <img class="item-bundle-piece-image" data-bundle-image src="${esc(variants.find(variant=>variant.id===defaultVariant)?.image||currentItem.image||'') }" alt="Selected colour">
+        <div class="item-bundle-piece-fields">
+          <label>Colour<select data-bundle-variant aria-label="Choose colour for a piece">${variantOptions}</select></label>
+          <label>Size<select data-bundle-size aria-label="Choose size for a piece"><option value="">Choose size</option></select></label>
+        </div>
+      </article>`).join('')}
+    </div>
+    <p class="item-bundle-builder-guidance" data-bundle-guidance>Choose a colour and size for each piece to continue.</p>
+    <p class="item-bundle-builder-error" data-bundle-error hidden></p>
+    <button class="item-bundle-builder-button" type="button" data-bundle-add disabled><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Add all three to Bag <span>${total}</span></button>
+  `;
+  const rows=[...box.querySelectorAll('[data-bundle-piece]')];
+  const fillSizes=(row,preferred='')=>{
+    const variantId=row.querySelector('[data-bundle-variant]').value,sizeSelect=row.querySelector('[data-bundle-size]');
+    const availableSizes=BFCatalog.sizeEntries(currentItem,variantId).filter(([size,data])=>data?.available!==false&&BFCatalog.stock(currentItem,size,variantId)>0);
+    sizeSelect.innerHTML='<option value="">Choose size</option>'+availableSizes.map(([size])=>`<option value="${esc(size)}">${esc(size)}</option>`).join('');
+    if(preferred&&availableSizes.some(([size])=>String(size)===String(preferred)))sizeSelect.value=preferred;
+  };
+  const readSelections=()=>rows.map(row=>({variantId:row.querySelector('[data-bundle-variant]').value,size:row.querySelector('[data-bundle-size]').value}));
+  const validateSelections=()=>{
+    const selections=readSelections(),complete=selections.every(selection=>selection.variantId&&selection.size),needed=new Map();
+    if(complete)selections.forEach(selection=>{const key=`${selection.variantId}::${selection.size}`;needed.set(key,(needed.get(key)||0)+1);});
+    let stockValid=true;
+    const inBag=new Map();
+    BF.getCart().filter(line=>line?.type==='catalog'&&line.productId===currentItem.id).forEach(line=>{
+      const key=`${line.variantId||''}::${line.size||''}`;inBag.set(key,(inBag.get(key)||0)+Math.max(0,Math.floor(Number(line.qty||0))));
+    });
+    for(const [key,count] of needed){const [variantId,size]=key.split('::'),already=inBag.get(key)||0;if(count+already>BFCatalog.stock(currentItem,size,variantId)){stockValid=false;break;}}
+    const guidance=box.querySelector('[data-bundle-guidance]'),error=box.querySelector('[data-bundle-error]'),button=box.querySelector('[data-bundle-add]');
+    button.disabled=!complete||!stockValid;
+    if(error){error.hidden=stockValid;error.textContent=stockValid?'':'There is not enough stock for that exact colour and size combination. Please change one of your selections.';}
+    if(guidance)guidance.textContent=!complete?'Choose a colour and size for each piece.':stockValid?`Your selections are ready. All three pieces cost ${total}.`:'Please adjust your selections to match the remaining stock.';
+    return {complete,stockValid,selections};
+  };
+  rows.forEach(row=>{
+    const variantSelect=row.querySelector('[data-bundle-variant]'),image=row.querySelector('[data-bundle-image]');
+    variantSelect.value=defaultVariant;
+    fillSizes(row);
+    const setImage=()=>{const variant=BFCatalog.variant(currentItem,variantSelect.value);if(variant&&image){image.src=variant.image||currentItem.image||'';image.alt=`${currentItem.name} in ${variant.color||'selected colour'}`;}};
+    variantSelect.addEventListener('change',()=>{fillSizes(row);setImage();validateSelections();});
+    row.querySelector('[data-bundle-size]').addEventListener('change',validateSelections);
+    setImage();
+  });
+  box.querySelector('[data-bundle-add]').addEventListener('click',()=>{
+    const result=validateSelections();if(!result.complete||!result.stockValid)return;
+    addBundleSelectionsToBag(result.selections);
+  });
+  validateSelections();
+}
 function updateRibbedStyleUI(){if(currentItem?.category!=='ribbed'||hasColorVariants())return;const styleName=selectedRibbedStyle==='twisted'?'Twisted':'Flat',d=currentVariant();$id('itemStyles')?.querySelectorAll('[data-item-style]').forEach(b=>b.classList.toggle('active',b.dataset.itemStyle===selectedRibbedStyle));if($id('selectedStyleLabel'))$id('selectedStyleLabel').textContent=`Selected: ${styleName}`;if($id('itemImage')){$id('itemImage').src=BFCatalog.image(currentItem,selectedRibbedStyle);$id('itemImage').alt=`${styleName} ${currentItem.name}`;}history.replaceState(null,'',`item.html?id=${encodeURIComponent(currentItem.id)}&style=${selectedRibbedStyle}`);if(d.available===false||Number(d.stock??0)<=0)showError(`${styleName} is currently sold out in this colour.`);else showError();}
 function setItemGalleryImage(index,openLightbox=false,scrollToImage=false){
   if(!itemGalleryImages.length)return;
@@ -49,10 +129,10 @@ function renderItemView(){
   const variantQuery=hasColorVariants()?`&variant=${encodeURIComponent(selectedVariantId)}`:'';
   const seoTitle=`${title} | Band Factory Ghana`,seoDesc=currentItem.description?`${currentItem.description} ${preorder?`Pre-order for fulfilment from ${window.BFFulfilment?.formatDate?.(BFCatalog.preorderDate(currentItem))||BFCatalog.preorderDate(currentItem)}.`:'Shop online from Band Factory Ghana.'}`:`Shop ${title} from Band Factory Ghana.`;const canonical=`https://bandfactory.store/item.html?id=${encodeURIComponent(currentItem.id)}${currentItem.category==='ribbed'?`&style=${selectedRibbedStyle}`:''}${variantQuery}`;
   document.title=seoTitle;document.querySelector('meta[name="description"]')?.setAttribute('content',seoDesc);document.querySelector('link[rel="canonical"]')?.setAttribute('href',canonical);[['og:title',seoTitle],['og:description',seoDesc],['og:url',canonical],['og:image',new URL(img,'https://bandfactory.store/').href]].forEach(([k,v])=>document.querySelector(`meta[property="${k}"]`)?.setAttribute('content',v));[['twitter:title',seoTitle],['twitter:description',seoDesc],['twitter:image',new URL(img,'https://bandfactory.store/').href]].forEach(([k,v])=>document.querySelector(`meta[name="${k}"]`)?.setAttribute('content',v));
-  $id('itemName').textContent=title;$id('itemCrumb').textContent=title;$id('itemDescription').textContent=currentItem.description||'';$id('itemDetailsAccordion').textContent=currentItem.description||'';$id('itemImage').src=img;$id('itemImage').alt=title;$id('itemShadeTab').textContent=currentView.color||currentItem.subtitle||currentItem.name;$id('itemCategory').textContent=currentItem.category==='ribbed'?'Ribbed Hairband':(categoryInfo?.name||'Band Factory Collection');
+  $id('itemName').textContent=title;$id('itemCrumb').textContent=title;$id('itemDescription').textContent=currentItem.description||'';$id('itemDetailsAccordion').textContent=currentItem.description||'';$id('itemImage').src=img;$id('itemImage').alt=title;$id('itemCategory').textContent=currentItem.category==='ribbed'?'Ribbed Hairband':(categoryInfo?.name||'Band Factory Collection');
   const saving=$id('itemSavingNote');if(saving){saving.innerHTML=p?BFCatalog.savingsHtml(p,compareAt):'';saving.hidden=!saving.innerHTML;}$id('itemPrice').innerHTML=p?BFCatalog.priceHtml(p,compareAt,'pdp-sale-price'):'Price available soon';
-  const bundleBox=$id('itemBundleOffer'),bundleOffer=currentItem.quantityOffers?.[0];if(bundleBox){if(bundleOffer&&Number(bundleOffer.qty)>1&&Number(bundleOffer.totalPrice)>0){const bundleSaving=Math.max(0,p*Number(bundleOffer.qty)-Number(bundleOffer.totalPrice));bundleBox.hidden=false;bundleBox.innerHTML=`<span class="item-bundle-offer-mark" aria-hidden="true">✳</span><span class="item-bundle-offer-copy"><small>The multi-buy edit</small><strong>${esc(bundleOffer.label||`${bundleOffer.qty} for ${BF.money(bundleOffer.totalPrice)}`)}</strong><small>Mix colours and sizes. Your offer is applied automatically in your bag.${bundleSaving>0?` Save ${BF.money(bundleSaving)} when you choose ${Number(bundleOffer.qty)}.`:''}</small></span>`;}else{bundleBox.hidden=true;bundleBox.innerHTML='';}}
-  const features=(currentView.subtitle||currentView.color||'').split('·').map(x=>x.trim()).filter(Boolean).slice(0,4);$id('itemFeatureRow').innerHTML=features.map(x=>`<span>${esc(x)}</span>`).join('');$id('itemPackNote').innerHTML=currentItem.packSize?`<i class="fa-solid fa-layer-group"></i> ${currentItem.packSize}-piece purchase.`:'';
+  renderBundleBuilder();
+  const features=(currentView.subtitle||currentView.color||'').split('·').map(x=>x.trim()).filter(Boolean).slice(0,4);$id('itemFeatureRow').innerHTML=features.map(x=>`<span>${esc(x)}</span>`).join('');$id('itemPackNote').innerHTML=currentItem.quantityOffers?.length?'':currentItem.packSize?`<i class="fa-solid fa-layer-group"></i> ${currentItem.packSize}-piece purchase.`:'';
   renderVariantPicker();renderFulfilmentNotice();renderSizePicker();
   const gallery=[img,...(currentView.images||[]),...(currentItem.images||[])].filter((x,i,a)=>x&&a.indexOf(x)===i);itemGalleryImages=gallery;itemGalleryIndex=0;const galleryBox=$id('itemGallery');if(galleryBox){galleryBox.hidden=gallery.length<=1;if(gallery.length>1)galleryBox.innerHTML=gallery.map((url,i)=>`<button type="button" class="${i===0?'active':''}" data-gallery-index="${i}"><img src="${esc(url)}" alt="${esc(title)}"></button>`).join('');galleryBox.querySelectorAll('[data-gallery-index]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.galleryIndex||0);setItemGalleryImage(i,false,true);});}ensureItemLightbox();
   bindMainImageLightbox();
