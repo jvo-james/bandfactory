@@ -1,0 +1,28 @@
+BAND FACTORY: HAIRBAND IMAGE + TANK TOPS PATCH
+
+This is a patch, not a complete repository.
+
+CONTENTS
+- Updated application files: catalog.js, images.js, admin.js, script.js, wholesale-product.js
+- 47 renamed product images in images/
+
+INSTALL
+1. Back up your current repository.
+2. Extract this ZIP into the root of your existing Band Factory repository.
+3. Allow the included files to replace files with the same paths.
+4. Commit and push the changes to GitHub, then let Netlify deploy.
+5. Sign in to the Admin dashboard after deployment. Open the Tank Tops product and enter the actual one-size stock for each of its four colours before taking orders.
+
+TANK TOPS CONFIGURATION
+- Retail: GHS 55 each
+- Wholesale: 10 pieces at GHS 50 each (GHS 500 total)
+- Wholesale: 20 pieces at GHS 45 each (GHS 900 total)
+- Wholesale: 30 pieces at GHS 40 each (GHS 1,200 total)
+- Four colours are configured as swatches with matching product photos.
+- Each colour starts at zero one-size stock because stock quantities were not provided. Set the correct quantities in Admin before orders are accepted.
+- Admin can edit product price, old/compare-at price, variant photos, availability and stock, as well as the wholesale tiers.
+
+HAIRBANDS
+- Smooth, flat ribbed, twisted ribbed and eyelet assets are renamed and placed in images/.
+- Smooth images are used for both Flat and Twisted views where the asset pack supplied one matching colour image rather than separate style images.
+- Existing Cloudinary admin uploads are preserved; local repository assets supply the new default product photos.

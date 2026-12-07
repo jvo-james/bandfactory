@@ -351,14 +351,21 @@ const BF = {
 ],
 
   // Product photography is centralized in images.js.
-  imageForColor(name){ const custom=(this.smoothPalette||[]).find(x=>x.name===name);return custom?.flatImage||custom?.image||window.BF_IMAGES?.smoothFlat?.[name]||'images/placeholder-product.svg'; },
+  imageForColor(name){
+    const custom=(this.smoothPalette||[]).find(x=>x.name===name),mapped=window.BF_IMAGES?.smoothFlat?.[name];
+    const customImage=custom?.flatImage||custom?.image||'';
+    return (/^https:\/\/res\.cloudinary\.com\//i.test(customImage)?customImage:mapped||customImage)||'images/placeholder-product.svg';
+  },
 
 imageForProduct(style='flat', name='Pink', material='smooth') {
-    if(material==='ribbed') return window.BF_IMAGES?.catalog?.['ribbed-'+String(name).toLowerCase().replace(/ /g,'-')] || 'images/ribbed-placeholder.svg';
+    if(material==='ribbed'){
+      const slug=String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+      return window.BF_IMAGES?.catalog?.[`ribbed-${slug}`] || window.BF_IMAGES?.catalog?.[`ribbed-${slug}-ribbed-hairband`] || 'images/ribbed-placeholder.svg';
+    }
     const map=style==='twisted'?window.BF_IMAGES?.smoothTwisted:window.BF_IMAGES?.smoothFlat;
     const custom=(this.smoothPalette||[]).find(x=>x.name===name);
     const customImage=style==='twisted'?(custom?.twistedImage||custom?.image):(custom?.flatImage||custom?.image);
-    return customImage || map?.[name] || (style==='twisted'?'images/twisted-placeholder.svg':'images/placeholder-product.svg');
+    return (/^https:\/\/res\.cloudinary\.com\//i.test(customImage||'')?customImage:map?.[name]||customImage)||(style==='twisted'?'images/twisted-placeholder.svg':'images/placeholder-product.svg');
   },
 
   variantData(productData={},style='flat',color='Pink'){
@@ -604,7 +611,25 @@ imageForProduct(style='flat', name='Pink', material='smooth') {
     try{const data=await BFStore.getDoc('settings/store',{});this.settings={...this.settings,...data};this.products.smooth.price=Number(this.settings.retailPrice||10);document.dispatchEvent(new CustomEvent('bf:settings',{detail:this.settings}));return this.settings}catch(e){console.warn(e);return this.settings}
   },
   async loadSmoothPalette(){
-    try{const data=await BFStore.getDoc('products/smooth',{});if(Array.isArray(data.palette)&&data.palette.length){const palette=data.palette.map(x=>({...x,image:bfLocalSmoothAsset(x.image),flatImage:bfLocalSmoothAsset(x.flatImage),twistedImage:bfLocalSmoothAsset(x.twistedImage)}));this.colors=palette.filter(x=>x&&x.deleted!==true&&x.visible!==false&&x.name).map(x=>[String(x.name),x.hex||'#d9d9d9']);this.smoothPalette=palette;}return this.colors}catch(e){console.warn(e);return this.colors}
+    try{
+      const data=await BFStore.getDoc('products/smooth',{});
+      if(Array.isArray(data.palette)&&data.palette.length){
+        const palette=data.palette.map(x=>{
+          const flat=window.BF_IMAGES?.smoothFlat?.[x.name]||'';
+          const twisted=window.BF_IMAGES?.smoothTwisted?.[x.name]||flat;
+          const existingImage=bfLocalSmoothAsset(x.image),existingFlat=bfLocalSmoothAsset(x.flatImage),existingTwisted=bfLocalSmoothAsset(x.twistedImage);
+          const isCloudinary=value=>/^https:\/\/res\.cloudinary\.com\//i.test(String(value||''));
+          return {...x,
+            image:isCloudinary(existingImage)?existingImage:(flat||existingImage),
+            flatImage:isCloudinary(existingFlat||existingImage)?(existingFlat||existingImage):(flat||existingFlat||existingImage),
+            twistedImage:isCloudinary(existingTwisted||existingImage)?(existingTwisted||existingImage):(twisted||existingTwisted||existingImage)
+          };
+        });
+        this.colors=palette.filter(x=>x&&x.deleted!==true&&x.visible!==false&&x.name).map(x=>[String(x.name),x.hex||'#d9d9d9']);
+        this.smoothPalette=palette;
+      }
+      return this.colors;
+    }catch(e){console.warn(e);return this.colors}
   },
   async getApprovedReviews(){try{return await BFStore.listWhere('reviews','status','==','approved')}catch{return[]}},
   async submitReview(data){

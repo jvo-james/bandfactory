@@ -2972,8 +2972,7 @@ const BF_CATALOG_DEFAULTS = [
     "category": "eyelet-hairbands",
     "imageKey": "eyelet-hairbands-babyblue-eyelet-hairband",
     "twistedImage": ""
-  }
-,
+  },
   {
     "id": "dresses-ribbed-tube-maxi",
     "category": "dresses",
@@ -3518,6 +3517,100 @@ const BF_CATALOG_DEFAULTS = [
         "featuredOrder": 1
       }
     ]
+  },
+  {
+    "id": "tops-tank-tops",
+    "category": "tops",
+    "name": "Tank Tops",
+    "subtitle": "The everyday stripe tank",
+    "description": "A fitted striped tank top with a close, flattering silhouette. Choose your preferred colour combination.",
+    "price": 55,
+    "compareAtPrice": null,
+    "available": true,
+    "stock": 0,
+    "packSize": 1,
+    "featuredOrder": 1,
+    "homeFeatured": false,
+    "featuredVariantId": "lilac-lime-coral",
+    "featuredColor": "Lilac, Lime & Coral",
+    "image": "images/tank-top-lilac-lime-coral.jpeg",
+    "images": [],
+    "wholesale": {
+      "enabled": true,
+      "minQty": 10,
+      "tiers": [
+        {
+          "minQty": 10,
+          "price": 50
+        },
+        {
+          "minQty": 20,
+          "price": 45
+        },
+        {
+          "minQty": 30,
+          "price": 40
+        }
+      ]
+    },
+    "fulfilment": {
+      "type": "standard",
+      "date": ""
+    },
+    "variants": [
+      {
+        "id": "lilac-lime-coral",
+        "color": "Lilac, Lime & Coral",
+        "hex": "#9c78be",
+        "swatch": "linear-gradient(135deg, #9c78be 0 43%, #b6df4c 43% 72%, #eb8b80 72% 100%)",
+        "image": "images/tank-top-lilac-lime-coral.jpeg",
+        "images": [
+          "images/tank-top-lilac-lime-coral.jpeg"
+        ],
+        "stock": 0,
+        "available": true,
+        "sizes": {}
+      },
+      {
+        "id": "coral-grey",
+        "color": "Coral & Grey",
+        "hex": "#e98f91",
+        "swatch": "linear-gradient(135deg, #e98f91 0 52%, #9b9c9d 52% 100%)",
+        "image": "images/tank-top-coral-grey.jpeg",
+        "images": [
+          "images/tank-top-coral-grey.jpeg"
+        ],
+        "stock": 0,
+        "available": true,
+        "sizes": {}
+      },
+      {
+        "id": "navy-coral-cream",
+        "color": "Navy, Coral & Cream",
+        "hex": "#20394f",
+        "swatch": "linear-gradient(135deg, #20394f 0 43%, #e68f91 43% 72%, #f2e8d5 72% 100%)",
+        "image": "images/tank-top-navy-coral-cream.jpeg",
+        "images": [
+          "images/tank-top-navy-coral-cream.jpeg"
+        ],
+        "stock": 0,
+        "available": true,
+        "sizes": {}
+      },
+      {
+        "id": "navy-lilac-mint",
+        "color": "Navy, Lilac & Mint",
+        "hex": "#1d2c43",
+        "swatch": "linear-gradient(135deg, #1d2c43 0 43%, #a88bd2 43% 67%, #a8e1c4 67% 86%, #d3df74 86% 100%)",
+        "image": "images/tank-top-navy-lilac-mint.jpeg",
+        "images": [
+          "images/tank-top-navy-lilac-mint.jpeg"
+        ],
+        "stock": 0,
+        "available": true,
+        "sizes": {}
+      }
+    ]
   }
 ];
 window.BF_CATALOG_DEFAULTS = BF_CATALOG_DEFAULTS;
@@ -3652,12 +3745,132 @@ function bfSanitiseCategory(category){
   return category;
 }
 
+window.BF_LOCAL_CATALOG_IMAGE_OVERRIDES = {
+  "ribbed-purple-ribbed-hairband": {
+    "image": "images/flat-ribbed-purple.jpeg",
+    "twistedImage": "images/twisted-ribbed-purple.jpeg"
+  },
+  "ribbed-cherry-milk": {
+    "image": "images/flat-ribbed-cherry-print.jpeg",
+    "twistedImage": "images/twisted-ribbed-cherry-print.jpeg"
+  },
+  "ribbed-burgundy": {
+    "image": "images/flat-ribbed-burgundy-print.jpeg"
+  },
+  "ribbed-hot-pink": {
+    "image": "images/flat-ribbed-hot-pink-print.jpeg"
+  },
+  "ribbed-lemon-green-ribbed-hairband": {
+    "image": "images/flat-ribbed-lemon-green.jpeg",
+    "twistedImage": "images/twisted-ribbed-lemon-green.jpeg"
+  },
+  "ribbed-dark-brown-ribbed-hairband": {
+    "image": "images/flat-ribbed-dark-brown.jpeg",
+    "twistedImage": "images/twisted-ribbed-dark-brown.jpeg"
+  },
+  "ribbed-lilac-69596": {
+    "image": "images/flat-ribbed-lilac.jpeg",
+    "twistedImage": "images/twisted-ribbed-lilac.jpeg"
+  },
+  "ribbed-coal-milk": {
+    "image": "images/flat-ribbed-coal-milk.jpeg",
+    "twistedImage": "images/twisted-ribbed-sample.jpeg"
+  },
+  "ribbed-noir-gold": {
+    "image": "images/flat-ribbed-noir-gold.jpeg",
+    "twistedImage": "images/twisted-ribbed-noir-gold.jpeg"
+  },
+  "ribbed-nude-ribbed-hairband": {
+    "image": "images/flat-ribbed-nude.jpeg",
+    "twistedImage": "images/twisted-ribbed-nude.jpeg"
+  },
+  "ribbed-baby-blue-25734": {
+    "image": "images/flat-ribbed-sample.jpeg",
+    "twistedImage": "images/twisted-ribbed-baby-blue.jpeg"
+  },
+  "eyelet-hairbands-black-eyelet-hairband": {
+    "image": "images/eyelet-black.jpeg"
+  },
+  "eyelet-hairbands-brown-eyelet-hairband": {
+    "image": "images/eyelet-dark-brown.jpeg"
+  },
+  "eyelet-hairbands-chocolate-brown-eyelet-hairband": {
+    "image": "images/eyelet-dark-brown.jpeg"
+  },
+  "eyelet-hairbands-lilac-eyelet-hairand": {
+    "image": "images/eyelet-lilac.jpeg"
+  },
+  "eyelet-hairbands-white-eyelet-hairband": {
+    "image": "images/eyelet-white.jpeg"
+  },
+  "eyelet-hairbands-white-eyelet-hairband-6147": {
+    "image": "images/eyelet-white.jpeg"
+  },
+  "eyelet-hairbands-flamingo-eyelet": {
+    "image": "images/eyelet-hot-pink.jpeg"
+  },
+  "eyelet-hairbands-hot-pink-eyelet-hairband": {
+    "image": "images/eyelet-hot-pink.jpeg"
+  },
+  "eyelet-hairbands-purple-eyelet-hairband": {
+    "image": "images/eyelet-purple.jpeg"
+  },
+  "eyelet-hairbands-yellow-eyelet-hairband": {
+    "image": "images/eyelet-yellow.jpeg"
+  },
+  "eyelet-hairbands-caramel-eyelet-hairband": {
+    "image": "images/eyelet-caramel.jpeg"
+  },
+  "eyelet-hairbands-orange-eyelet-hairband": {
+    "image": "images/eyelet-orange.jpeg"
+  },
+  "eyelet-hairbands-burgundy-eyelet-hairband": {
+    "image": "images/eyelet-burgundy.jpeg"
+  },
+  "eyelet-hairbands-burgundy-eyelet-hairband-smooth": {
+    "image": "images/eyelet-burgundy.jpeg"
+  },
+  "eyelet-hairbands-blueblack-eyelet-hairband": {
+    "image": "images/eyelet-blue-black.jpeg"
+  },
+  "eyelet-hairbands-babyblue-eyelet-hairband": {
+    "image": "images/eyelet-baby-blue.jpeg"
+  }
+};
+
+window.BFApplyLocalCatalogImageOverrides = function(items){
+  const isAdminUpload = value => /^https:\/\/res\.cloudinary\.com\//i.test(String(value||''));
+  const useLocalAsset = (current, local) => Boolean(local) && !isAdminUpload(current);
+  for(const item of (Array.isArray(items)?items:[])){
+    const local = window.BF_LOCAL_CATALOG_IMAGE_OVERRIDES?.[item?.id];
+    if(!local) continue;
+    if(useLocalAsset(item.image,local.image)) item.image = local.image;
+    if(useLocalAsset(item.twistedImage,local.twistedImage)) item.twistedImage = local.twistedImage;
+    if(local.image && !isAdminUpload(item.images?.[0])){
+      const uploaded=(Array.isArray(item.images)?item.images:[]).filter(isAdminUpload);
+      item.images=[local.image,...uploaded.filter(url=>url!==local.image)];
+    }
+    if(Array.isArray(item.variants)){
+      item.variants = item.variants.map(variant=>{
+        const image = local.variantImages?.[variant.id] || local.image;
+        if(!image) return variant;
+        const next = {...variant};
+        if(useLocalAsset(next.image,image)) next.image = image;
+        const uploaded=(Array.isArray(next.images)?next.images:[]).filter(isAdminUpload);
+        next.images=[next.image||image,...uploaded.filter(url=>url!==(next.image||image))];
+        return next;
+      });
+    }
+  }
+  return items;
+};
+
 window.BFCatalog = {
   async load(){
     let saved={};
     try{ saved=await BFStore.getDoc('products/catalog',{}); }catch(e){ console.warn(e); }
     const byId=Object.fromEntries((saved.items||[]).map(x=>[x.id,x]));
-    const items=BF_CATALOG_DEFAULTS.map(x=>({...x,...(byId[x.id]||{}),id:x.id,imageKey:x.imageKey}));
+    const items=BF_CATALOG_DEFAULTS.map(x=>({...x,...(byId[x.id]||{}),id:x.id,imageKey:x.imageKey}));window.BFApplyLocalCatalogImageOverrides?.(items);
     for(const item of items){
       if(item.id==='ribbed-olive'){ item.name='Chartreuse Ribbed Hairband'; item.subtitle='Chartreuse'; item.color='Chartreuse'; item.description='Classic ribbed hairband in chartreuse.'; item.imageKey='ribbed-olive'; }
       if(item.id==='ribbed-teal'){ item.name='Green Ribbed Hairband'; item.subtitle='Green'; item.color='Green'; item.description='Classic ribbed hairband in green.'; item.imageKey='ribbed-teal'; }
@@ -3787,7 +4000,7 @@ window.BFCatalog = {
   async loadCategories(){
     let saved={};try{saved=await BFStore.getDoc('products/categories',{});}catch(e){console.warn(e)}
     const byId=Object.fromEntries((saved.items||[]).map(x=>[x.id,x]));
-    const items=(window.BF_CATEGORY_DEFAULTS||[]).map(x=>({...x,...(byId[x.id]||{}),id:x.id,system:x.system===true}));
+    const items=(window.BF_CATEGORY_DEFAULTS||[]).map(x=>({...x,...(byId[x.id]||{}),id:x.id,system:x.system===true}));const localCategoryImages={smooth:'images/smooth-off-white-profile.jpeg',ribbed:'images/flat-ribbed-sample.jpeg',tops:'images/tank-top-lilac-lime-coral.jpeg','eyelet-hairbands':'images/eyelet-burgundy.jpeg'};for(const item of items){if((!item.image||/placeholder/i.test(String(item.image)))&&localCategoryImages[item.id])item.image=localCategoryImages[item.id];}
     for(const x of (saved.items||[]))if(!items.some(i=>i.id===x.id))items.push(x);
     items.forEach(bfSanitiseCategory);
     return items.filter(x=>x.deleted!==true).sort((a,b)=>Number(a.sortOrder||99)-Number(b.sortOrder||99)||String(a.name||'').localeCompare(String(b.name||'')));

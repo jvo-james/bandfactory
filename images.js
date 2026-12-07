@@ -9,23 +9,31 @@ window.BF_IMAGES = {
     hero1: 'images/hero.webp', // HOMEPAGE SLIDE 1: replace with your main campaign image.
     hero2: 'images/IMG_3249.jpeg', // HOMEPAGE SLIDE 2: replace with a Ribbed campaign image if preferred.
     hero3: 'images/second-set.jpg', // Homepage slide 3: Second Set.
-    smooth: 'images/flat.jpg', // Existing smooth hairband category image.
-    ribbed: 'images/IMG_3249.jpeg', // Existing ribbed hairband category image; replace if you want a stronger category shot.
-    hairbands: 'images/IMG_3249.jpeg', // Existing hairband image.
-    tops: 'images/second-skin-tee.jpg', // Tops category: Second Skin Tee.
+    smooth: 'images/smooth-off-white-profile.jpeg', // Smooth hairbands category image.
+    ribbed: 'images/flat-ribbed-sample.jpeg', // Flat ribbed hairbands category image.
+    hairbands: 'images/eyelet-burgundy.jpeg', // Eyelet hairbands category image.
+    tops: 'images/tank-top-lilac-lime-coral.jpeg', // Tank Tops category image.
     sets: 'images/second-set.jpg' // Sets category: Second Skin Long Sleeve.
   },
   smoothFlat: {
     'Pink':'images/fpinkk.jpg','Black':'images/black.jpg','White':'images/white.jpg','Gray':'images/gray.jpg','Ash':'images/ash.jpg','Red':'images/red.jpg',
     'Blue Black':'images/blue-black.jpg','Ocean Blue':'images/ob.png','Baby Blue':'images/baby-blue.jpg','Royal Blue':'images/royal-blue.jpg','Nude':'images/nude.jpg',
     'Light Brown':'images/light-brown.jpg','Mint':'images/mint.jpg','Mustard':'images/mustard.jpg','Dark Brown':'images/dark-brown.jpg','Chocolate Brown':'images/chocolate-brown.jpg',
-    'Army Green':'images/army-green.jpg','Peach':'images/new-peach.jpg','Burgundy':'images/new-b.jpg','Teal Blue':'images/new-tblue.jpg'
+    'Army Green':'images/army-green.jpg','Peach':'images/new-peach.jpg','Burgundy':'images/new-b.jpg','Teal Blue':'images/new-tblue.jpg',
+    'Chatreuse':'images/smooth-chatreuse.png','Emerald Green':'images/smooth-emerald-green.png','Green':'images/smooth-green.png',
+    'Ivory':'images/smooth-ivory.png','Lilac':'images/smooth-lilac.png','Mocha':'images/smooth-mocha.png',
+    'Off White':'images/smooth-off-white.png','Pistachio':'images/smooth-pistachio.png','Purple':'images/smooth-purple.png',
+    'Orange':'images/smooth-orange.jpeg'
   },
   smoothTwisted: {
     'Pink':'images/pinkk.jpg','Black':'images/twisted-black.jpg','White':'images/twist-white.jpg','Gray':'images/twisted-gray.jpg','Ash':'images/twisted-ash.jpg','Red':'images/tred.jpg',
     'Blue Black':'images/twisted-blueblack.jpg','Ocean Blue':'images/tob.png','Baby Blue':'images/twisted-babyblue.jpg','Royal Blue':'images/twisted-royalblue.jpg','Nude':'images/twisted-nude.jpg',
     'Light Brown':'images/twisted-lightbrown.jpg','Mint':'images/twisted-mint.jpg','Mustard':'images/twisted-mustard.jpg','Dark Brown':'images/twisted-darkbrown.jpg','Chocolate Brown':'images/twisted-chocolatebrown.jpg',
-    'Army Green':'images/twisted-armygreen.jpg','Peach':'images/new-peach-twisted.jpg','Burgundy':'images/new-b-t.jpg','Teal Blue':'images/new-tblue-t.jpg'
+    'Army Green':'images/twisted-armygreen.jpg','Peach':'images/new-peach-twisted.jpg','Burgundy':'images/new-b-t.jpg','Teal Blue':'images/new-tblue-t.jpg',
+    'Chatreuse':'images/smooth-chatreuse.png','Emerald Green':'images/smooth-emerald-green.png','Green':'images/smooth-green.png',
+    'Ivory':'images/smooth-ivory.png','Lilac':'images/smooth-lilac.png','Mocha':'images/smooth-mocha.png',
+    'Off White':'images/smooth-off-white.png','Pistachio':'images/smooth-pistachio.png','Purple':'images/smooth-purple.png',
+    'Orange':'images/smooth-orange.jpeg'
   },
 
   ribbedTwisted: {
@@ -44,7 +52,16 @@ window.BF_IMAGES = {
     'ribbed-orange':'images/rtorange.jpg',
     'ribbed-burgundy':'images/rtburgundy.jpg',
     'ribbed-mustard':'images/rtcaramel.jpg',
-    'ribbed-flamingo':'images/rtflamingo.jpg'
+    'ribbed-flamingo':'images/rtflamingo.jpg',
+    'ribbed-purple-ribbed-hairband':'images/twisted-ribbed-purple.jpeg',
+    'ribbed-lemon-green-ribbed-hairband':'images/twisted-ribbed-lemon-green.jpeg',
+    'ribbed-nude-ribbed-hairband':'images/twisted-ribbed-nude.jpeg',
+    'ribbed-dark-brown-ribbed-hairband':'images/twisted-ribbed-dark-brown.jpeg',
+    'ribbed-cherry-milk':'images/twisted-ribbed-cherry-print.jpeg',
+    'ribbed-baby-blue-25734':'images/twisted-ribbed-baby-blue.jpeg',
+    'ribbed-noir-gold':'images/twisted-ribbed-noir-gold.jpeg',
+    'ribbed-lilac-69596':'images/twisted-ribbed-lilac.jpeg',
+    'ribbed-coal-milk':'images/twisted-ribbed-sample.jpeg'
   },
   catalog: {
     'ribbed-cherry-milk':'images/cm.jpg', // Cherry Milk: pink and white printed Ribbed Hairband.
@@ -67,7 +84,31 @@ window.BF_IMAGES = {
     'second-skin-tee':'images/second-skin-tee.jpg', // Second Skin Tee: dark brown.
     'essential-vest-top':'images/essential-vest-top.jpg', // Essential Vest Top: black, coral and white 3-piece set.
     'second-skin-long-sleeve':'images/second-skin-long-sleeve.jpg', // Second Skin Long Sleeve: white, blue black and nude 3-piece set.
-    'second-set':'images/second-set.jpg' // Second Set: white.
+    'second-set':'images/second-set.jpg', // Second Set: white.
+    'ribbed-purple-ribbed-hairband':'images/flat-ribbed-purple.jpeg',
+    'ribbed-cherry-milk':'images/flat-ribbed-cherry-print.jpeg',
+    'ribbed-burgundy':'images/flat-ribbed-burgundy-print.jpeg',
+    'ribbed-hot-pink':'images/flat-ribbed-hot-pink-print.jpeg',
+    'ribbed-lemon-green-ribbed-hairband':'images/flat-ribbed-lemon-green.jpeg',
+    'ribbed-dark-brown-ribbed-hairband':'images/flat-ribbed-dark-brown.jpeg',
+    'ribbed-lilac-69596':'images/flat-ribbed-lilac.jpeg',
+    'ribbed-coal-milk':'images/flat-ribbed-coal-milk.jpeg',
+    'ribbed-noir-gold':'images/flat-ribbed-noir-gold.jpeg',
+    'ribbed-nude-ribbed-hairband':'images/flat-ribbed-nude.jpeg',
+    'ribbed-baby-blue-25734':'images/flat-ribbed-sample.jpeg',
+    'eyelet-hairbands-black-eyelet-hairband':'images/eyelet-black.jpeg',
+    'eyelet-hairbands-brown-eyelet-hairband':'images/eyelet-dark-brown.jpeg',
+    'eyelet-hairbands-lilac-eyelet-hairand':'images/eyelet-lilac.jpeg',
+    'eyelet-hairbands-white-eyelet-hairband':'images/eyelet-white.jpeg',
+    'eyelet-hairbands-white-eyelet-hairband-6147':'images/eyelet-white.jpeg',
+    'eyelet-hairbands-flamingo-eyelet':'images/eyelet-hot-pink.jpeg',
+    'eyelet-hairbands-purple-eyelet-hairband':'images/eyelet-purple.jpeg',
+    'eyelet-hairbands-yellow-eyelet-hairband':'images/eyelet-yellow.jpeg',
+    'eyelet-hairbands-caramel-eyelet-hairband':'images/eyelet-caramel.jpeg',
+    'eyelet-hairbands-orange-eyelet-hairband':'images/eyelet-orange.jpeg',
+    'eyelet-hairbands-burgundy-eyelet-hairband':'images/eyelet-burgundy.jpeg',
+    'eyelet-hairbands-blueblack-eyelet-hairband':'images/eyelet-blue-black.jpeg',
+    'eyelet-hairbands-babyblue-eyelet-hairband':'images/eyelet-baby-blue.jpeg'
   }
 };
 window.BF_IMAGE = function(key, fallback='images/placeholder-product.svg'){
