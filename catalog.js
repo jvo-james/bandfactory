@@ -2144,12 +2144,12 @@ const BF_CATALOG_DEFAULTS = [
     "compareAtPrice": null,
     "price": 20,
     "description": "",
-    "image": "images/ribbed-placeholder.svg",
+    "image": "images/flat-ribbed-burgundy-print.jpeg",
     "stock": 5,
     "category": "ribbed",
     "twistedImage": "",
     "imageKey": "ribbed-red-39560",
-    "images": []
+    "images": ["images/flat-ribbed-burgundy-print.jpeg"]
   },
   {
     "category": "ribbed",
@@ -3751,14 +3751,21 @@ window.BF_LOCAL_CATALOG_IMAGE_OVERRIDES = {
     "twistedImage": "images/twisted-ribbed-purple.jpeg"
   },
   "ribbed-cherry-milk": {
-    "image": "images/flat-ribbed-cherry-print.jpeg",
-    "twistedImage": "images/twisted-ribbed-cherry-print.jpeg"
+    "image": "images/flat-ribbed-hot-pink-print.jpeg",
+    "twistedImage": "images/twisted-ribbed-cherry-print.jpeg",
+    "forceStorefront": true
   },
   "ribbed-burgundy": {
-    "image": "images/flat-ribbed-burgundy-print.jpeg"
+    "image": "images/rburgundy.jpg",
+    "forceStorefront": true
   },
   "ribbed-hot-pink": {
-    "image": "images/flat-ribbed-hot-pink-print.jpeg"
+    "image": "images/rhpink.jpg",
+    "forceStorefront": true
+  },
+  "ribbed-red-39560": {
+    "image": "images/flat-ribbed-burgundy-print.jpeg",
+    "forceStorefront": true
   },
   "ribbed-lemon-green-ribbed-hairband": {
     "image": "images/flat-ribbed-lemon-green.jpeg",
@@ -3838,15 +3845,22 @@ window.BF_LOCAL_CATALOG_IMAGE_OVERRIDES = {
   }
 };
 
-window.BFApplyLocalCatalogImageOverrides = function(items){
+window.BFApplyLocalCatalogImageOverrides = function(items, {forceStorefront = false} = {}){
   const isAdminUpload = value => /^https:\/\/res\.cloudinary\.com\//i.test(String(value||''));
-  const useLocalAsset = (current, local) => Boolean(local) && !isAdminUpload(current);
   for(const item of (Array.isArray(items)?items:[])){
     const local = window.BF_LOCAL_CATALOG_IMAGE_OVERRIDES?.[item?.id];
     if(!local) continue;
+    // These four ribbed colour assignments were identified as mismatched. Apply
+    // their corrected local photos on the storefront even when an older Cloudinary
+    // image is still present, while leaving Admin Studio uploads untouched.
+    const force = forceStorefront && local.forceStorefront === true;
+    const useLocalAsset = (current, replacement) => Boolean(replacement) && (force || !isAdminUpload(current));
     if(useLocalAsset(item.image,local.image)) item.image = local.image;
     if(useLocalAsset(item.twistedImage,local.twistedImage)) item.twistedImage = local.twistedImage;
-    if(local.image && !isAdminUpload(item.images?.[0])){
+    if(local.image && force){
+      // Do not let a stale, wrongly assigned upload reappear in the storefront gallery.
+      item.images=[local.image];
+    }else if(local.image && !isAdminUpload(item.images?.[0])){
       const uploaded=(Array.isArray(item.images)?item.images:[]).filter(isAdminUpload);
       item.images=[local.image,...uploaded.filter(url=>url!==local.image)];
     }
@@ -3856,21 +3870,24 @@ window.BFApplyLocalCatalogImageOverrides = function(items){
         if(!image) return variant;
         const next = {...variant};
         if(useLocalAsset(next.image,image)) next.image = image;
-        const uploaded=(Array.isArray(next.images)?next.images:[]).filter(isAdminUpload);
-        next.images=[next.image||image,...uploaded.filter(url=>url!==(next.image||image))];
+        if(force){
+          next.images=[next.image||image];
+        }else{
+          const uploaded=(Array.isArray(next.images)?next.images:[]).filter(isAdminUpload);
+          next.images=[next.image||image,...uploaded.filter(url=>url!==(next.image||image))];
+        }
         return next;
       });
     }
   }
   return items;
 };
-
 window.BFCatalog = {
   async load(){
     let saved={};
     try{ saved=await BFStore.getDoc('products/catalog',{}); }catch(e){ console.warn(e); }
     const byId=Object.fromEntries((saved.items||[]).map(x=>[x.id,x]));
-    const items=BF_CATALOG_DEFAULTS.map(x=>({...x,...(byId[x.id]||{}),id:x.id,imageKey:x.imageKey}));window.BFApplyLocalCatalogImageOverrides?.(items);
+    const items=BF_CATALOG_DEFAULTS.map(x=>({...x,...(byId[x.id]||{}),id:x.id,imageKey:x.imageKey}));window.BFApplyLocalCatalogImageOverrides?.(items,{forceStorefront:true});
     for(const item of items){
       if(item.id==='ribbed-olive'){ item.name='Chartreuse Ribbed Hairband'; item.subtitle='Chartreuse'; item.color='Chartreuse'; item.description='Classic ribbed hairband in chartreuse.'; item.imageKey='ribbed-olive'; }
       if(item.id==='ribbed-teal'){ item.name='Green Ribbed Hairband'; item.subtitle='Green'; item.color='Green'; item.description='Classic ribbed hairband in green.'; item.imageKey='ribbed-teal'; }

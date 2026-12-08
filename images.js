@@ -64,20 +64,20 @@ window.BF_IMAGES = {
     'ribbed-coal-milk':'images/twisted-ribbed-sample.jpeg'
   },
   catalog: {
-    'ribbed-cherry-milk':'images/cm.jpg', // Cherry Milk: pink and white printed Ribbed Hairband.
+    'ribbed-cherry-milk':'images/flat-ribbed-hot-pink-print.jpeg', // Cherry Milk: the pink-and-white print previously shown under Hot Pink.
     'ribbed-navy-milk':'images/nm.jpg', // Navy Milk: blue and white printed Ribbed Hairband.
     'ribbed-noir-gold':'images/ng.jpg', // Noir Gold: black and gold printed Ribbed Hairband.
     'ribbed-black':'images/rblack.jpg', // PLACEHOLDER: black ribbed hairband.
     'ribbed-white':'images/rwhite.jpg', // PLACEHOLDER: white ribbed hairband.
     'ribbed-yellow':'images/ryellow.jpg', // PLACEHOLDER: yellow ribbed hairband.
     'ribbed-baby-pink':'images/rbpink.jpg', // PLACEHOLDER: baby pink ribbed hairband.
-    'ribbed-hot-pink':'images/rhpink.jpg', // PLACEHOLDER: hot pink ribbed hairband.
+    'ribbed-hot-pink':'images/rhpink.jpg', // Hot Pink: solid hot-pink flat ribbed hairband.
     'ribbed-olive':'images/rolive.jpg', // Chartreuse ribbed hairband (legacy key kept so existing stock/image data still works).
     'ribbed-teal':'images/rgreen.jpg', // Green ribbed hairband (legacy key retained for existing inventory).
     'ribbed-new-teal':'images/rtea.jpg', // Teal ribbed hairband.
     'ribbed-royal-blue':'images/rb.jpg', // Royal Blue ribbed hairband: replace with the final product photo when available.
     'ribbed-orange':'images/rorange.jpg', // PLACEHOLDER: orange ribbed hairband.
-    'ribbed-burgundy':'images/rburgundy.jpg', // PLACEHOLDER: burgundy ribbed hairband.
+    'ribbed-burgundy':'images/rburgundy.jpg', // Burgundy: solid burgundy flat ribbed hairband.
     'ribbed-mustard':'images/rmustard.jpg', // Caramel ribbed hairband (legacy key kept so existing stock/image data still works).
     'ribbed-flamingo':'images/rflamingo.jpg', // PLACEHOLDER: flamingo ribbed hairband.
     'spandex-tube-top':'images/new.jpeg', // Existing top already in the repo - maintained.
@@ -86,9 +86,7 @@ window.BF_IMAGES = {
     'second-skin-long-sleeve':'images/second-skin-long-sleeve.jpg', // Second Skin Long Sleeve: white, blue black and nude 3-piece set.
     'second-set':'images/second-set.jpg', // Second Set: white.
     'ribbed-purple-ribbed-hairband':'images/flat-ribbed-purple.jpeg',
-    'ribbed-cherry-milk':'images/flat-ribbed-cherry-print.jpeg',
-    'ribbed-burgundy':'images/flat-ribbed-burgundy-print.jpeg',
-    'ribbed-hot-pink':'images/flat-ribbed-hot-pink-print.jpeg',
+    'ribbed-red-39560':'images/flat-ribbed-burgundy-print.jpeg', // Berry Milk: red-and-white print.
     'ribbed-lemon-green-ribbed-hairband':'images/flat-ribbed-lemon-green.jpeg',
     'ribbed-dark-brown-ribbed-hairband':'images/flat-ribbed-dark-brown.jpeg',
     'ribbed-lilac-69596':'images/flat-ribbed-lilac.jpeg',

@@ -2953,3 +2953,15 @@
     object-position: center center;
     transform: none !important;
 }
+
+/* Keep the Ribbed Tube Maxi centred on the homepage as well as in Dresses. */
+#homeProducts .bf-luxe-home-card[data-product-id="dresses-ribbed-tube-maxi"] .bf-luxe-home-media img,
+#homeProducts .bf-luxe-home-card[data-product-id="dresses-ribbed-tube-maxi"]:hover .bf-luxe-home-media img{
+  position:absolute;
+  inset:5% 0 0;
+  width:100%;
+  height:95%;
+  object-fit:contain !important;
+  object-position:center center;
+  transform:none !important;
+}

@@ -174,9 +174,10 @@
   transform:none !important;
 }
 
-/* Tank Tops: preserve the complete portrait garment image on collection cards. */
+/* Tank Tops: use the same card footprint as neighbouring products, but fit the
+   complete portrait garment photo inside that frame without cropping. */
 .bf-luxe-catalog-card[data-product-id="tops-tank-tops"] .catalog-tile-media{
-  aspect-ratio:9 / 16 !important;
+  aspect-ratio:4 / 5 !important;
   background:#fff !important;
 }
 .bf-luxe-catalog-card[data-product-id="tops-tank-tops"] .catalog-tile-media img{
@@ -278,4 +279,54 @@ body.bf-tank-top-pdp .pdp-image-wrap.catalog-pdp-image .item-gallery{
     width:100%!important;height:auto!important;max-width:560px!important;max-height:none!important;
     aspect-ratio:auto!important;object-fit:contain!important;object-position:center top!important;
   }
+}
+
+
+/* Tank Top photographs must remain fully visible in every storefront thumbnail
+   (including search, the bag, related products and any editorial card). */
+img[src*="tank-top-"]{
+  object-fit:contain !important;
+  object-position:center center !important;
+}
+.bag-thumb img[src*="tank-top-"],
+.search-result img[src*="tank-top-"],
+.rec-card img[src*="tank-top-"]{
+  background:#fff2f7 !important;
+  padding:3px !important;
+}
+
+/* The Tops feature tile on the main Shop page uses a portrait product photo.
+   Fit it inside the same tile rather than enlarging or cropping the garment. */
+.shop-hub-card[href="tops.html"]{
+  background:#fff2f7 !important;
+}
+.shop-hub-card[href="tops.html"] img,
+.bf-christmas-season .shop-hub-card[href="tops.html"] img{
+  object-fit:contain !important;
+  object-position:center center !important;
+  opacity:1 !important;
+  padding:22px 28px !important;
+  box-sizing:border-box !important;
+  filter:none !important;
+}
+.bf-christmas-season .shop-hub-card[href="tops.html"]{
+  background:#fff2f7 !important;
+}
+
+/* Nudge the Ribbed Tube Maxi photo lower and scale it slightly within the card.
+   The inner image still uses contain, so no part of the dress is clipped. */
+.bf-luxe-catalog-card[data-product-id="dresses-ribbed-tube-maxi"] .catalog-tile-media{
+  background:#fff2f7 !important;
+}
+.bf-luxe-catalog-card[data-product-id="dresses-ribbed-tube-maxi"] .catalog-tile-media img{
+  position:absolute !important;
+  inset:5% 0 0 !important;
+  width:100% !important;
+  height:95% !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  transform:none !important;
+}
+.bf-luxe-catalog-card[data-product-id="dresses-ribbed-tube-maxi"]:hover .catalog-tile-media img{
+  transform:none !important;
 }
