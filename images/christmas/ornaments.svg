@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-label="Three Christmas baubles">
+<defs>
+ <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a83"/><stop offset=".34" stop-color="#c83243"/><stop offset="1" stop-color="#641323"/></linearGradient>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0af"/><stop offset=".42" stop-color="#c69b48"/><stop offset="1" stop-color="#7c5223"/></linearGradient>
+ <linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4f9766"/><stop offset=".4" stop-color="#1b5c3e"/><stop offset="1" stop-color="#0c3024"/></linearGradient>
+</defs>
+<g stroke="#c4a25e" stroke-width="3" fill="none"><path d="M88 0 V106"/><path d="M210 0 V65"/><path d="M330 0 V127"/></g>
+<g transform="translate(88 157)"><rect x="-14" y="-55" width="28" height="19" rx="4" fill="url(#g)"/><path d="M0 -55 v-16" stroke="#c4a25e" stroke-width="3"/><circle r="42" fill="url(#r)" stroke="#e7ca87" stroke-width="2"/><path d="M-17 -24 q-13 19 -3 33" stroke="#fff1db" stroke-width="7" opacity=".26" fill="none" stroke-linecap="round"/><path d="M-25 8 q24 14 50 0" stroke="#ecba69" stroke-width="2" opacity=".75" fill="none"/></g>
+<g transform="translate(210 116)"><rect x="-12" y="-45" width="24" height="17" rx="4" fill="url(#g)"/><path d="M0 -45 v-12" stroke="#c4a25e" stroke-width="3"/><circle r="34" fill="url(#g)" stroke="#f1d998" stroke-width="2"/><path d="M-13 -20 q-9 13 -2 24" stroke="#fff" stroke-width="5" opacity=".38" fill="none" stroke-linecap="round"/><path d="M-19 7 q18 10 38 0" stroke="#fff1bb" stroke-width="2" opacity=".7" fill="none"/></g>
+<g transform="translate(330 186)"><rect x="-15" y="-60" width="30" height="20" rx="4" fill="url(#g)"/><path d="M0 -60 v-15" stroke="#c4a25e" stroke-width="3"/><circle r="48" fill="url(#f)" stroke="#d8bd77" stroke-width="2"/><path d="M-18 -29 q-12 18 -4 36" stroke="#fff" stroke-width="7" opacity=".2" fill="none" stroke-linecap="round"/><path d="M-29 11 q28 17 58 0" stroke="#d9c17e" stroke-width="2" opacity=".75" fill="none"/></g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 820" role="img" aria-label="Decorated Christmas tree with presents">
+<defs>
+ <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#377b50"/><stop offset=".45" stop-color="#155137"/><stop offset="1" stop-color="#092e22"/></linearGradient>
+ <linearGradient id="pine2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4d8d5e"/><stop offset=".45" stop-color="#1e6341"/><stop offset="1" stop-color="#0b3828"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9d80"/><stop offset=".35" stop-color="#c82f42"/><stop offset="1" stop-color="#6c1928"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ad"/><stop offset=".45" stop-color="#c69b4c"/><stop offset="1" stop-color="#805522"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-20%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<ellipse cx="310" cy="770" rx="225" ry="22" fill="#071c15" opacity=".16" filter="url(#shadow)"/>
+<path d="M267 610 h86 v151 h-86z" fill="#795036"/>
+<!-- Tree layers -->
+<path d="M310 40 L228 180 H267 L170 308 H220 L112 456 H209 L77 616 H543 L411 456 H510 L400 308 H450 L353 180 H392 Z" fill="url(#pine)" stroke="#0b3526" stroke-width="6" stroke-linejoin="round"/>
+<path d="M310 95 L250 195 H284 L205 312 H250 L145 465 H226 L112 595 H508 L394 465 H475 L370 312 H415 L336 195 H370 Z" fill="url(#pine2)" opacity=".98"/>
+<!-- Layered branch edges -->
+<path d="M232 180 Q310 214 392 180 M170 308 Q310 350 450 308 M112 456 Q310 505 510 456 M77 616 Q310 670 543 616" fill="none" stroke="#72a06b" stroke-width="9" stroke-linecap="round" opacity=".48"/>
+<!-- Garland -->
+<path d="M245 202 C360 240 210 278 389 317 S225 390 414 430 S210 512 449 564" fill="none" stroke="#dfbd72" stroke-width="6" stroke-linecap="round"/>
+<path d="M245 202 C360 240 210 278 389 317 S225 390 414 430 S210 512 449 564" fill="none" stroke="#f4e0a0" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+<!-- Ornaments -->
+<g stroke="#f3d48a" stroke-width="2">
+  <g fill="url(#red)"><circle cx="293" cy="220" r="15"/><circle cx="362" cy="278" r="13"/><circle cx="232" cy="332" r="16"/><circle cx="394" cy="390" r="15"/><circle cx="263" cy="470" r="17"/><circle cx="444" cy="528" r="14"/><circle cx="173" cy="543" r="13"/></g>
+  <g fill="url(#gold)"><circle cx="344" cy="187" r="11"/><circle cx="278" cy="291" r="10"/><circle cx="426" cy="339" r="12"/><circle cx="184" cy="419" r="12"/><circle cx="353" cy="490" r="12"/><circle cx="291" cy="574" r="12"/></g>
+</g>
+<!-- Fine lights -->
+<g fill="#ffe6a3">
+ <circle cx="269" cy="178" r="5"/><circle cx="356" cy="239" r="5"/><circle cx="226" cy="277" r="5"/><circle cx="391" cy="350" r="5"/><circle cx="210" cy="390" r="5"/><circle cx="426" cy="465" r="5"/><circle cx="230" cy="518" r="5"/><circle cx="364" cy="555" r="5"/>
+</g>
+<!-- Ribbon bow at the top rather than a star -->
+<path d="M310 62 C260 10 206 40 249 80 C272 102 296 83 310 70 C324 83 348 102 371 80 C414 40 360 10 310 62 Z" fill="url(#red)" stroke="#eacb84" stroke-width="4"/>
+<circle cx="310" cy="68" r="12" fill="url(#gold)" stroke="#f7e1a0" stroke-width="2"/>
+<!-- Presents -->
+<g transform="translate(68 616)">
+ <rect x="0" y="40" width="148" height="116" rx="5" fill="#9d2637" stroke="#e2c481" stroke-width="4"/>
+ <rect x="61" y="40" width="25" height="116" fill="#e2c481"/><rect x="0" y="80" width="148" height="20" fill="#e2c481"/>
+ <path d="M73 41 C18 -13 7 44 73 54 C139 44 128 -13 73 41" fill="none" stroke="#f1d895" stroke-width="11"/>
+ <rect x="18" y="115" width="110" height="25" rx="3" fill="#7e1d2c" opacity=".55"/>
+</g>
+<g transform="translate(400 650)">
+ <rect x="0" y="15" width="150" height="112" rx="5" fill="#d1a451" stroke="#f2ddb0" stroke-width="4"/>
+ <rect x="64" y="15" width="22" height="112" fill="#f6e6bd"/><rect x="0" y="50" width="150" height="18" fill="#f6e6bd"/>
+ <path d="M75 16 C20 -28 13 23 75 31 C137 23 130 -28 75 16" fill="none" stroke="#fff0c2" stroke-width="10"/>
+</g>
+<g transform="translate(245 684)">
+ <rect x="0" y="25" width="134" height="93" rx="5" fill="#174b34" stroke="#d7b66e" stroke-width="4"/>
+ <rect x="55" y="25" width="24" height="93" fill="#c42e42"/><rect x="0" y="54" width="134" height="17" fill="#c42e42"/>
+ <path d="M67 25 C20 -14 15 29 67 39 C119 29 114 -14 67 25" fill="none" stroke="#e5c77e" stroke-width="9"/>
+</g>
+</svg>

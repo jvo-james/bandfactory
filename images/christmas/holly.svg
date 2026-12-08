@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 310" role="img" aria-label="Holly leaves and red berries">
+<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5c9863"/><stop offset=".5" stop-color="#1f5b3c"/><stop offset="1" stop-color="#0d3427"/></linearGradient><radialGradient id="berry" cx="30%" cy="25%"><stop stop-color="#ffb19b"/><stop offset=".35" stop-color="#d73a4c"/><stop offset="1" stop-color="#71182a"/></radialGradient></defs>
+<path d="M20 262 C145 212 270 146 491 20" fill="none" stroke="#73502f" stroke-width="9" stroke-linecap="round"/>
+<g fill="url(#leaf)" stroke="#123b2b" stroke-width="3" stroke-linejoin="round">
+ <path d="M80 235 L32 198 L66 191 L52 147 L100 165 L128 112 L150 172 L199 155 L184 202 L221 229 L153 234 L120 270 Z"/>
+ <path d="M180 181 L153 128 L192 136 L204 82 L237 120 L284 91 L269 146 L314 167 L257 181 L246 224 Z"/>
+ <path d="M292 118 L271 69 L309 79 L328 27 L360 68 L408 40 L394 94 L442 115 L384 135 L364 178 Z"/>
+ <path d="M354 89 L366 43 L391 67 L425 31 L435 73 L488 75 L454 111 L472 147 L422 130 L391 165 Z"/>
+</g>
+<g fill="none" stroke="#8db280" stroke-width="3" opacity=".65"><path d="M115 228 L94 180 M115 228 L174 188 M220 174 L191 131 M220 174 L274 130 M348 112 L313 78 M348 112 L404 72 M424 104 L466 81"/></g>
+<g fill="url(#berry)" stroke="#8a1b2a" stroke-width="2"><circle cx="220" cy="225" r="24"/><circle cx="260" cy="244" r="22"/><circle cx="287" cy="207" r="23"/><circle cx="330" cy="181" r="21"/><circle cx="360" cy="208" r="17"/></g>
+<g fill="#ffd5c5" opacity=".7"><circle cx="211" cy="216" r="5"/><circle cx="252" cy="236" r="4.5"/><circle cx="279" cy="200" r="5"/></g>
+</svg>

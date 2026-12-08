@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" role="img" aria-label="Two golden Christmas bells with red bow">
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1af"/><stop offset=".33" stop-color="#d5aa54"/><stop offset=".66" stop-color="#9a692d"/><stop offset="1" stop-color="#f0d184"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f47f73"/><stop offset=".48" stop-color="#b32438"/><stop offset="1" stop-color="#641727"/></linearGradient></defs>
+<path d="M180 0 V82" stroke="#b38a49" stroke-width="4" fill="none"/>
+<path d="M174 83 C116 43 91 89 136 112 C151 120 168 108 180 98 C192 108 209 120 224 112 C269 89 244 43 186 83" fill="url(#red)" stroke="#e7c77c" stroke-width="3"/>
+<circle cx="180" cy="96" r="13" fill="url(#gold)" stroke="#f6e1a3" stroke-width="2"/>
+<g fill="url(#gold)" stroke="#8b5f2c" stroke-width="3">
+ <path d="M98 129 C98 109 115 97 135 98 C157 100 176 116 184 145 L200 238 Q201 259 180 265 H49 Q28 259 29 238 L45 145 C53 117 73 101 98 129 Z"/>
+ <path d="M228 129 C228 109 245 97 265 98 C287 100 306 116 314 145 L330 238 Q331 259 310 265 H179 Q158 259 159 238 L175 145 C183 117 203 101 228 129 Z" transform="translate(0 0)"/>
+</g>
+<g stroke="#f8e5ad" stroke-width="7" opacity=".58" fill="none"><path d="M74 142 Q55 185 56 224"/><path d="M204 142 Q185 185 186 224"/></g>
+<g fill="#765027"><path d="M88 266 h20 v18 h-20z"/><path d="M257 266 h20 v18 h-20z"/></g>
+<path d="M45 239 Q115 259 184 239 M175 239 Q245 259 330 239" stroke="#f7df9d" stroke-width="4" fill="none"/>
+</svg>
