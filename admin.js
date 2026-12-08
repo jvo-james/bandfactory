@@ -2537,7 +2537,7 @@ async function uploadStudioVariantAssets(input,row){
 window.uploadStudioVariantAssets=uploadStudioVariantAssets;
 function studioVariantRowHtml(variant={},index=0){
   const sizes=variant.sizes||{},images=studioVariantImageList(variant),fallbackImage=images[0]||'';
-  return `<article class="studio-variant-row" data-variant-row data-variant-index="${index}"><div class="studio-variant-row-head"><div class="studio-variant-row-title"><span class="studio-variant-number">Colour ${index+1}</span><strong data-variant-title>${escapeAdminValue(variant.color||`Colour ${index+1}`)}</strong></div><button type="button" class="small-btn danger" onclick="removeStudioVariantRow(this)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="studio-variant-main"><div class="studio-variant-photo"><div class="studio-variant-photo-grid" data-variant-photo-grid>${studioVariantPhotosHtml(images)}</div><input type="hidden" data-variant-image value="${escapeAdminValue(fallbackImage)}"><input type="hidden" data-variant-images value="${escapeAdminValue(JSON.stringify(images))}"><div class="studio-variant-photo-actions"><label class="small-btn pink">Add photos<input hidden type="file" accept="image/*" multiple onchange="uploadStudioVariantAssets(this,this.closest('[data-variant-row]'))"></label><span>First photo = this colour's shop image</span></div></div><div class="studio-form-grid studio-variant-fields"><div class="admin-field"><label>Colour name</label><input data-variant-color value="${escapeAdminValue(variant.color||'')}" placeholder="e.g. Chocolate Brown" required></div><div class="admin-field"><label>Swatch colour</label><input data-variant-hex type="color" value="${escapeAdminValue(variant.hex||'#d9d9d9')}" aria-label="Swatch colour"></div><div class="admin-field"><label>Swatch style <span class="optional-label">Optional</span></label><input data-variant-swatch value="${escapeAdminValue(variant.swatch||'')}" placeholder="Use colour above or CSS gradient"><p class="field-help">For two-tone colours, enter a linear-gradient swatch.</p></div><div class="admin-field"><label>Colour selling price (GHS) <span class="optional-label">Optional</span></label><input data-variant-price type="number" min="0" step="0.01" value="${variant.price??''}" placeholder="Use product price"></div><div class="admin-field"><label>Colour old price (GHS) <span class="optional-label">Optional</span></label><input data-variant-compare type="number" min="0" step="0.01" value="${variant.compareAtPrice??''}" placeholder="Use product old price"></div><div class="admin-field"><label>Colour availability</label><select data-variant-available><option value="true" ${variant.available===false?'':'selected'}>Available</option><option value="false" ${variant.available===false?'selected':''}>Not available</option></select></div><div class="admin-field"><label>One-size stock</label><input data-variant-stock type="number" min="0" step="1" value="${Math.max(0,Number(variant.stock??0))}"><p class="field-help">Use this for hairbands without sizes. If sizes are added below, stock is tracked per size instead.</p></div></div></div><div class="studio-variant-sizes"><div class="studio-variant-sizes-head"><div><strong>Sizes and quantities</strong><small>Stock is separate for every colour and size. Pre-orders automatically use 2XS through 2XL.</small></div><div class="studio-size-quick">${['2XS','XS','S','M','L','XL','2XL'].map(size=>`<button type="button" onclick="addStudioVariantSizeRow(${index},'${size}')">${size}</button>`).join('')}<button class="custom" type="button" onclick="addStudioVariantSizeRow(${index},'')"><i class="fa-solid fa-plus"></i> Custom</button></div></div><div class="studio-variant-size-rows" data-variant-size-rows>${Object.entries(sizes).map(([size,d])=>studioVariantSizeRowHtml(index,size,Number(d?.stock||0),d?.available!==false)).join('')}</div><button type="button" class="small-btn studio-add-size" onclick="addStudioVariantSizeRow(${index},'')"><i class="fa-solid fa-plus"></i> Add another size</button></div></article>`;
+  return `<article class="studio-variant-row" data-variant-row data-variant-index="${index}"><div class="studio-variant-row-head"><div class="studio-variant-row-title"><span class="studio-variant-number">Colour ${index+1}</span><strong data-variant-title>${escapeAdminValue(variant.color||`Colour ${index+1}`)}</strong></div><button type="button" class="small-btn danger" onclick="removeStudioVariantRow(this)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="studio-variant-main"><div class="studio-variant-photo"><div class="studio-variant-photo-grid" data-variant-photo-grid>${studioVariantPhotosHtml(images)}</div><input type="hidden" data-variant-image value="${escapeAdminValue(fallbackImage)}"><input type="hidden" data-variant-images value="${escapeAdminValue(JSON.stringify(images))}"><div class="studio-variant-photo-actions"><label class="small-btn pink">Add photos<input hidden type="file" accept="image/*" multiple onchange="uploadStudioVariantAssets(this,this.closest('[data-variant-row]'))"></label><span>First photo = this colour's shop image</span></div></div><div class="studio-form-grid studio-variant-fields"><div class="admin-field"><label>Colour name</label><input data-variant-color value="${escapeAdminValue(variant.color||'')}" placeholder="e.g. Chocolate Brown"></div><div class="admin-field"><label>Swatch colour</label><input data-variant-hex type="color" value="${escapeAdminValue(variant.hex||'#d9d9d9')}" aria-label="Swatch colour"></div><div class="admin-field"><label>Swatch style <span class="optional-label">Optional</span></label><input data-variant-swatch value="${escapeAdminValue(variant.swatch||'')}" placeholder="Use colour above or CSS gradient"><p class="field-help">For two-tone colours, enter a linear-gradient swatch.</p></div><div class="admin-field"><label>Colour selling price (GHS) <span class="optional-label">Optional</span></label><input data-variant-price type="number" min="0" step="0.01" value="${variant.price??''}" placeholder="Use product price"></div><div class="admin-field"><label>Colour old price (GHS) <span class="optional-label">Optional</span></label><input data-variant-compare type="number" min="0" step="0.01" value="${variant.compareAtPrice??''}" placeholder="Use product old price"></div><div class="admin-field"><label>Colour availability</label><select data-variant-available><option value="true" ${variant.available===false?'':'selected'}>Available</option><option value="false" ${variant.available===false?'selected':''}>Not available</option></select></div><div class="admin-field"><label>One-size stock</label><input data-variant-stock type="number" min="0" step="1" value="${Math.max(0,Number(variant.stock??0))}"><p class="field-help">Use this for hairbands without sizes. If sizes are added below, stock is tracked per size instead.</p></div></div></div><div class="studio-variant-sizes"><div class="studio-variant-sizes-head"><div><strong>Sizes and quantities</strong><small>Stock is separate for every colour and size. Pre-orders automatically use 2XS through 2XL.</small></div><div class="studio-size-quick">${['2XS','XS','S','M','L','XL','2XL'].map(size=>`<button type="button" onclick="addStudioVariantSizeRow(${index},'${size}')">${size}</button>`).join('')}<button class="custom" type="button" onclick="addStudioVariantSizeRow(${index},'')"><i class="fa-solid fa-plus"></i> Custom</button></div></div><div class="studio-variant-size-rows" data-variant-size-rows>${Object.entries(sizes).map(([size,d])=>studioVariantSizeRowHtml(index,size,Number(d?.stock||0),d?.available!==false)).join('')}</div><button type="button" class="small-btn studio-add-size" onclick="addStudioVariantSizeRow(${index},'')"><i class="fa-solid fa-plus"></i> Add another size</button></div></article>`;
 }
 function studioVariantRowsHtml(variants=[]){const list=Array.isArray(variants)?variants:[];return (list.length?list:[{}]).map((v,i)=>studioVariantRowHtml(v,i)).join('');}
 function addStudioVariantRow(seed={}){const box=document.getElementById('studioVariantRows');if(!box)return;const index=box.querySelectorAll('[data-variant-row]').length;box.insertAdjacentHTML('beforeend',studioVariantRowHtml(seed,index));syncStudioFeaturedVariantSelect(document.getElementById('studioFeaturedVariant')?.value||'');box.lastElementChild?.querySelector('[data-variant-color]')?.focus();}
@@ -2561,13 +2561,20 @@ function syncStudioFeaturedVariantSelect(current=''){
   select.value=[...select.options].some(o=>o.value===previous)?previous:select.options[0]?.value||'';
   select.dataset.current=select.value;
 }
-function syncStudioVariantMode(){const toggle=document.getElementById('studioVariantMode'),enabled=toggle?.checked===true,ribbed=document.getElementById('studioProductCategory')?.value==='ribbed';if(toggle)toggle.disabled=ribbed;document.getElementById('studioVariantBuilder')?.toggleAttribute('hidden',!enabled||ribbed);document.getElementById('studioSingleSizeGroup')?.toggleAttribute('hidden',enabled||ribbed);document.querySelector('.studio-simple-stock')?.toggleAttribute('hidden',enabled||ribbed);document.querySelector('.studio-ribbed-fields')?.toggleAttribute('hidden',!ribbed);}
+function syncStudioVariantMode(){const toggle=document.getElementById('studioVariantMode'),enabled=toggle?.checked===true,ribbed=document.getElementById('studioProductCategory')?.value==='ribbed',variantFieldsActive=enabled&&!ribbed;if(toggle)toggle.disabled=ribbed;document.getElementById('studioVariantBuilder')?.toggleAttribute('hidden',!variantFieldsActive);document.getElementById('studioSingleSizeGroup')?.toggleAttribute('hidden',variantFieldsActive||ribbed);document.querySelector('.studio-simple-stock')?.toggleAttribute('hidden',variantFieldsActive||ribbed);document.querySelector('.studio-ribbed-fields')?.toggleAttribute('hidden',!ribbed);document.querySelectorAll('#studioVariantRows [data-variant-color]').forEach(input=>{input.required=variantFieldsActive;});}
 function syncStudioProductGalleryVisibility(){const editor=document.getElementById('studioProductGalleryEditor'),category=document.getElementById('studioProductCategory')?.value||'';if(editor)editor.toggleAttribute('hidden',studioIsHairbandCategory(category));}
 
 function openProductStudio(id=''){
   const existing=(DATA.catalog||[]).find(p=>p.id===id)||{},isNew=!existing.id,categories=studioLiveCategories().filter(c=>c.id!=='smooth'),wholesale=BFCatalog.wholesale(existing),fulfilment=BFCatalog.fulfilment(existing),variantMode=Array.isArray(existing.variants)&&existing.variants.length>0||isNew;
   openStudioModal(`<form id="studioProductForm" class="studio-form"><div class="studio-form-head"><span>Product editor</span><h2>${isNew?'Add a new product':'Edit product'}</h2><p>Set the shared product details once, then add each colour below. Each colour is part of this one product. The default colour is shown on shop, home and wholesale cards until the customer chooses another colour.</p></div><div class="studio-cover-edit product"><img id="studioProductPreview" src="${escapeAdminValue(existing.image||BFCatalog.image(existing)||'images/placeholder-product.svg')}" alt=""><div class="studio-upload-zone"><strong>Product image</strong><p>This is a fallback image. Colour photos below will be used first when variants are set.</p><label class="small-btn pink">Choose image<input hidden type="file" accept="image/*" onchange="uploadStudioAsset(this,'studioProductPreview','studioProductImage')"></label></div></div><input id="studioProductImage" type="hidden" value="${escapeAdminValue(existing.image||'')}"><input id="studioProductImages" type="hidden" value="${escapeAdminValue(JSON.stringify(existing.images||[]))}"><div class="studio-gallery-editor" id="studioProductGalleryEditor" ${studioIsHairbandCategory(existing.category||categories[0]?.id||'')?'hidden':''}><div><strong>Extra product images</strong><p>Add several angles, detail shots and fit photos. Select multiple images at once.</p></div><label class="small-btn">+ Add images<input hidden type="file" accept="image/*" multiple onchange="uploadStudioAsset(this,'','',false,true)"></label><div id="studioGalleryList" class="studio-gallery-list"></div></div><div class="studio-form-grid"><div class="admin-field"><label>Product name</label><input id="studioProductName" required value="${escapeAdminValue(existing.name||'')}" placeholder="Product name"></div><div class="admin-field"><label>Category</label><select id="studioProductCategory">${categories.map(c=>`<option value="${escapeAdminValue(c.id)}" ${existing.category===c.id?'selected':''}>${escapeAdminValue(c.name)}</option>`).join('')}</select></div><div class="admin-field sale-current-field"><label>Current selling price (GHS)</label><input id="studioProductPrice" type="number" min="0" step="0.01" value="${existing.price??''}" placeholder="0.00"><p class="field-help">Enter the festive selling price customers pay at checkout.</p></div><div class="admin-field sale-old-field"><label>Regular price before Christmas sale (GHS) <span class="optional-label">Optional</span></label><input id="studioProductCompareAtPrice" type="number" min="0" step="0.01" value="${existing.compareAtPrice??''}" placeholder="Leave blank when not on sale"><p class="field-help">Enter the higher regular price to show it crossed out beside the Christmas sale price.</p></div><div class="admin-field"><label>Multi-buy quantity <span class="optional-label">Optional</span></label><input id="studioProductBundleQty" type="number" min="2" step="1" value="${existing.quantityOffers?.[0]?.qty??''}" placeholder="e.g. 3"></div><div class="admin-field"><label>Multi-buy total price (GHS) <span class="optional-label">Optional</span></label><input id="studioProductBundlePrice" type="number" min="0" step="0.01" value="${existing.quantityOffers?.[0]?.totalPrice??''}" placeholder="e.g. 380"><p class="field-help">The offer applies across different colours and sizes of this product.</p></div><div class="admin-field"><label>Product availability</label><select id="studioProductAvailable"><option value="true" ${existing.available!==false?'selected':''}>Available to buy</option><option value="false" ${existing.available===false?'selected':''}>Not available</option></select><p class="field-help">Controls whether shoppers can buy this product. This does not hide it from the shop.</p></div><div class="admin-field"><label>Storefront visibility</label><select id="studioProductVisible"><option value="true" ${existing.storefrontVisible!==false?'selected':''}>Visible on website</option><option value="false" ${existing.storefrontVisible===false?'selected':''}>Hidden from website</option></select><p class="field-help">Hidden products disappear from the homepage, shop, collections, search and wholesale listings. They stay in Admin so you can show them again.</p></div><div class="admin-field"><label>Short detail</label><input id="studioProductSubtitle" value="${escapeAdminValue(existing.subtitle||'')}" placeholder="e.g. Fitted maxi skirt"></div><div class="admin-field"><label>Display order</label><input id="studioProductOrder" type="number" min="1" value="${Number(existing.featuredOrder||99)}"></div><div class="admin-field span-2"><label>Description</label><textarea id="studioProductDescription" placeholder="Tell customers about this product">${escapeAdminValue(existing.description||'')}</textarea></div></div><section class="studio-variant-toggle"><label class="studio-check-card"><span><input id="studioVariantMode" type="checkbox" ${variantMode?'checked':''}><span><strong>Use colour variants</strong><small>Use this when the same product comes in different colours. Each colour can have its own photo, sizes and stock.</small></span></span><b>Recommended for new products</b></label></section><section id="studioVariantBuilder" class="studio-variant-builder" ${variantMode?'':'hidden'}><div class="studio-section-head"><div><strong>Colours, photos and stock</strong><span>Add the colours for this one product. Each colour can have its own photos, sizes and stock.</span></div><button type="button" class="small-btn" onclick="addStudioVariantRow()"><i class="fa-solid fa-plus"></i> Add colour</button></div><div class="studio-featured-variant-row"><div><strong>Default storefront colour</strong><small>This is the colour shown first on shop, home and wholesale cards.</small></div><select id="studioFeaturedVariant"></select></div><div id="studioVariantRows">${studioVariantRowsHtml(existing.variants||[])}</div></section><details id="studioSingleSizeGroup" class="studio-detail-group studio-single-size-block" ${variantMode?'hidden':''} open><summary><span><strong>Sizes and quantities</strong><small>Use this for products that do not need separate colour variants. Pre-orders automatically use 2XS through 2XL.</small></span><i class="fa-solid fa-chevron-down"></i></summary><div class="studio-detail-body"><div class="studio-size-quick"><span>Quick add</span>${['2XS','XS','S','M','L','XL','2XL'].map(size=>`<button type="button" onclick="addStudioSizeRow('${size}')">${size}</button>`).join('')}<button class="custom" type="button" onclick="addStudioSizeRow('')"><i class="fa-solid fa-plus"></i> Custom size</button></div><div id="studioSizeRows" class="studio-size-rows">${studioSizeRowsHtml(existing.sizes||{})}</div><div id="studioSizeEmpty" class="studio-size-empty" ${Object.keys(existing.sizes||{}).length?'hidden':''}><i class="fa-solid fa-ruler-combined"></i><strong>No sizes added</strong><span>Add sizes only when the product needs them.</span></div><button class="small-btn studio-add-size" type="button" onclick="addStudioSizeRow('')"><i class="fa-solid fa-plus"></i> Add another size</button></div></details><details class="studio-detail-group"><summary><span><strong>Stock and display extras</strong><small>Use these only for products without colour variants.</small></span><i class="fa-solid fa-chevron-down"></i></summary><div class="studio-detail-body studio-form-grid"><div class="admin-field studio-simple-stock"><label>One-size quantity</label><input id="studioProductStock" type="number" min="0" value="${Number(existing.stock||0)}"><p class="field-help">For products that do not use sizes.</p></div><div class="admin-field"><label>Pack size</label><input id="studioProductPack" type="number" min="1" value="${Number(existing.packSize||1)}"></div><div class="studio-ribbed-fields span-2"><strong>Ribbed style quantities</strong><p>Only used for Ribbed products with separate Flat and Twisted stock.</p><div class="studio-ribbed-grid"><div class="admin-field"><label>Flat quantity</label><input id="studioRibbedFlatStock" type="number" min="0" value="${Number(existing.styles?.flat?.stock??existing.stock??0)}"></div><div class="admin-field"><label>Flat availability</label><select id="studioRibbedFlatAvailable"><option value="true" ${existing.styles?.flat?.available===false?'':'selected'}>Available</option><option value="false" ${existing.styles?.flat?.available===false?'selected':''}>Not available</option></select></div><div class="admin-field"><label>Twisted quantity</label><input id="studioRibbedTwistedStock" type="number" min="0" value="${Number(existing.styles?.twisted?.stock??0)}"></div><div class="admin-field"><label>Twisted availability</label><select id="studioRibbedTwistedAvailable"><option value="true" ${existing.styles?.twisted?.available===false?'':'selected'}>Available</option><option value="false" ${existing.styles?.twisted?.available===false?'selected':''}>Not available</option></select></div></div></div></div></details><details class="studio-detail-group" open><summary><span><strong>Wholesale</strong><small>Control whether this product appears in the Other Products Wholesale shop.</small></span><i class="fa-solid fa-chevron-down"></i></summary><div class="studio-detail-body"><div class="studio-form-grid"><div class="admin-field"><label>Available for wholesale</label><select id="studioWholesaleEnabled"><option value="false" ${wholesale.enabled?'':'selected'}>No</option><option value="true" ${wholesale.enabled?'selected':''}>Yes</option></select><p class="field-help">Enable this for generic products. Hairband wholesale stays on the dedicated Hairbands Wholesale page.</p></div></div><div id="studioWholesaleSettings" ${wholesale.enabled?'':'hidden'}><div class="studio-wholesale-tier-head"><div><strong>Wholesale price tiers</strong><span>Use one tier for a single wholesale price, or add more tiers for quantity-based pricing.</span></div><button type="button" class="small-btn" onclick="addStudioWholesaleTier()"><i class="fa-solid fa-plus"></i> Add price tier</button></div><div id="studioWholesaleTiers" class="studio-wholesale-tier-rows">${studioWholesaleTierRowsHtml(wholesale)}</div></div></div></details><details class="studio-detail-group"><summary><span><strong>Fulfilment</strong><small>Set this to Pre-order when customers can pay before the item is ready.</small></span><i class="fa-solid fa-chevron-down"></i></summary><div class="studio-detail-body studio-form-grid"><div class="admin-field"><label>Fulfilment type</label><select id="studioFulfilmentType"><option value="standard" ${fulfilment.type==='standard'?'selected':''}>Standard / ready stock</option><option value="preorder" ${fulfilment.type==='preorder'?'selected':''}>Pre-order</option></select><p class="field-help">Pre-order products stay purchasable even when current stock is zero. For pre-orders, sizes 2XS through 2XL are added automatically and quantity does not need to be entered.</p></div><div class="admin-field" id="studioPreorderDateWrap" ${fulfilment.type==='preorder'?'':'hidden'}><label>Pre-order fulfilment date</label><input id="studioPreorderDate" type="date" value="${escapeAdminValue(fulfilment.date||'')}"><p class="field-help">This date will be shown on the product, bag, checkout, emails and order tracking.</p></div></div></details><div class="studio-form-actions">${!isNew?'<button class="small-btn danger" type="button" id="deleteStudioProduct">Remove product</button>':''}<span></span><button class="small-btn" type="button" onclick="closeStudioModal()">Cancel</button><button class="small-btn primary" type="submit"><i class="fa-solid fa-check"></i> Save product</button></div></form>`);
-  document.getElementById('studioProductForm').onsubmit=e=>saveStudioProduct(e,id);document.getElementById('deleteStudioProduct')?.addEventListener('click',()=>deleteStudioProduct(id));
+  const productForm=document.getElementById('studioProductForm');
+  if(productForm){
+    productForm.noValidate=true;
+    productForm.onsubmit=e=>saveStudioProduct(e,id);
+    const saveButton=productForm.querySelector('button[type="submit"]');
+    saveButton?.addEventListener('click',e=>{e.preventDefault();saveStudioProduct(e,id);});
+  }
+  document.getElementById('deleteStudioProduct')?.addEventListener('click',()=>deleteStudioProduct(id));
   document.getElementById('studioVariantRows')?.addEventListener('input',e=>{if(!e.target.matches('[data-variant-color]'))return;const row=e.target.closest('[data-variant-row]');row?.querySelector('[data-variant-title]')?.replaceChildren(document.createTextNode(e.target.value.trim()||`Colour ${(Number(row?.dataset.variantIndex||0)+1)}`));}); const featuredVariantId=existing.featuredVariantId||((existing.variants||[]).find(v=>String(v.color||'')===String(existing.featuredColor||existing.featuredColour||''))?.id)||'';syncStudioFeaturedVariantSelect(featuredVariantId);document.getElementById('studioFeaturedVariant')?.addEventListener('change',e=>e.target.dataset.current=e.target.value);document.getElementById('studioVariantRows')?.addEventListener('input',e=>{if(!e.target.matches('[data-variant-color]'))return;const row=e.target.closest('[data-variant-row]');row?.querySelector('[data-variant-title]')?.replaceChildren(document.createTextNode(e.target.value.trim()||`Colour ${(Number(row?.dataset.variantIndex||0)+1)}`));syncStudioFeaturedVariantSelect(document.getElementById('studioFeaturedVariant')?.dataset.current||'');});
   const categorySelect=document.getElementById('studioProductCategory');categorySelect?.addEventListener('change',()=>{syncStudioVariantMode();syncStudioProductGalleryVisibility();});document.getElementById('studioVariantMode')?.addEventListener('change',syncStudioVariantMode);document.getElementById('studioWholesaleEnabled')?.addEventListener('change',syncStudioCommercialFields);document.getElementById('studioFulfilmentType')?.addEventListener('change',syncStudioCommercialFields);syncStudioVariantMode();syncStudioCommercialFields();syncStudioProductGalleryVisibility();renderStudioGallery();syncStudioSizeEmptyState();
 }
@@ -2578,17 +2585,158 @@ function collectStudioQuantityOffers(){
   if(!Number.isInteger(qty)||qty<2||totalPrice<=0)throw new Error('Enter both a multi-buy quantity of at least 2 and a total price greater than 0.');
   return [{qty,totalPrice,label:`${qty} for ${BF.money(totalPrice)}`}];
 }
-async function saveStudioProduct(e,id){
-  e.preventDefault();const name=document.getElementById('studioProductName').value.trim(),category=document.getElementById('studioProductCategory').value;if(!name||!category)return BF.toast('Add a product name and choose a category.');
-  return withAdminLoading(async()=>{
-    let wholesale,fulfilment,variants=[];try{wholesale=category==='ribbed'?{enabled:false,minQty:1,tiers:[]}:collectStudioWholesale();const type=document.getElementById('studioFulfilmentType')?.value==='preorder'?'preorder':'standard';const date=type==='preorder'?(document.getElementById('studioPreorderDate')?.value||''):'';if(type==='preorder'&&!date)throw new Error('Choose a fulfilment date for this pre-order.');fulfilment={type,date};if(category!=='ribbed'&&document.getElementById('studioVariantMode')?.checked)variants=collectStudioVariants();}catch(error){return BF.toast(error.message||'Please check the product settings.');}
-    let cleanId=id||`${studioSlug(category)}-${studioSlug(name)}`;if(!id&&DATA.catalog.some(p=>p.id===cleanId))cleanId+=`-${Date.now().toString().slice(-4)}`;const existing=DATA.catalog.find(p=>p.id===id)||{},sizes=collectStudioSizes(),stock=Math.max(0,Number(document.getElementById('studioProductStock')?.value||0)),available=document.getElementById('studioProductAvailable').value==='true';
-    const item={...existing,id:cleanId,category,name,subtitle:document.getElementById('studioProductSubtitle').value.trim(),color:document.getElementById('studioVariantMode')?.checked?'':document.getElementById('studioProductSubtitle').value.trim(),description:document.getElementById('studioProductDescription').value.trim(),price:document.getElementById('studioProductPrice').value===''?null:Number(document.getElementById('studioProductPrice').value),compareAtPrice:document.getElementById('studioProductCompareAtPrice')?.value===''?null:Number(document.getElementById('studioProductCompareAtPrice')?.value||0),available,storefrontVisible:document.getElementById('studioProductVisible')?.value!=='false',stock,packSize:Math.max(1,Number(document.getElementById('studioProductPack').value||1)),featuredOrder:Math.max(1,Number(document.getElementById('studioProductOrder').value||99)),image:document.getElementById('studioProductImage').value||existing.image||'',images:studioGalleryImages(),wholesale,fulfilment};
-    try{const offers=collectStudioQuantityOffers();if(offers.length)item.quantityOffers=offers;else delete item.quantityOffers;}catch(error){return BF.toast(error.message);}
-    const variantMode=category!=='ribbed'&&document.getElementById('studioVariantMode')?.checked;if(variantMode){item.variants=variants;delete item.sizes;delete item.styles;item.featuredVariantId=document.getElementById('studioFeaturedVariant')?.value||variants[0]?.id||'';item.featuredColor=variants.find(v=>v.id===item.featuredVariantId)?.color||variants[0]?.color||'';const featured=variants.find(v=>v.id===item.featuredVariantId)||variants[0];const first=featured?.image||item.image;if(first)item.image=first;item.color='';}else{delete item.variants;delete item.featuredVariantId;delete item.featuredColor;if(Object.keys(sizes).length)item.sizes=sizes;else delete item.sizes;}
-    if(category==='ribbed'){const flatStock=Math.max(0,Number(document.getElementById('studioRibbedFlatStock')?.value||0)),twistedStock=Math.max(0,Number(document.getElementById('studioRibbedTwistedStock')?.value||0)),flatAvailable=document.getElementById('studioRibbedFlatAvailable')?.value==='true',twistedAvailable=document.getElementById('studioRibbedTwistedAvailable')?.value==='true';item.styles=item.styles||{};item.styles.flat={...(item.styles.flat||{}),stock:flatStock,available:flatAvailable};item.styles.twisted={...(item.styles.twisted||{}),stock:twistedStock,available:twistedAvailable};item.stock=flatStock;item.available=flatAvailable;}else if(existing.category==='ribbed'){delete item.styles;}
-    if(id)DATA.catalog=DATA.catalog.map(p=>p.id===id?item:p);else DATA.catalog.push(item);await persistStudioProducts();await logProductActivity(id?'edited':'added',existing,item,cleanId);closeStudioModal();BF.toast(`${name} saved.`);renderCatalogProducts();renderCatalogStudio();
-  },'Saving product…');
+async function saveStudioProduct(e,id=''){
+  e?.preventDefault?.();
+  const form=document.getElementById('studioProductForm');
+  if(!form)return false;
+  if(form.dataset.saving==='true')return false;
+  const field=key=>document.getElementById(key);
+  const submit=form.querySelector('button[type="submit"]');
+  const previousDisabled=!!submit?.disabled;
+  form.dataset.saving='true';
+  if(submit){submit.disabled=true;submit.dataset.originalLabel=submit.innerHTML;submit.innerHTML='<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Saving…';}
+
+  let productName='Product';
+  const previousCatalog=DATA.catalog;
+  try{
+    const result=await withAdminLoading(async()=>{
+      productName=String(field('studioProductName')?.value||'').trim();
+      const category=String(field('studioProductCategory')?.value||'').trim();
+      if(!productName){BF.toast('Enter the product name.');field('studioProductName')?.focus();return false;}
+      if(!category){BF.toast('Choose a product category.');field('studioProductCategory')?.focus();return false;}
+
+      const catalog=Array.isArray(DATA.catalog)?DATA.catalog:[];
+      const existingIndex=id?catalog.findIndex(product=>product.id===id):-1;
+      if(id&&existingIndex<0)throw new Error('This product could not be found. Close the editor, refresh Admin, and try again.');
+      const existing=existingIndex>=0?catalog[existingIndex]:{};
+      const ribbed=category==='ribbed';
+      const variantMode=!ribbed&&field('studioVariantMode')?.checked===true;
+
+      const wholesale=ribbed?{enabled:false,minQty:1,tiers:[]}:collectStudioWholesale();
+      const fulfilmentType=field('studioFulfilmentType')?.value==='preorder'?'preorder':'standard';
+      const fulfilmentDate=fulfilmentType==='preorder'?String(field('studioPreorderDate')?.value||''):'';
+      if(fulfilmentType==='preorder'&&!fulfilmentDate)throw new Error('Choose a fulfilment date for this pre-order.');
+      const fulfilment={type:fulfilmentType,date:fulfilmentDate};
+      const variants=variantMode?collectStudioVariants():[];
+      const sizes=variantMode?{}:collectStudioSizes();
+      const quantityOffers=collectStudioQuantityOffers();
+
+      let cleanId=id||`${studioSlug(category)}-${studioSlug(productName)}`;
+      if(!cleanId)throw new Error('Use a product name with at least one letter or number.');
+      if(!id&&catalog.some(product=>product.id===cleanId))cleanId+=`-${Date.now().toString().slice(-4)}`;
+
+      const rawPrice=String(field('studioProductPrice')?.value??'').trim();
+      const rawCompare=String(field('studioProductCompareAtPrice')?.value??'').trim();
+      const rawVisible=field('studioProductVisible')?.value;
+      const rawAvailable=field('studioProductAvailable')?.value;
+      const imageInput=field('studioProductImage');
+      const item={
+        ...existing,
+        id:cleanId,
+        category,
+        name:productName,
+        subtitle:String(field('studioProductSubtitle')?.value||'').trim(),
+        description:String(field('studioProductDescription')?.value||'').trim(),
+        price:rawPrice===''?null:Number(rawPrice),
+        compareAtPrice:rawCompare===''?null:(Number(rawCompare)||null),
+        available:rawAvailable==null?existing.available!==false:rawAvailable==='true',
+        storefrontVisible:rawVisible==null?existing.storefrontVisible!==false:rawVisible!=='false',
+        stock:Math.max(0,Number(field('studioProductStock')?.value||0)),
+        packSize:Math.max(1,Number(field('studioProductPack')?.value||1)),
+        featuredOrder:Math.max(1,Number(field('studioProductOrder')?.value||99)),
+        image:String(imageInput?.value||existing.image||''),
+        images:studioGalleryImages(),
+        wholesale,
+        fulfilment
+      };
+      item.color=variantMode?'':item.subtitle;
+
+      if(quantityOffers.length)item.quantityOffers=quantityOffers;
+      else delete item.quantityOffers;
+
+      if(variantMode){
+        item.variants=variants;
+        delete item.sizes;
+        delete item.styles;
+        item.featuredVariantId=field('studioFeaturedVariant')?.value||variants[0]?.id||'';
+        const featured=variants.find(variant=>variant.id===item.featuredVariantId)||variants[0];
+        item.featuredColor=featured?.color||'';
+        if(featured?.image)item.image=featured.image;
+        item.color='';
+      }else{
+        delete item.variants;
+        delete item.featuredVariantId;
+        delete item.featuredColor;
+        if(Object.keys(sizes).length)item.sizes=sizes;
+        else delete item.sizes;
+      }
+
+      if(ribbed){
+        const flatStock=Math.max(0,Number(field('studioRibbedFlatStock')?.value||0));
+        const twistedStock=Math.max(0,Number(field('studioRibbedTwistedStock')?.value||0));
+        const flatAvailable=field('studioRibbedFlatAvailable')?.value==='true';
+        const twistedAvailable=field('studioRibbedTwistedAvailable')?.value==='true';
+        item.styles={...(existing.styles||{}),
+          flat:{...(existing.styles?.flat||{}),stock:flatStock,available:flatAvailable},
+          twisted:{...(existing.styles?.twisted||{}),stock:twistedStock,available:twistedAvailable}
+        };
+        item.stock=flatStock;
+        item.available=flatAvailable;
+        delete item.manualOutOfStock;
+        const twistedImage=field('studioProductTwistedImage');
+        if(twistedImage)item.twistedImage=twistedImage.value||existing.twistedImage||'';
+      }else if(existing.category==='ribbed'){
+        delete item.styles;
+        delete item.twistedImage;
+      }
+
+      // Firestore does not accept undefined values, including nested ones.
+      const removeUndefined=value=>{
+        if(Array.isArray(value))return value.map(removeUndefined);
+        if(value&&typeof value==='object'&&Object.getPrototypeOf(value)===Object.prototype){
+          const clean={};
+          Object.entries(value).forEach(([key,entry])=>{if(entry!==undefined)clean[key]=removeUndefined(entry)});
+          return clean;
+        }
+        return value;
+      };
+      const safeItem=removeUndefined(item);
+      const nextCatalog=id
+        ?catalog.map((product,index)=>index===existingIndex?safeItem:removeUndefined(product))
+        :[...catalog.map(removeUndefined),safeItem];
+      DATA.catalog=nextCatalog;
+      try{
+        const saved=await persistStudioProducts();
+        if(saved===false)throw new Error('The store did not confirm the save. Please try again.');
+      }catch(saveError){
+        DATA.catalog=previousCatalog;
+        throw saveError;
+      }
+
+      await logProductActivity(id?'edited':'added',existing,safeItem,cleanId);
+      return true;
+    },'Saving product…');
+
+    if(result){
+      closeStudioModal();
+      BF.toast(`${productName} saved.`);
+      try{renderCatalogProducts();renderCatalogStudio();renderHairbandEditorChoices();}
+      catch(renderError){console.warn('[Band Factory] Product saved, but the Admin list could not refresh:',renderError);}
+    }
+    return !!result;
+  }catch(error){
+    DATA.catalog=previousCatalog;
+    console.error('[Band Factory] Product save failed:',error);
+    BF.toast(error?.message?`Could not save product: ${error.message}`:'Could not save product. Please try again.');
+    return false;
+  }finally{
+    form.dataset.saving='false';
+    if(submit&&submit.isConnected){
+      submit.disabled=previousDisabled;
+      submit.innerHTML=submit.dataset.originalLabel||'<i class="fa-solid fa-check"></i> Save product';
+      delete submit.dataset.originalLabel;
+    }
+  }
 }
 window.saveStudioProduct=saveStudioProduct;
 
@@ -2763,7 +2911,6 @@ async function logProductActivity(changeType,before={},after={},productId=''){
 }
 
 const _legacyOpenProductStudio=window.openProductStudio;
-const _legacySaveStudioProduct=saveStudioProduct;
 function enhanceRibbedProductStudio(id='',preferredStyle='flat'){
   const existing=(DATA.catalog||[]).find(p=>p.id===id)||{};
   const category=document.getElementById('studioProductCategory')?.value||existing.category;
@@ -2780,14 +2927,7 @@ window.openProductStudio=function(id='',preferredStyle='flat'){
   else document.querySelectorAll('.studio-cover-edit .studio-upload-zone').forEach(z=>{const wrap=z.closest('.studio-cover-edit');if(wrap&&!wrap.dataset.studioDrop){wrap.dataset.studioDrop='';wrap.dataset.previewId='studioProductPreview';wrap.dataset.urlId='studioProductImage';wrap.tabIndex=0;}});
 };
 
-saveStudioProduct=async function(e,id){
-  const twistedInput=document.getElementById('studioProductTwistedImage');
-  if(!twistedInput)return _legacySaveStudioProduct(e,id);
-  e.preventDefault();
-  const category=document.getElementById('studioProductCategory').value,name=document.getElementById('studioProductName').value.trim();if(!name)return BF.toast('Enter the product name.');
-  return withAdminLoading(async()=>{let cleanId=id||`${studioSlug(category)}-${studioSlug(name)}`;if(!id&&DATA.catalog.some(p=>p.id===cleanId))cleanId+=`-${Date.now().toString().slice(-4)}`;const existing=DATA.catalog.find(p=>p.id===id)||{},sizes=collectStudioSizes(),stock=Math.max(0,Number(document.getElementById('studioProductStock')?.value||0)),available=document.getElementById('studioProductAvailable').value==='true';const item={...existing,id:cleanId,category,name,subtitle:document.getElementById('studioProductSubtitle').value.trim(),color:document.getElementById('studioProductSubtitle').value.trim(),description:document.getElementById('studioProductDescription').value.trim(),price:document.getElementById('studioProductPrice').value===''?null:Number(document.getElementById('studioProductPrice').value),compareAtPrice:document.getElementById('studioProductCompareAtPrice')?.value===''?null:Number(document.getElementById('studioProductCompareAtPrice')?.value||0),available,storefrontVisible:document.getElementById('studioProductVisible')?.value!=='false',stock,packSize:Math.max(1,Number(document.getElementById('studioProductPack').value||1)),featuredOrder:Math.max(1,Number(document.getElementById('studioProductOrder').value||99)),image:document.getElementById('studioProductImage')?.value??existing.image??'',twistedImage:twistedInput.value,images:studioGalleryImages()};try{const offers=collectStudioQuantityOffers();if(offers.length)item.quantityOffers=offers;else delete item.quantityOffers;}catch(error){return BF.toast(error.message);}if(document.getElementById('studioVariantMode')?.checked===true){const variants=collectStudioVariants();item.variants=variants;item.featuredVariantId=document.getElementById('studioFeaturedVariant')?.value||variants[0]?.id||'';item.featuredColor=variants.find(v=>v.id===item.featuredVariantId)?.color||variants[0]?.color||'';item.image=variants.find(v=>v.id===item.featuredVariantId)?.image||item.image||'';}else{delete item.variants;delete item.featuredVariantId;delete item.featuredColor;}if(Object.keys(sizes).length)item.sizes=sizes;else delete item.sizes;if(category==='ribbed'){const flatStock=Math.max(0,Number(document.getElementById('studioRibbedFlatStock')?.value||0)),twistedStock=Math.max(0,Number(document.getElementById('studioRibbedTwistedStock')?.value||0)),flatAvailable=document.getElementById('studioRibbedFlatAvailable')?.value==='true',twistedAvailable=document.getElementById('studioRibbedTwistedAvailable')?.value==='true';item.styles=item.styles||{};item.styles.flat={...(item.styles.flat||{}),stock:flatStock,available:flatAvailable};item.styles.twisted={...(item.styles.twisted||{}),stock:twistedStock,available:twistedAvailable};item.stock=flatStock;item.available=flatAvailable;delete item.manualOutOfStock;}if(id)DATA.catalog=DATA.catalog.map(p=>p.id===id?item:p);else DATA.catalog.push(item);await persistStudioProducts();await logProductActivity(id?'edited':'added',existing,item,cleanId);closeStudioModal();BF.toast(`${name} saved.`);renderCatalogProducts();renderCatalogStudio();renderHairbandEditorChoices()},'Saving product…');
-};
-window.saveStudioProduct=saveStudioProduct;
+
 
 function renderHairbandEditorChoices(){
   const material=document.getElementById('studioHairbandMaterial')?.value||'',style=document.getElementById('studioHairbandStyle')?.value||'',field=document.getElementById('studioHairbandStyleField'),box=document.getElementById('studioHairbandChoices');if(!field||!box)return;

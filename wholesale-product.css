@@ -891,3 +891,112 @@
   .bf-wholesale-lightbox-controls{gap:7px}
   .bf-wholesale-lightbox-controls button{min-height:36px;padding:0 11px;font-size:7px}
 }
+
+
+/* Tank Tops on wholesale product pages: let the full portrait photo determine
+   the media height. This overrides the legacy viewport-height and square-frame
+   rules at every breakpoint, so the neckline and hem are never clipped. */
+body.bf-wholesale-tank-top .wholesale-product-main-media,
+.wholesale-product-page.bf-wholesale-tank-top .wholesale-product-main-media{
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  aspect-ratio:auto !important;
+  overflow:visible !important;
+  padding:0 !important;
+  margin:0 auto !important;
+  background:#fff !important;
+  border:0 !important;
+}
+body.bf-wholesale-tank-top .wholesale-product-main-media::after,
+.wholesale-product-page.bf-wholesale-tank-top .wholesale-product-main-media::after{
+  content:none !important;
+  display:none !important;
+}
+body.bf-wholesale-tank-top .wholesale-product-main-media img,
+.wholesale-product-page.bf-wholesale-tank-top .wholesale-product-main-media img{
+  display:block !important;
+  width:100% !important;
+  max-width:620px !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  aspect-ratio:auto !important;
+  margin:0 auto !important;
+  object-fit:contain !important;
+  object-position:center top !important;
+  background:#fff !important;
+  padding:0 !important;
+  transform:none !important;
+}
+body.bf-wholesale-tank-top .wholesale-product-gallery,
+.wholesale-product-page.bf-wholesale-tank-top .wholesale-product-gallery{
+  min-width:0 !important;
+  height:auto !important;
+  max-height:none !important;
+  overflow:visible !important;
+}
+@media(max-width:860px){
+  body.bf-wholesale-tank-top .wholesale-product-main-media img,
+  .wholesale-product-page.bf-wholesale-tank-top .wholesale-product-main-media img{
+    max-width:100% !important;
+  }
+}
+
+
+/* Tank Top wholesale gallery. The Christmas stylesheet is loaded after this
+   file and previously restored a 500px cover-crop. The image ID selector below
+   deliberately has higher specificity so the full portrait wins on every device. */
+#wholesaleProductMainMedia.bf-tank-top-wholesale-media{
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  aspect-ratio:auto !important;
+  overflow:visible !important;
+  padding:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+}
+#wholesaleProductMainMedia.bf-tank-top-wholesale-media::after{
+  content:none !important;
+  display:none !important;
+}
+#wholesaleProductMainImage.bf-tank-top-wholesale-image{
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:calc(100svh - var(--header-h,78px) - 52px) !important;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+  object-position:center top !important;
+  padding:0 !important;
+  margin:0 auto !important;
+  transform:none !important;
+  background:transparent !important;
+}
+body.bf-wholesale-tank-top .wholesale-product-gallery{
+  position:relative !important;
+  top:auto !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow:visible !important;
+}
+@media(max-width:860px){
+  #wholesaleProductMainImage.bf-tank-top-wholesale-image{
+    width:100% !important;
+    height:auto !important;
+    max-width:100% !important;
+    max-height:none !important;
+  }
+}

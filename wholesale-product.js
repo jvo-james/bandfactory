@@ -7,6 +7,7 @@
   const NO_SIZE='__no_size__';
   let master=null,items=[],categories=[],settings={},selectedVariantId=params.get('variant')||'',selectedSize='',selectedQty='',galleryImages=[],galleryIndex=0,mix=[];
 
+  const isTankTop=()=>String(master?.id||'')==='tops-tank-tops';
   const variants=()=>master&&BFCatalog.hasVariants(master)?BFCatalog.variants(master):[];
   const isPreorder=()=>BFCatalog.isPreorder(master);
   const selectedVariant=()=>{const list=variants();if(!list.length)return master||null;return selectedVariantId?BFCatalog.variant(master,selectedVariantId):BFCatalog.featuredVariant?.(master)||list[0]||null;};
@@ -15,6 +16,7 @@
   const swatchHex=name=>{const known=Object.fromEntries((BF.colors||[]).map(([label,hex])=>[String(label).toLowerCase(),hex]));const exact=String(name||'').trim().toLowerCase();const match=known[exact]||Object.keys(known).find(k=>exact.includes(k));return typeof match==='string'?match:known[match]||'#d8cbd0';};
   const viewForVariant=id=>id?BFCatalog.variant(master,id):master||{};
   const sizeOptions=()=>{
+    if(isTankTop()){const variant=selectedVariant()||{};return variant.available!==false&&Number(variant.stock||0)>0?[NO_SIZE]:[];}
     if(isPreorder())return [...PREORDER_SIZES];
     const view=currentView()||{},sizeEntries=Object.entries(view.sizes||{}),availableSizes=sizeEntries.filter(([_,d])=>d?.available!==false&&Number(d?.stock||0)>0).map(([size])=>size);
     if(availableSizes.length)return availableSizes;
@@ -23,6 +25,7 @@
   };
   const maxForSize=(variant,size)=>{
     if(isPreorder())return Infinity;
+    if(isTankTop())return Math.max(0,Number(variant?.stock??master?.stock??0));
     const sizes=variant?.sizes||{};
     if(size===NO_SIZE||Object.keys(sizes).length===0)return Math.max(0,Number(variant?.stock||0));
     const d=sizes[size];return d?Math.max(0,Number(d.stock||0)):0;
@@ -45,6 +48,9 @@
     add(view.image);(view.images||[]).forEach(add);(master?.images||[]).forEach(add);if(!gallery.length)add(BFCatalog.fallbackImage(master,items,categories));
     galleryImages=gallery;galleryIndex=0;
     const main=qs('#wholesaleProductMainImage'),thumbs=qs('#wholesaleProductThumbs'),media=qs('#wholesaleProductMainMedia');if(!main||!media)return;
+    const tankTop=isTankTop();
+    media.classList.toggle('bf-tank-top-wholesale-media',tankTop);
+    main.classList.toggle('bf-tank-top-wholesale-image',tankTop);
     main.src=gallery[0]||'images/second-skin-tee.jpg';main.alt=`${master?.name||'Product'}${view.color?` in ${view.color}`:''}`;
     if(thumbs){thumbs.innerHTML='';thumbs.hidden=true;}
     media.setAttribute('role','button');media.setAttribute('tabindex','0');media.setAttribute('aria-label','Open product image');
@@ -63,6 +69,19 @@
   function renderSelection(){
     const v=selectedVariant()||{},sizes=sizeOptions(),pillRoot=qs('#wholesaleSizePills'),label=qs('#wholesaleCurrentColourLabel'),summary=qs('#wholesaleSelectionSummary'),input=qs('#wholesaleQtyInput'),add=qs('#wholesaleAddSelection');
     if(label)label.textContent=v.color||master?.color||'Choose one below';
+    if(isTankTop()){
+      selectedSize=NO_SIZE;
+      if(pillRoot){pillRoot.innerHTML='';pillRoot.hidden=true;}
+      const card=pillRoot?.closest('.wholesale-selection-card');
+      const stepNumber=card?.querySelector('.wholesale-step-number');if(stepNumber)stepNumber.textContent='2';
+      const stepTitle=card?.querySelector('.wholesale-step-copy strong');if(stepTitle)stepTitle.textContent='How many pieces?';
+      const qtyLabel=input?.closest('.wholesale-qty-label')?.querySelector('span');if(qtyLabel)qtyLabel.textContent='Number of pieces';
+      if(!sizes.length){if(summary)summary.textContent=`${v.color||'This colour'} is currently out of stock.`;if(input){input.value='';input.disabled=true;}if(add)add.disabled=true;return;}
+      if(summary)summary.textContent=`${v.color||'Selected colour'} selected. No size selection is needed.`;
+      if(input){input.disabled=false;input.value=selectedQty||'';input.oninput=()=>{input.value=numericValue(input.value);selectedQty=input.value;if(add)add.disabled=Number(selectedQty||0)<1;};}
+      if(add){add.disabled=Number(selectedQty||0)<1;const text=add.querySelector('span');if(text)text.textContent='Add colour to order';}
+      return;
+    }
     if(!sizes.length){
       const hasSizeChoices=Object.keys((v||{}).sizes||{}).length>0;
       if(pillRoot)pillRoot.innerHTML=`<span class="wholesale-empty-inline">${hasSizeChoices?'No sizes are currently in stock for this colour.':'This colour is currently sold out.'}</span>`;
@@ -82,7 +101,7 @@
     mix=mix.filter(row=>Number(row.qty||0)>0&&row.variantId&&row.size);
     if(!mix.length){root.hidden=true;root.innerHTML='';return;}
     root.hidden=false;
-    root.innerHTML=`<div class="wholesale-mix-head"><div><span>Your mix</span><strong>${totalMix()} pieces</strong></div><small>Edit quantities below or add another colour.</small></div><div class="wholesale-mix-list">${mix.map((row,index)=>{const v=viewForVariant(row.variantId);return `<div class="wholesale-mix-item"><div class="wholesale-mix-colour"><span class="wholesale-mix-dot" style="--swatch:${esc(v?.hex||swatchHex(v?.color||row.color))}"></span><div><strong>${esc(v?.color||row.color||'Colour')}</strong><small>${row.size===NO_SIZE?'Colour only':esc(row.size)}</small></div></div><label><span>Qty</span><input type="text" inputmode="numeric" pattern="[0-9]*" data-mix-qty="${index}" value="${row.qty}" aria-label="${esc(v?.color||row.color||'Colour')} ${row.size===NO_SIZE?'colour only':esc(row.size)} quantity"></label><button type="button" data-remove-mix="${index}" aria-label="Remove ${esc(v?.color||row.color||'Colour')} ${row.size===NO_SIZE?'colour only':esc(row.size)}">×</button></div>`}).join('')}</div>`;
+    root.innerHTML=`<div class="wholesale-mix-head"><div><span>${isTankTop()?'Your colour mix':'Your mix'}</span><strong>${totalMix()} pieces</strong></div><small>${isTankTop()?'Adjust the number of pieces for each colour below.':'Edit quantities below or add another colour.'}</small></div><div class="wholesale-mix-list">${mix.map((row,index)=>{const v=viewForVariant(row.variantId),variantName=v?.color||row.color||'Colour',sizeText=isTankTop()?'':(row.size===NO_SIZE?'Colour only':esc(row.size));return `<div class="wholesale-mix-item"><div class="wholesale-mix-colour"><span class="wholesale-mix-dot" style="--swatch:${esc(v?.hex||swatchHex(variantName))}"></span><div><strong>${esc(variantName)}</strong>${sizeText?`<small>${sizeText}</small>`:''}</div></div><label><span>${isTankTop()?'Pieces':'Qty'}</span><input type="text" inputmode="numeric" pattern="[0-9]*" data-mix-qty="${index}" value="${row.qty}" aria-label="${esc(variantName)} ${isTankTop()?'pieces':(row.size===NO_SIZE?'colour only':esc(row.size)+' quantity')}"></label><button type="button" data-remove-mix="${index}" aria-label="Remove ${esc(variantName)}">×</button></div>`}).join('')}</div>`;
     root.querySelectorAll('[data-mix-qty]').forEach(input=>input.oninput=()=>{
       const index=Number(input.dataset.mixQty),row=mix[index];if(!row)return;
       const requested=Math.max(0,Math.floor(Number(numericValue(input.value)||0))),stock=maxForSize(viewForVariant(row.variantId),row.size),already=bagQtyFor(row.variantId,row.size)+mixQtyFor(row.variantId,row.size,index),remaining=Number.isFinite(stock)?Math.max(0,stock-already):requested;
@@ -102,9 +121,10 @@
   }
 
   function addSelection(){
-    const variant=selectedVariant(),size=String(selectedSize||''),qty=Math.max(0,Math.floor(Number(numericValue(selectedQty)||0)));if(!variant||!size)return BF.toast('Choose a colour option first.');if(qty<=0)return BF.toast('Enter a quantity first.');
+    const variant=selectedVariant(),size=String(isTankTop()?NO_SIZE:(selectedSize||'')),qty=Math.max(0,Math.floor(Number(numericValue(selectedQty)||0)));
+    if(isTankTop()&&selectedSize!==NO_SIZE)selectedSize=NO_SIZE;if(!variant||!size)return BF.toast('Choose a colour option first.');if(qty<=0)return BF.toast('Enter a quantity first.');
     const max=maxForSize(variant,size),already=bagQtyFor(variant.id,size)+mixQtyFor(variant.id,size),remaining=Number.isFinite(max)?Math.max(0,max-already):Infinity;if(Number.isFinite(remaining)&&qty>remaining)return BF.toast(size===NO_SIZE?`Only ${remaining} more available in ${variant.color||'this colour'}.`:`Only ${remaining} more available in ${variant.color||'this colour'}, size ${size}.`);
-    const found=mix.find(row=>row.variantId===variant.id&&row.size===size);if(found)found.qty+=qty;else mix.push({variantId:variant.id,color:variant.color||'',size,qty});selectedQty='';const input=qs('#wholesaleQtyInput');if(input)input.value='';renderMix();renderOrderSummary();
+    const found=mix.find(row=>row.variantId===variant.id&&row.size===size);if(found)found.qty+=qty;else mix.push({variantId:variant.id,color:variant.color||'',size,qty});selectedQty='';const input=qs('#wholesaleQtyInput');if(input)input.value='';renderSelection();renderMix();renderOrderSummary();
   }
 
 
@@ -154,17 +174,21 @@
   }
 
   function renderProductCopy(){
-    const view=currentView(),pre=isPreorder(),preDate=BFCatalog.preorderDate(master),retail=BFCatalog.price(master,settings),compare=BFCatalog.compareAtPrice(master,settings),w=wholesale();
+    const view=currentView(),pre=isPreorder(),preDate=BFCatalog.preorderDate(master),retail=BFCatalog.price(master,settings),compare=BFCatalog.compareAtPrice(master,settings),w=wholesale(),tankTop=isTankTop();
+    document.body.classList.toggle('bf-wholesale-tank-top',tankTop);
+    qs('#wholesaleProductPage')?.classList.toggle('bf-wholesale-tank-top',tankTop);
     qs('#wholesaleProductName').textContent=master.name||'Product';qs('#wholesaleProductBreadcrumb').textContent=master.name||'Product';qs('#wholesaleProductCategory').textContent=categories.find(c=>c.id===master.category)?.name||master.category||'Wholesale';qs('#wholesaleProductSubtitle').textContent=view.color||master.subtitle||'';
     const priceRow=qs('#wholesaleProductPriceRow');priceRow.innerHTML=compare>retail?`<del>${money(compare)}</del><span class="retail-current">${money(retail)}</span><span class="sale-pill">Sale</span>`:`<span class="retail-current">${retail?money(retail):'Price available soon'}</span>`;
-    const hasSizes=variants().some(v=>Object.keys(v.sizes||{}).length>0)||Object.keys(master.sizes||{}).length>0;
+    const hasSizes=!tankTop&&(variants().some(v=>Object.keys(v.sizes||{}).length>0)||Object.keys(master.sizes||{}).length>0);
     const desc=String(master.description||master.shortDescription||'').trim();qs('#wholesaleProductDescription').innerHTML=desc?desc.split(/\n\s*\n|\n/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join(''):(hasSizes?'<p>Choose the colours, sizes and quantities you need. You can mix them together to reach the wholesale minimum.</p>':'<p>Choose the colours and quantities you need. You can mix colours together to reach the wholesale minimum.</p>');
-    const intro=qs('#wholesaleBuilderTitle')?.parentElement?.querySelector('p');if(intro)intro.textContent=hasSizes?'Choose a colour, choose a size, enter how many you want, then add it. Repeat for the other colours or sizes you need.':'Choose a colour, enter how many you want, then add it. Repeat for any other colours you need.';
-    const selectionTitle=qs('#wholesaleSelectionSummary')?.parentElement?.querySelector('strong');if(selectionTitle)selectionTitle.textContent=hasSizes?'Pick a size and quantity':'Choose quantity';
-    const selectionSummary=qs('#wholesaleSelectionSummary');if(selectionSummary)selectionSummary.textContent=hasSizes?'Pick a size, then enter how many you want.':'Choose a colour, then enter how many you want.';
-    qs('#wholesaleSizePills')?.setAttribute('aria-label',hasSizes?'Choose a size':'Colour-only selection');
+    const intro=qs('#wholesaleBuilderTitle')?.parentElement?.querySelector('p');if(intro)intro.textContent=tankTop?'Choose a colour, enter how many pieces you want, then tap Add this colour. To mix colours, repeat these steps for each colour. No size selection is needed.':(hasSizes?'Choose a colour, choose a size, enter how many you want, then add it. Repeat for the other colours or sizes you need.':'Choose a colour, enter how many you want, then add it. Repeat for any other colours you need.');
+    const selectionTitle=qs('#wholesaleSelectionSummary')?.parentElement?.querySelector('strong');if(selectionTitle)selectionTitle.textContent=tankTop?'Enter quantity':(hasSizes?'Pick a size and quantity':'Choose quantity');
+    const selectionSummary=qs('#wholesaleSelectionSummary');if(selectionSummary)selectionSummary.textContent=tankTop?'Choose a colour above, then enter how many pieces you need.':(hasSizes?'Pick a size, then enter how many you want.':'Choose a colour, then enter how many you want.');
+    const pillRoot=qs('#wholesaleSizePills');if(pillRoot){pillRoot.hidden=tankTop;pillRoot.setAttribute('aria-label',hasSizes?'Choose a size':'Colour-only selection');}
+    const quantityLabel=qs('#wholesaleQtyInput')?.closest('.wholesale-qty-label')?.querySelector('span');if(quantityLabel)quantityLabel.textContent=tankTop?'Number of pieces':'How many?';
+    const addLabel=qs('#wholesaleAddSelection')?.querySelector('span');if(addLabel)addLabel.textContent=tankTop?'Add colour to order':'Add this selection';
     const badge=qs('#wholesaleProductBadge'),preBox=qs('#wholesaleProductPreorder');badge.hidden=!pre;preBox.hidden=!pre;if(pre){const dateText=BFFulfilment.formatDate(preDate);preBox.innerHTML=`<div><strong>Pre-order</strong><p>This item is available to order before it arrives. You will pay at checkout and it is planned for fulfilment from <strong>${esc(dateText)}</strong>.</p><small>Ready-to-ship and pre-order items can still be checked out together. Checkout will ask how you want the delivery to be handled.</small></div>`;}
-    qs('#wholesaleProductNote').textContent=`Minimum ${w.minQty} pieces. Mix colours${hasSizes?' and sizes':''} in one wholesale order.`;renderGallery();
+    qs('#wholesaleProductNote').textContent=tankTop?`Minimum ${w.minQty} pieces. Mix any of the available colours in one order. No sizes are needed.`:`Minimum ${w.minQty} pieces. Mix colours${hasSizes?' and sizes':''} in one wholesale order.`;renderGallery();
   }
   function renderAll(){renderProductCopy();renderColourPicker();renderSelection();renderMix();renderPricing();renderOrderSummary();}
   async function init(){
