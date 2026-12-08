@@ -173,3 +173,36 @@
 .bf-luxe-catalog-card[data-product-id="dresses-thin-strap-maxi"]:hover .catalog-tile-media img{
   transform:none !important;
 }
+
+/* Tank Tops: preserve the complete portrait garment image on collection cards. */
+.bf-luxe-catalog-card[data-product-id="tops-tank-tops"] .catalog-tile-media{
+  aspect-ratio:9 / 16 !important;
+  background:#fff !important;
+}
+.bf-luxe-catalog-card[data-product-id="tops-tank-tops"] .catalog-tile-media img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  background:#fff !important;
+}
+.bf-luxe-catalog-card[data-product-id="tops-tank-tops"]:hover .catalog-tile-media img{
+  transform:none !important;
+}
+
+/* Tank Tops PDP: use the source image's full 9:16 proportions on desktop and mobile. */
+body.bf-tank-top-pdp .catalog-pdp-image #itemImage{
+  display:block !important;
+  width:100% !important;
+  max-width:560px !important;
+  height:auto !important;
+  max-height:none !important;
+  aspect-ratio:9 / 16;
+  padding:0 !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  background:#fff !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
