@@ -110,7 +110,7 @@ function targetSizeData(product = {}, variantId = '', size = '') {
 }
 
 function selectedCatalogOptionAvailable(product = {}, variantId = '', size = '') {
-  if (!product || product.deleted === true || product.available === false) return false;
+  if (!product || product.deleted === true || product.storefrontVisible === false || product.available === false) return false;
   const { target, sizes } = targetSizeData(product, variantId, size);
   if (target.available === false) return false;
   if (Object.keys(sizes).length) return sizes[size]?.available !== false;
@@ -131,7 +131,7 @@ function validateWholesaleItems(order = {}, catalogProduct = {}) {
     if (item.type !== 'wholesale-product') continue;
 
     const product = catalog.find(x => x.id === item.productId);
-    if (!product || product.deleted === true || product.available === false) {
+    if (!product || product.deleted === true || product.storefrontVisible === false || product.available === false) {
       errors.push(`${item.name || 'Wholesale product'} is no longer available.`);
       continue;
     }
@@ -277,8 +277,8 @@ function applyOrderToStock(order = {}, smoothProduct = {}, apparelProduct = {}, 
     if (!id || qty <= 0) return;
     style = style === 'twisted' ? 'twisted' : 'flat';
     const item = catalog.items.find(x => x.id === id);
-    if (!item) {
-      shortages.push(`${label || 'Ribbed hairband'}: inventory item not found`);
+    if (!item || item.deleted === true || item.storefrontVisible === false) {
+      shortages.push(`${label || 'Ribbed hairband'} is no longer available.`);
       return;
     }
     const current = variant(item, style);
@@ -299,7 +299,7 @@ function applyOrderToStock(order = {}, smoothProduct = {}, apparelProduct = {}, 
   const consumeRibbedStandard = (style, qty, label) => {
     let remaining = Math.max(0, number(qty));
     const candidates = catalog.items
-      .filter(x => x.category === 'ribbed' && !PRINT_IDS.has(x.id))
+      .filter(x => x.category === 'ribbed' && x.deleted !== true && x.storefrontVisible !== false && !PRINT_IDS.has(x.id))
       .map(item => ({ item, v: variant(item, style) }))
       .filter(x => x.v.available !== false && number(x.v.stock) > 0)
       .sort((a, b) => number(b.v.stock) - number(a.v.stock) || String(a.item.name).localeCompare(String(b.item.name)));
@@ -316,8 +316,8 @@ function applyOrderToStock(order = {}, smoothProduct = {}, apparelProduct = {}, 
   const consumeCatalog = (id, size, qty, label, variantId = '') => {
     qty = Math.max(0, number(qty));
     const item = catalog.items.find(x => x.id === id);
-    if (!item) {
-      shortages.push(`${label || 'Product'}: inventory item not found`);
+    if (!item || item.deleted === true || item.storefrontVisible === false || item.available === false) {
+      shortages.push(`${label || item?.name || 'Product'} is no longer available.`);
       return;
     }
 
