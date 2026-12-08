@@ -1,0 +1,22 @@
+BAND FACTORY: TANK TOP IMAGE + PRODUCT VISIBILITY PATCH
+
+This is a patch only. It is not the complete repository.
+
+INSTALL
+1. Back up the current repository.
+2. Extract this ZIP into the root of the existing Band Factory project, preserving folder paths.
+3. Replace the matching files when prompted.
+4. Confirm netlify/functions/order-stock.js is placed at that exact path.
+5. Commit and push the changes to GitHub, then let Netlify deploy the site and functions.
+6. Hard-refresh the website after deployment.
+
+WHAT CHANGED
+- The Tank Top product page now uses a URL-specific layout that displays the original portrait photo in full on desktop, with its natural proportions and no cover-cropping.
+- Admin product drawers now have a separate Storefront visibility setting: Visible on website / Hidden from website.
+- Hidden products remain in Admin and can be made visible again by changing that setting back.
+- The existing Product availability / Out of stock controls are retained and remain independent from visibility.
+- Hidden products are excluded from storefront catalogue loading and are blocked in checkout/server-side stock validation, including stale carts.
+- Catalogue and checkout script references were versioned on affected pages to help browsers load the updated files.
+
+ADMIN USE
+Open Admin > Products > Manage on a product. Use Storefront visibility to hide or show it. Use Product availability or the existing Out of stock control separately to manage whether a visible product can be purchased.

@@ -3755,10 +3755,10 @@ window.BF_LOCAL_CATALOG_IMAGE_OVERRIDES = {
     "twistedImage": "images/twisted-ribbed-cherry-print.jpeg"
   },
   "ribbed-burgundy": {
-    "image": "images/rburgundy.jpg"
+    "image": "images/flat-ribbed-burgundy-print.jpeg"
   },
   "ribbed-hot-pink": {
-    "image": "images/rhpink.jpg"
+    "image": "images/flat-ribbed-hot-pink-print.jpeg"
   },
   "ribbed-lemon-green-ribbed-hairband": {
     "image": "images/flat-ribbed-lemon-green.jpeg",
