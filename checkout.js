@@ -1001,7 +1001,7 @@ async function validateCartStock(){
     const isPreorder=window.BFFulfilment?.isPreorder?.(item)||item.fulfilmentType==='preorder';
     if(item.type==='wholesale-product'){
       const product=catalogById[item.productId];
-      if(!product||product.deleted===true||product.available===false)throw new Error(`${item.name||'This wholesale product'} is no longer available.`);
+      if(!product||product.deleted===true||product.storefrontVisible===false||product.available===false)throw new Error(`${item.name||'This wholesale product'} is no longer available.`);
       const w=BFCatalog.wholesale(product);
       if(!w.enabled||!w.tiers.length)throw new Error(`${product.name||'This product'} is not currently available for wholesale.`);
       const qty=Math.max(0,Math.floor(Number(item.qty||0))),mixKey=item.wholesaleMixId?`${item.wholesaleMixId}::${item.productId}`:'';const basisQty=mixKey?(wholesaleMixTotals.get(mixKey)||0):qty,min=w.minQty;
@@ -1013,7 +1013,7 @@ async function validateCartStock(){
     }
     if(item.type==='catalog'){
       const product=catalogById[item.productId];
-      if(!product||product.deleted===true||product.available===false)throw new Error(`${item.name||'This product'} is no longer available.`);
+      if(!product||product.deleted===true||product.storefrontVisible===false||product.available===false)throw new Error(`${item.name||'This product'} is no longer available.`);
       if(item.category==='ribbed'){
         if(isPreorder){
           const style=item.style==='twisted'?'twisted':'flat',entry=catalogRemaining[item.productId]?.[style]||{stock:0,available:false};

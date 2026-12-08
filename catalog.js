@@ -3892,7 +3892,7 @@ window.BFCatalog = {
       const twistedLive=item.styles.twisted.available!==false&&Number(item.styles.twisted.stock||0)>0;
       item.available=item.manualOutOfStock===true?false:(flatLive||twistedLive);
     }
-    return items.filter(x=>x.deleted!==true);
+    return items.filter(x=>x.deleted!==true&&x.storefrontVisible!==false);
   },
   image(item,style='flat',variantId=''){
     const variant=variantId?this.variant(item,variantId):null;
