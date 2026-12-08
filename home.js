@@ -1,1042 +1,224 @@
-let homeInventory={colors:{},styles:{}},homeSettings={lowStockThreshold:10},homeTubeTop={sizes:{}},homeCatalog=[],homeCategories=[];
-/* ==========================================================
-   BAND FACTORY - HOME PAGE
-========================================================== */
+(() => {
+  'use strict';
 
+  const A = window.THE_SET;
+  const UI = window.THE_SET_UI;
 
-/* ==========================================================
-   SMALL HTML ESCAPE HELPER
-   Prevents customer-entered review content from breaking HTML
-========================================================== */
+  const heroSlides = [
+    { eyebrow: 'the Christmas season', title: 'MERRY & BRIGHT', subtitle: 'Good clothes for big nights, quiet mornings and all the lovely bits between.', image: 'images/h4.webp', position: 'center 34%' },
+    { eyebrow: 'give a little joy', title: 'GIVE JOY', subtitle: 'Thoughtful finds, beautiful pieces and a little something for everyone.', image: 'images/h1.webp', position: 'center 28%' },
+    { eyebrow: 'dressed for the season', title: 'DRESS UP', subtitle: 'Party-ready favourites, good shoes and pieces worth unwrapping.', image: 'images/h3.webp', position: 'center 38%' }
+  ];
 
-function escapeHTML(value = '') {
-    return String(value)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-}
+  const campaignImage = (url, alt) => `<img src="${url}" alt="${UI.escapeHTML(alt)}" loading="lazy" decoding="async" />`;
 
+  const renderHome = () => {
+    const main = document.querySelector('#main');
+    const womenProducts = A.productsFor('women').slice(0, 10);
+    const menProducts = A.productsFor('men').slice(0, 10);
 
-/* ==========================================================
-   REVIEW CARD
-========================================================== */
-
-function reviewCard(review) {
-
-    const rating = Math.max(
-        1,
-        Math.min(5, Number(review.rating) || 5)
-    );
-
-    const reviewText = escapeHTML(review.review || '');
-
-    const name = escapeHTML(
-        review.name || 'Band Factory Customer'
-    );
-
-    const city = escapeHTML(review.city || '');
-
-    const meta = [
-        city,
-        review.purchased ? 'Verified purchase' : ''
-    ]
-        .filter(Boolean)
-        .join(' · ');
-
-    return `
-        <article class="review-box">
-
-            <div class="stars" aria-label="${rating} out of 5 stars">
-                ${'★'.repeat(rating)}
-                ${'☆'.repeat(5 - rating)}
-            </div>
-
-            <div class="review-text-wrap">
-
-                <p class="review-text">
-                    “${reviewText}”
-                </p>
-
-            </div>
-
-            <button
-                class="review-read-more"
-                type="button"
-                data-review="${reviewText}"
-                data-name="${name}"
-                data-meta="${escapeHTML(meta)}"
-                data-rating="${rating}"
-            >
-                Read full review →
-            </button>
-
-            <div class="review-person">
-
-                <span>${name}</span>
-
-                <small>
-                    ${meta || 'Band Factory customer'}
-                </small>
-
-            </div>
-
-        </article>
-    `;
-}
-
-
-/* ==========================================================
-   REVIEW READER / FULL REVIEW MODAL
-========================================================== */
-
-function createReviewReader() {
-
-    if (document.getElementById('reviewReader')) {
-        return;
-    }
-
-    const reader = document.createElement('div');
-
-    reader.className = 'review-reader';
-    reader.id = 'reviewReader';
-
-    reader.innerHTML = `
-        <div
-            class="review-reader-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Customer review"
-        >
-
-            <span class="review-reader-quote">
-                “
-            </span>
-
-            <div
-                class="review-reader-stars"
-                id="reviewReaderStars"
-            ></div>
-
-            <p
-                class="review-reader-text"
-                id="reviewReaderText"
-            ></p>
-
-            <div class="review-reader-person">
-
-                <strong
-                    id="reviewReaderName"
-                ></strong>
-
-                <span
-                    id="reviewReaderMeta"
-                ></span>
-
-            </div>
-
-            <div class="review-reader-tip">
-                Tap anywhere outside to close
-            </div>
-
+    main.innerHTML = `
+      <section class="hero" aria-label="The Set Christmas campaign">
+        <div class="hero__slides" data-hero-slides>
+          ${heroSlides.map((slide, index) => `
+            <div class="hero__slide ${index === 0 ? 'is-active' : ''}" data-hero-slide="${index}" style="--hero-position:${slide.position}">
+              <img src="${slide.image}" alt="${UI.escapeHTML(slide.title)} campaign photo" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+              <div class="hero__veil"></div>
+              <div class="hero__content">
+                <p>${UI.escapeHTML(slide.eyebrow)}</p>
+                <h1>${UI.escapeHTML(slide.title)}</h1>
+                <span>${UI.escapeHTML(slide.subtitle)}</span>
+                <div class="hero__actions">
+                  <a class="button button--light" href="shop.html?category=gifts">Shop the gifts</a>
+                  <a class="button button--ghost-light" href="shop.html">Shop the sale</a>
+                </div>
+              </div>
+            </div>`).join('')}
         </div>
-    `;
-
-    document.body.appendChild(reader);
-
-
-    /* Close when clicking the dark background */
-
-    reader.addEventListener('click', event => {
-
-        if (event.target === reader) {
-            closeReviewReader();
-        }
-
-    });
-
-
-    /* Close with Escape key */
-
-    document.addEventListener('keydown', event => {
-
-        if (
-            event.key === 'Escape' &&
-            reader.classList.contains('open')
-        ) {
-            closeReviewReader();
-        }
-
-    });
-}
-
-
-function openReviewReader(button) {
-
-    createReviewReader();
-
-    const reader =
-        document.getElementById('reviewReader');
-
-    const text =
-        document.getElementById('reviewReaderText');
-
-    const name =
-        document.getElementById('reviewReaderName');
-
-    const meta =
-        document.getElementById('reviewReaderMeta');
-
-    const stars =
-        document.getElementById('reviewReaderStars');
-
-
-    const rating = Math.max(
-        1,
-        Math.min(
-            5,
-            Number(button.dataset.rating) || 5
-        )
-    );
-
-
-    text.textContent =
-        `“${button.dataset.review || ''}”`;
-
-    name.textContent =
-        button.dataset.name ||
-        'Band Factory Customer';
-
-    meta.textContent =
-        button.dataset.meta ||
-        'Band Factory customer';
-
-    stars.textContent =
-        '★'.repeat(rating) +
-        '☆'.repeat(5 - rating);
-
-
-    reader.classList.add('open');
-
-    document.body.style.overflow = 'hidden';
-}
-
-
-function closeReviewReader() {
-
-    const reader =
-        document.getElementById('reviewReader');
-
-    if (!reader) {
-        return;
-    }
-
-    reader.classList.remove('open');
-
-    document.body.style.overflow = '';
-}
-
-
-/* ==========================================================
-   SHOW "READ MORE" ONLY WHEN NEEDED
-========================================================== */
-
-function updateReviewReadMoreButtons() {
-
-    document
-        .querySelectorAll('.review-box')
-        .forEach(card => {
-
-            const text =
-                card.querySelector('.review-text');
-
-            const button =
-                card.querySelector('.review-read-more');
-
-            if (!text || !button) {
-                return;
-            }
-
-            const isOverflowing =
-                text.scrollHeight >
-                text.clientHeight + 2;
-
-            button.hidden = !isOverflowing;
-
-        });
-}
-
-
-/* ==========================================================
-   LOAD HOMEPAGE REVIEWS
-========================================================== */
-
-async function renderHomeReviews() {
-
-    const reviewGrid =
-        document.getElementById('homeReviewGrid');
-
-    if (!reviewGrid) {
-        return;
-    }
-
-
-    /* Temporary loading card */
-
-    reviewGrid.innerHTML = `
-        <article class="review-box empty-review">
-
-            <div class="stars">
-                ★★★★★
-            </div>
-
-            <div class="review-text-wrap">
-
-                <p class="review-text">
-                    Loading customer reviews...
-                </p>
-
-            </div>
-
-            <div class="review-person">
-
-                <span>Band Factory</span>
-
-                <small>
-                    Worn & Loved
-                </small>
-
-            </div>
-
-        </article>
-    `;
-
-
-    try {
-
-        const reviews =
-            await BF.getApprovedReviews();
-
-
-        /*
-           BF.getApprovedReviews() should already
-           return approved reviews, but filtering
-           again is harmless if status exists.
-        */
-
-        const approvedReviews =
-            reviews.filter(review => {
-
-                if (!review.status) {
-                    return true;
-                }
-
-                return review.status === 'approved';
-
-            });
-
-
-        if (!approvedReviews.length) {
-
-            reviewGrid.innerHTML = `
-                <article class="review-box empty-review">
-
-                    <div class="stars">
-                        ☆☆☆☆☆
-                    </div>
-
-                    <div class="review-text-wrap">
-
-                        <p class="review-text">
-                            Be the first to tell us
-                            how your Band Factory
-                            hairband feels, fits and
-                            styles.
-                        </p>
-
-                    </div>
-
-                    <div class="review-person">
-
-                        <span>
-                            Your review could be here.
-                        </span>
-
-                        <small>
-                            Reviews appear after approval.
-                        </small>
-
-                    </div>
-
-                </article>
-            `;
-
-            return;
-        }
-
-
-        reviewGrid.innerHTML =
-            approvedReviews
-                .map(reviewCard)
-                .join('');
-
-
-        /*
-           Wait until the browser has rendered
-           the cards before checking overflow.
-        */
-
-        requestAnimationFrame(() => {
-
-            updateReviewReadMoreButtons();
-
-        });
-
-
-    } catch (error) {
-
-        console.error(
-            'Could not load homepage reviews:',
-            error
-        );
-
-
-        reviewGrid.innerHTML = `
-            <article class="review-box empty-review">
-
-                <div class="stars">
-                    ☆☆☆☆☆
-                </div>
-
-                <div class="review-text-wrap">
-
-                    <p class="review-text">
-                        Customer reviews are taking
-                        a little longer to load.
-                    </p>
-
-                </div>
-
-                <div class="review-person">
-
-                    <span>
-                        Band Factory
-                    </span>
-
-                    <small>
-                        Please refresh the page.
-                    </small>
-
-                </div>
-
-            </article>
-        `;
-
-    }
-}
-
-
-/* ==========================================================
-   COLOUR MARQUEE
-========================================================== */
-
-function renderColourMarquee() {
-
-    const track =
-        document.getElementById('colorTrack');
-
-    if (!track) {
-        return;
-    }
-
-
-    /*
-       Duplicate colours so the marquee
-       can loop smoothly.
-    */
-
-    const colors = [
-        ...BF.colors,
-        ...BF.colors
-    ];
-
-
-    track.innerHTML =
-        colors
-            .map(([name, colour]) => `
-                <span>
-
-                    <i
-                        style="background:${colour}"
-                    ></i>
-
-                    ${escapeHTML(name)}
-
-                </span>
-            `)
-            .join('');
-}
-
-
-/* ==========================================================
-   HOMEPAGE PRODUCT PICKS
-========================================================== */
-
-
-function homeEscape(v=''){return escapeHTML(String(v??''));}
-function homeCategoryImage(category){
-    if(category?.image)return category.image;
-    const first=homeCatalog.find(item=>item.category===category?.id&&item.deleted!==true);
-    if(first){const variant=BFCatalog.variants(first)[0];const direct=variant?.image||BFCatalog.image(first);if(direct&&direct!=='images/placeholder-product.svg')return direct;}
-    return BFCatalog.fallbackImage({category:category?.id},homeCatalog,homeCategories);
-}
-function renderHomeCategories(){
-    const grid=document.getElementById('homeCategoryGrid');if(!grid)return;
-    const categories=homeCategories.filter(c=>c.visible!==false&&c.deleted!==true);
-    grid.innerHTML=categories.map((category,index)=>{
-        const image=homeCategoryImage(category),description=category.description||'Explore the collection';
-        return `<a href="${homeEscape(BFCatalog.categoryUrl(category))}" class="home-category-card" aria-label="Shop ${homeEscape(category.name)}">
-          <img src="${homeEscape(image)}" alt="${homeEscape(category.name)} collection" loading="lazy">
-          <div class="home-category-card-copy"><span>${homeEscape(category.eyebrow||'The collection')}</span><h3>${homeEscape(category.name)}</h3><p>${homeEscape(description)}</p><b>Explore collection <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></b></div>
-        </a>`;
-    }).join('')||'<p class="home-category-empty">Our collections are being refreshed. Please check back soon.</p>';
-}
-function homeVariantSwatch(v){
-    const name=String(v?.color||'').trim().toLowerCase();
-    const known=Object.fromEntries((BF.colors||[]).map(([label,hex])=>[String(label).trim().toLowerCase(),hex]));
-    if(v?.swatch)return v.swatch;
-    if(v?.hex)return v.hex;
-    if(known[name])return known[name];
-    const exact=Object.keys(known).find(k=>name.includes(k));
-    return exact?known[exact]:'#d8cbd0';
-}
-function homeFeaturedVariant(item){
-    return BFCatalog.featuredVariant?.(item)||BFCatalog.variants(item)[0]||null;
-}
-function renderHomePreorders(){
-    const section=document.getElementById('homePreorderSection'),grid=document.getElementById('homePreorderGrid');
-    if(!section||!grid)return;
-    const visibleIds=new Set(homeCategories.filter(c=>c.visible!==false&&c.deleted!==true).map(c=>c.id));
-    let products=homeCatalog.filter(item=>item.deleted!==true&&item.available!==false&&visibleIds.has(item.category)&&BFCatalog.isPreorder(item));
-    products.sort((a,b)=>String(BFCatalog.preorderDate(a)).localeCompare(String(BFCatalog.preorderDate(b)))||Number(a.featuredOrder||99)-Number(b.featuredOrder||99));
-    section.hidden=!products.length;
-    if(!products.length){grid.innerHTML='';return;}
-    grid.innerHTML=products.slice(0,6).map(item=>{
-        const variants=BFCatalog.variants(item).filter(v=>v.available!==false),featured=homeFeaturedVariant(item)||variants[0],selectedId=featured?.id||'',price=BFCatalog.price(item,homeSettings),compare=BFCatalog.compareAtPrice(item,homeSettings),w=BFCatalog.wholesale(item),wholesaleQty=30>=Number(w.minQty||1)?30:Number(w.minQty||1),wholesalePrice=BFCatalog.wholesalePriceForQty(item,wholesaleQty),date=window.BFFulfilment?.shortDate?.(BFCatalog.preorderDate(item))||BFCatalog.preorderDate(item),fallback=BFCatalog.storefrontImage?.(item,homeCatalog,homeCategories)||BFCatalog.fallbackImage(item,homeCatalog,homeCategories);
-        const swatches=variants.map(v=>`<button type="button" class="home-preorder-swatch ${v.id===selectedId?'is-selected':''}" data-preorder-variant="${homeEscape(v.id)}" aria-label="${homeEscape(v.color||'Choose colour')}" aria-pressed="${v.id===selectedId?'true':'false'}" title="${homeEscape(v.color||'')}" style="--swatch:${homeEscape(homeVariantSwatch(v))}"><span></span></button>`).join('');
-        const retailUrl=`item.html?id=${encodeURIComponent(item.id)}${selectedId?`&variant=${encodeURIComponent(selectedId)}`:''}`;
-        const wholesaleUrl=`wholesale-product.html?id=${encodeURIComponent(item.id)}${selectedId?`&variant=${encodeURIComponent(selectedId)}`:''}`;
-        return `<article class="home-preorder-card" data-preorder-card data-product-id="${homeEscape(item.id)}" data-default-variant="${homeEscape(selectedId)}">
-            <a class="home-preorder-media" data-preorder-retail-link href="${retailUrl}">
-                <img data-preorder-image src="${homeEscape(featured?.image||fallback)}" alt="${homeEscape(item.name)}${featured?.color?` in ${homeEscape(featured.color)}`:''}" loading="lazy">
-                <span class="home-preorder-badge">Pre-order</span>
-            </a>
-            <div class="home-preorder-copy">
-                <div class="home-preorder-title-row">
-                    <div><h3>${homeEscape(item.name)}</h3><p data-preorder-colour>${homeEscape(featured?.color||item.subtitle||'')}</p></div>
-                </div>
-                ${swatches?`<div class="home-preorder-colour-line"><small>Colours</small><div class="home-preorder-swatches" role="group" aria-label="Available colours">${swatches}</div></div>`:''}
-                <div class="home-preorder-prices">
-                    <a href="${retailUrl}" data-preorder-retail-link><span>Retail</span><strong>${price?BFCatalog.priceHtml(price,compare):'View product'}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></strong></a>
-                    ${w.enabled&&wholesalePrice>0?`<a href="${wholesaleUrl}" data-preorder-wholesale-link><span>Wholesale · ${wholesaleQty} pcs</span><strong>${BF.money(wholesalePrice)}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></strong></a>`:''}
-                </div>
-                <div class="home-preorder-foot"><span>Fulfilment from ${homeEscape(date)}</span><a href="${retailUrl}" data-preorder-retail-link>View product</a></div>
-            </div>
-        </article>`;
-    }).join('');
-    grid.querySelectorAll('[data-preorder-card]').forEach(card=>{
-        const product=homeCatalog.find(p=>p.id===card.dataset.productId);if(!product)return;
-        const variants=BFCatalog.variants(product),defaultId=card.dataset.defaultVariant||variants[0]?.id||'',image=card.querySelector('[data-preorder-image]'),colour=card.querySelector('[data-preorder-colour]'),retailLinks=[...card.querySelectorAll('[data-preorder-retail-link]')],wholesaleLink=card.querySelector('[data-preorder-wholesale-link]');
-        let selected=defaultId;
-        const setVariant=(id)=>{
-            const v=BFCatalog.variant(product,id)||variants[0];if(!v)return;selected=v.id||id;
-            const src=v.image||BFCatalog.storefrontImage?.(product,homeCatalog,homeCategories)||BFCatalog.fallbackImage(product,homeCatalog,homeCategories);
-            if(image){image.src=src;image.alt=`${product.name||'Product'}${v.color?` in ${v.color}`:''}`;}
-            if(colour)colour.textContent=v.color||product.subtitle||'';
-            card.querySelectorAll('[data-preorder-variant]').forEach(btn=>{const active=btn.dataset.preorderVariant===selected;btn.classList.toggle('is-selected',active);btn.setAttribute('aria-pressed',active?'true':'false');});
-            const retail=`item.html?id=${encodeURIComponent(product.id)}${selected?`&variant=${encodeURIComponent(selected)}`:''}`;
-            retailLinks.forEach(a=>a.href=retail);
-            if(wholesaleLink)wholesaleLink.href=`wholesale-product.html?id=${encodeURIComponent(product.id)}${selected?`&variant=${encodeURIComponent(selected)}`:''}`;
-        };
-        setVariant(selected);
-        card.querySelectorAll('[data-preorder-variant]').forEach(btn=>{
-            const choose=()=>setVariant(btn.dataset.preorderVariant||selected);
-            btn.addEventListener('mouseenter',choose);
-            btn.addEventListener('focus',choose);
-            btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();choose();});
-        });
-    });
-}
-function renderHomeProducts() {
-    const productGrid=document.getElementById('homeProducts'); if(!productGrid)return;
-    const visibleIds=new Set(homeCategories.filter(c=>c.visible!==false&&c.deleted!==true).map(c=>c.id));
-    const featured=homeCatalog.filter(item=>item.deleted!==true&&item.available!==false&&visibleIds.has(item.category)&&item.homeFeatured===true);
-    featured.sort((a,b)=>Number(a.featuredOrder||99)-Number(b.featuredOrder||99));
-    const fallback=homeCatalog.filter(item=>item.deleted!==true&&item.available!==false&&visibleIds.has(item.category)&&!featured.some(x=>x.id===item.id)).sort((a,b)=>Number(a.featuredOrder||99)-Number(b.featuredOrder||99));
-    const picks=[...featured,...fallback].slice(0,4);
-    productGrid.innerHTML=picks.map(item=>{
-        const variants=BFCatalog.variants(item).filter(v=>v.available!==false),selected=homeFeaturedVariant(item)||variants[0],selectedId=selected?.id||'',available=BFCatalog.purchasable(item,selectedId),price=BFCatalog.price(item,homeSettings,selectedId),compare=BFCatalog.compareAtPrice(item,homeSettings,selectedId),img=BFCatalog.variantImage(item,selectedId,homeCatalog,homeCategories),offer=item.quantityOffers?.[0];
-        const swatches=variants.length>1?`<div class="bf-luxe-swatches" role="group" aria-label="Choose ${escapeHTML(item.name)} colour"><span class="bf-luxe-swatch-label">Colours</span><div>${variants.map(v=>`<button type="button" class="bf-luxe-swatch ${v.id===selectedId?'is-active':''}" data-card-variant="${escapeHTML(v.id)}" title="${escapeHTML(v.color)}" aria-label="${escapeHTML(v.color)}" aria-pressed="${v.id===selectedId?'true':'false'}" style="--swatch:${escapeHTML(homeVariantSwatch(v))}"><span></span></button>`).join('')}</div></div>`:'';
-        const url=`item.html?id=${encodeURIComponent(item.id)}${selectedId?`&variant=${encodeURIComponent(selectedId)}`:''}`;
-        const category=homeCategories.find(c=>c.id===item.category)?.name||'The collection';
-        return `<article class="home-product bf-luxe-home-card" data-bf-variant-card data-product-id="${escapeHTML(item.id)}">
-          <a class="image bf-luxe-home-media" href="${url}" data-card-link aria-label="View ${escapeHTML(item.name)}">
-            <img data-card-image src="${escapeHTML(img)}" alt="${escapeHTML(item.name)}${selected?.color?` in ${escapeHTML(selected.color)}`:''}" loading="lazy">
-          </a>
-          <div class="meta bf-luxe-home-copy">
-            <div class="bf-luxe-title-line"><div><span class="bf-luxe-category">${escapeHTML(category)}</span><h3><a href="${url}" data-card-retail-link>${escapeHTML(item.name)}</a></h3></div></div>
-            <p class="bf-luxe-selected-colour" data-card-colour>${escapeHTML(selected?.color||item.subtitle||'')}</p>
-            ${swatches}
-            <div class="bf-luxe-price-row"><div class="bf-luxe-price" data-card-price>${BFCatalog.priceHtml(price,compare)}</div><a class="bf-luxe-discover" href="${url}" data-card-retail-link>Discover <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
-            ${offer?`<div class="bf-luxe-offer"><span class="bf-luxe-offer-star"><i class="fa-solid fa-tags" aria-hidden="true"></i></span><span><strong>${escapeHTML(offer.label||`${offer.qty} for ${BF.money(offer.totalPrice)}`)}</strong><small>Choose a colour and size for each piece. The offer is applied in your bag.</small></span></div>`:''}
+        <div class="hero__controls">
+          <div class="hero__progress" aria-hidden="true">
+            ${heroSlides.map((_, index) => `<button type="button" class="${index === 0 ? 'is-active' : ''}" data-hero-goto="${index}" tabindex="-1"><span></span></button>`).join('')}
           </div>
-        </article>`;
-    }).join('');
-    BFCatalog.bindVariantCards(productGrid,id=>picks.find(x=>x.id===id));
-}
-
-
-/* ==========================================================
-   SHOP BY COLOUR
-========================================================== */
-
-function shadeOptions(name){
-    const options=[];
-    if(homeCategories.some(c=>c.id==='smooth'&&c.visible!==false&&c.deleted!==true))for(const style of ['flat','twisted']) if(BF.variantAvailable(homeInventory,homeSettings,style,name)) options.push({name:`Smooth ${style[0].toUpperCase()+style.slice(1)} Hairband`,meta:name,image:BF.imageForProduct(style,name),url:`product.html?color=${encodeURIComponent(name)}&style=${style}`});
-    homeCatalog.filter(item=>homeCategories.some(c=>c.id==='ribbed'&&c.visible!==false&&c.deleted!==true)&&item.category==='ribbed'&&String(item.color||'').toLowerCase()===name.toLowerCase()&&BFCatalog.purchasable(item)).forEach(item=>options.push({name:item.name,meta:'Ribbed Hairband',image:BFCatalog.image(item),url:`item.html?id=${encodeURIComponent(item.id)}`}));
-    return options;
-}
-function openShadePicker(name){
-    const options=shadeOptions(name);let modal=document.getElementById('shadePicker');if(!modal){modal=document.createElement('div');modal.id='shadePicker';modal.className='shade-picker';modal.innerHTML='<button class="shade-picker-backdrop" type="button" data-shade-close aria-label="Close"></button><div class="shade-picker-card"><button class="shade-picker-close" type="button" data-shade-close aria-label="Close">×</button><div class="eyebrow">Shop your shade</div><h2 id="shadePickerTitle"></h2><p id="shadePickerIntro"></p><div class="shade-picker-grid" id="shadePickerGrid"></div></div>';document.body.appendChild(modal);modal.querySelectorAll('[data-shade-close]').forEach(x=>x.onclick=()=>{modal.classList.remove('open');document.body.classList.remove('shade-open')})}
-    modal.querySelector('#shadePickerTitle').textContent=name;modal.querySelector('#shadePickerIntro').textContent=options.length>1?'Choose the finish you want. Every available version of this shade is shown here.':options.length?'This shade is available in the option below.':'This shade is currently unavailable.';
-    modal.querySelector('#shadePickerGrid').innerHTML=options.map(x=>`<a href="${x.url}" class="shade-picker-option"><img src="${x.image}" alt="${escapeHTML(x.name)}"><div><strong>${escapeHTML(x.name)}</strong><span>${escapeHTML(x.meta)}</span></div><i class="fa-solid fa-arrow-right"></i></a>`).join('')||'<p class="shade-picker-empty">This shade is currently out of stock. Please check again soon.</p>';
-    modal.classList.add('open');document.body.classList.add('shade-open');
-}
-function renderColourBoxes() {
-    const colourBoxes=document.getElementById('colourBoxes'); if(!colourBoxes)return;
-    colourBoxes.innerHTML=BF.colors.map(([name,colour])=>{const count=shadeOptions(name).length;return `<button class="colour-box ${count?'':'is-unavailable'}" type="button" data-shade="${escapeHTML(name)}" style="--shade:${colour}"><span class="colour-fill"></span><strong>${escapeHTML(name)}</strong><small>${count?`${count} ${count===1?'option':'options'} available`:'Out of stock'} <i class="fa-solid fa-arrow-right"></i></small></button>`}).join('');
-    colourBoxes.querySelectorAll('[data-shade]').forEach(btn=>btn.onclick=()=>openShadePicker(btn.dataset.shade));
-}
-
-
-/* ==========================================================
-   HOMEPAGE SETTINGS
-========================================================== */
-
-function applyHomepageSettings(settings) {
-
-    if (!settings) {
-        return;
-    }
-
-
-    /* HERO POSITIONING
-       Kept fixed in index.html because the old Website Content admin tab was removed.
-       Legacy Firestore hero values should not overwrite the broader brand message. */
-
-    /* WHOLESALE TITLE */
-
-    const wholesaleTitle =
-        document.getElementById(
-            'wholesaleHomeTitle'
-        );
-
-    if (
-        wholesaleTitle &&
-        settings.wholesaleHomeTitle
-    ) {
-
-        wholesaleTitle.innerHTML =
-            escapeHTML(
-                settings.wholesaleHomeTitle
-            )
-                .replace(/\n/g, '<br>');
-
-    }
-
-
-    /* WHOLESALE COPY */
-
-    const wholesaleCopy =
-        document.getElementById(
-            'wholesaleHomeCopy'
-        );
-
-    if (
-        wholesaleCopy &&
-        settings.wholesaleHomeCopy
-    ) {
-
-        wholesaleCopy.textContent =
-            settings.wholesaleHomeCopy;
-
-    }
-
-
-    /* WHOLESALE PRICE */
-
-    const wholesalePrice =
-        document.getElementById(
-            'wholesaleHomePrice'
-        );
-
-    if (
-        wholesalePrice &&
-        settings.wholesale30Price
-    ) {
-
-        wholesalePrice.textContent =
-            `30 bands - ${BF.money(
-                Number(settings.wholesale30Price)
-            )}`;
-
-    }
-}
-
-
-/* ==========================================================
-   SOCIAL LINKS
-========================================================== */
-
-function applySocialLinks() {
-
-    const config =
-        window.BF_CONFIG;
-
-    if (
-        !config ||
-        !config.socials
-    ) {
-        return;
-    }
-
-
-    const socials =
-        config.socials;
-
-
-    document
-        .querySelectorAll('[data-social]')
-        .forEach(link => {
-
-            const key =
-                link.dataset.social;
-
-
-            if (
-                key === 'whatsapp' &&
-                socials.whatsapp
-            ) {
-
-                link.href =
-                    `https://wa.me/${socials.whatsapp}`;
-
-            }
-
-
-            if (
-                key === 'snapchat' &&
-                socials.snapchat
-            ) {
-
-                link.href =
-                    `https://www.snapchat.com/add/${socials.snapchat}`;
-
-            }
-
-
-            if (
-                key === 'instagram' &&
-                socials.instagram
-            ) {
-
-                link.href =
-                    socials.instagram;
-
-            }
-
-
-            if (
-                key === 'tiktok' &&
-                socials.tiktok
-            ) {
-
-                link.href =
-                    socials.tiktok;
-
-            }
-
-        });
-}
-
-
-/* ==========================================================
-   NEWSLETTER
-========================================================== */
-
-function setupNewsletter() {
-
-    const form =
-        document.getElementById(
-            'newsletterForm'
-        );
-
-    if (!form) {
-        return;
-    }
-
-
-    form.addEventListener(
-        'submit',
-        async event => {
-
-            event.preventDefault();
-
-
-            const emailInput =
-                form.querySelector(
-                    'input[name="email"]'
-                );
-
-
-            const button =
-                form.querySelector('button');
-
-
-            if (
-                !emailInput ||
-                !emailInput.value.trim()
-            ) {
-
-                BF.toast(
-                    'Please enter your email address.'
-                );
-
-                return;
-            }
-
-
-            const email =
-                emailInput.value.trim();
-
-
-            button.disabled = true;
-
-            const previousText =
-                button.textContent;
-
-            button.textContent = '…';
-
-
-            try {
-
-                await BF.subscribe(email);
-
-
-                BF.toast(
-                    'Welcome to Band Factory.'
-                );
-
-
-                form.reset();
-
-
-            } catch (error) {
-
-                console.error(
-                    'Newsletter error:',
-                    error
-                );
-
-
-                BF.toast(
-                    'Could not join right now. Please try again.'
-                );
-
-
-            } finally {
-
-                button.disabled = false;
-
-                button.textContent =
-                    previousText || '→';
-
-            }
-
-        }
-    );
-}
-
-
-
-function tubeTopTotalStock(product=homeTubeTop){
-    return Object.values(product?.sizes||{}).reduce((sum,size)=>sum+Math.max(0,Number(size?.stock??size??0)),0);
-}
-
-function renderHomepageFeature(){
-    const card=document.getElementById('homepageFeatureCard');if(!card)return;
-    const image=document.getElementById('homepageFeatureImage'),badge=document.getElementById('homepageFeatureBadge'),eyebrow=document.getElementById('homepageFeatureEyebrow'),title=document.getElementById('homepageFeatureTitle'),copy=document.getElementById('homepageFeatureCopy'),cta=document.getElementById('homepageFeatureCta');
-    const visibleIds=new Set(homeCategories.filter(c=>c.visible!==false&&c.deleted!==true).map(c=>c.id));const set=homeCatalog.find(x=>x.id==='second-skin-long-sleeve'&&visibleIds.has(x.category)&&x.available!==false)||homeCatalog.find(x=>visibleIds.has(x.category)&&x.available!==false);if(!set){card.hidden=true;return}card.hidden=false;const category=homeCategories.find(c=>c.id===set.category);
-    card.href=set.id==='spandex-tube-top'?'tube-top.html':`item.html?id=${encodeURIComponent(set.id)}`;card.classList.add('editorial-drop-card');image.src=BFCatalog.image(set);image.alt=set.name;badge.hidden=false;badge.textContent=(category?.name||'FEATURED').toUpperCase();eyebrow.textContent=(set.subtitle||category?.eyebrow||'BAND FACTORY').toUpperCase();title.textContent=`${set.name}.`;copy.textContent=`${set.subtitle||set.color||category?.description||''}${BFCatalog.price(set,homeSettings)?` · ${BF.money(BFCatalog.price(set,homeSettings))}`:''}`;cta.textContent=`Shop ${category?.name||'product'} →`;
-}
-
-/* ==========================================================
-   MAIN HOMEPAGE RENDER
-========================================================== */
-
-async function renderHome() {
-
-    try {
-
-        await BF.loadSmoothPalette();
-        renderColourMarquee();
-        applySocialLinks();
-        const [settings,inventory,tubeTop,catalog,categories]=await Promise.all([BF.loadSettings(),BFStore.getDoc('products/smooth',{colors:{},styles:{}}),BFStore.getDoc('products/spandexTubeTop',{name:'Spandex Tube Top',price:64,color:'Black',sizes:{XS:{stock:3,available:true},S:{stock:4,available:true},M:{stock:3,available:true},L:{stock:3,available:true},XL:{stock:3,available:true},'2XL':{stock:3,available:true}}}),BFCatalog.load(),BFCatalog.loadCategories()]);
-        homeSettings=settings||{}; homeInventory=inventory||{colors:{},styles:{}}; homeTubeTop=tubeTop||{sizes:{}}; homeCatalog=catalog||[]; homeCategories=categories||[];
-        renderHomeCategories();
-        renderHomePreorders();
-        renderHomepageFeature();
-        renderHomeProducts();
-        renderColourBoxes();
-        applyHomepageSettings(settings);
-
-
-        /* Load approved reviews */
-
-        await renderHomeReviews();
-
-
-    } catch (error) {
-
-        console.error(
-            'Homepage failed to initialise:',
-            error
-        );
-
-    }
-}
-
-
-/* ==========================================================
-   REVIEW BUTTON CLICK
-========================================================== */
-
-document.addEventListener(
-    'click',
-    event => {
-
-        const button =
-            event.target.closest(
-                '.review-read-more'
-            );
-
-        if (!button) {
-            return;
-        }
-
-
-        openReviewReader(button);
-
-    }
-);
-
-
-/* ==========================================================
-   WINDOW RESIZE
-   Re-check whether review text overflows
-========================================================== */
-
-let reviewResizeTimer;
-
-window.addEventListener(
-    'resize',
-    () => {
-
-        clearTimeout(reviewResizeTimer);
-
-
-        reviewResizeTimer =
-            setTimeout(() => {
-
-                updateReviewReadMoreButtons();
-
-            }, 120);
-
-    }
-);
-
-
-/* ==========================================================
-   REFRESH REVIEWS WHEN USER RETURNS
-========================================================== */
-
-document.addEventListener(
-    'visibilitychange',
-    () => {
-
-        if (
-            document.visibilityState === 'visible'
-        ) {
-
-            renderHomeReviews();
-
-        }
-
-    }
-);
-
-
-window.addEventListener(
-    'focus',
-    () => {
-
-        renderHomeReviews();
-
-    }
-);
-
-
-/* ==========================================================
-   PAGE LOAD
-========================================================== */
-
-document.addEventListener(
-    'DOMContentLoaded',
-    () => {
-
-        createReviewReader();
-
-        setupNewsletter();
-
-        renderHome();
-
-    }
-);
-
-/* Homepage hero slideshow */
-document.addEventListener('DOMContentLoaded',()=>{
-  const slides=[...document.querySelectorAll('.hero-slider .hero-slide')];
-  if(!slides.length)return;
-  slides.forEach(slide=>{
-    const path=String(slide.dataset.heroImage||'').split('.').reduce((o,k)=>o?.[k],window.BF_IMAGES);
-    if(path)slide.style.backgroundImage=`url("${path}")`;
-  });
-  const dots=[...document.querySelectorAll('[data-hero-dot]')];
-  let index=0,timer;
-  const show=i=>{index=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===index));dots.forEach((d,n)=>d.classList.toggle('active',n===index));clearInterval(timer);timer=setInterval(()=>show(index+1),6500)};
-  document.querySelector('[data-hero-next]')?.addEventListener('click',()=>show(index+1));
-  document.querySelector('[data-hero-prev]')?.addEventListener('click',()=>show(index-1));
-  dots.forEach((d,n)=>d.addEventListener('click',()=>show(n)));
-  show(0);
-});
-
-
-/* Touch-friendly category carousel controls */
-document.addEventListener('DOMContentLoaded',()=>{
-  const rail=document.getElementById('homeCategoryGrid');
-  if(!rail)return;
-  const scrollByCard=direction=>{const card=rail.querySelector('.home-category-card');const step=card?card.getBoundingClientRect().width+16:rail.clientWidth*.8;rail.scrollBy({left:step*direction,behavior:'smooth'});};
-  document.querySelector('[data-home-category-prev]')?.addEventListener('click',()=>scrollByCard(-1));
-  document.querySelector('[data-home-category-next]')?.addEventListener('click',()=>scrollByCard(1));
-});
+          <button class="hero__pause icon-button icon-button--light" type="button" data-hero-pause aria-label="Pause campaign slideshow">${UI.ICONS.pause}</button>
+        </div>
+        <a class="hero__scroll" href="#discovery" aria-label="Scroll to product discovery"><span></span>See</a>
+      </section>
+
+      <section class="set-xmas-home-banner" aria-labelledby="set-xmas-home-title">
+        <div class="set-xmas-banner-lights" aria-hidden="true"></div>
+        <div class="set-xmas-home-banner__copy">
+          <p class="set-xmas-kicker">THE SET CHRISTMAS SHOP</p>
+          <h2 id="set-xmas-home-title">Good things.<br />Wrapped up.</h2>
+          <p>Lovely pieces, thoughtful gifts and half-price Christmas favourites from $20.</p>
+          <div class="set-xmas-home-actions">
+            <a class="button button--light" href="shop.html?category=gifts">Shop the gift shop</a>
+            <a class="button button--ghost-light" href="shop.html">See the Christmas sale</a>
+          </div>
+          <span class="set-xmas-roundel">UP TO<br /><strong>50%</strong><br />OFF</span>
+        </div>
+        <div class="set-xmas-home-art" aria-hidden="true">
+          <img class="set-xmas-home-tree" src="images/christmas/tree-gifts.svg" alt="" />
+          <img class="set-xmas-home-holly" src="images/christmas/holly.svg" alt="" />
+          <img class="set-xmas-home-bells" src="images/christmas/bells.svg" alt="" />
+        </div>
+        <div class="set-xmas-banner-bottom">MERRY LITTLE PRICES <span>·</span> GOOD CLOTHES <span>·</span> GREAT GIFTS</div>
+      </section>
+
+      <section class="discovery-section" id="discovery" aria-labelledby="discovery-title">
+        <header class="section-heading section-heading--center">
+          <p class="eyebrow">A little something for everyone</p>
+          <h2 id="discovery-title">Gifts &amp; favourites</h2>
+          <div class="gender-tabs" role="tablist" aria-label="Product collection">
+            <button role="tab" aria-selected="true" data-product-tab="women">Women</button>
+            <button role="tab" aria-selected="false" data-product-tab="men">Men</button>
+          </div>
+        </header>
+        <div class="product-rail-wrap">
+          <button class="rail-arrow rail-arrow--previous" type="button" data-rail-prev aria-label="Previous products">${UI.ICONS.arrow}</button>
+          <div class="product-rail" data-product-rail data-women-products='${encodeURIComponent(JSON.stringify(womenProducts.map(p => p.id)))}' data-men-products='${encodeURIComponent(JSON.stringify(menProducts.map(p => p.id)))}'>
+            ${womenProducts.map((product) => UI.productCard(product, { compact: true })).join('')}
+          </div>
+          <button class="rail-arrow rail-arrow--next" type="button" data-rail-next aria-label="Next products">${UI.ICONS.arrow}</button>
+        </div>
+        <div class="section-cta"><a class="text-link" href="shop.html?category=women">See everything ${UI.ICONS.arrow}</a></div>
+      </section>
+
+      <section class="set-xmas-gift-guide" aria-labelledby="set-xmas-gift-guide-title">
+        <header class="section-heading section-heading--center">
+          <p class="eyebrow">A little something for everyone</p>
+          <h2 id="set-xmas-gift-guide-title">Find their kind of lovely.</h2>
+        </header>
+        <div class="set-xmas-gift-grid">
+          <a class="set-xmas-gift-card" href="shop.html?category=women">
+            <img src="images/w1.jpg" alt="The Set women's collection" loading="lazy" />
+            <span class="set-xmas-gift-card__ribbon">FOR HER</span>
+            <span class="set-xmas-gift-card__copy"><small>Thoughtful little luxuries</small><strong>Lovely things for her</strong></span>
+          </a>
+          <a class="set-xmas-gift-card" href="shop.html?category=men">
+            <img src="images/m1.webp" alt="The Set men's collection" loading="lazy" />
+            <span class="set-xmas-gift-card__ribbon">FOR HIM</span>
+            <span class="set-xmas-gift-card__copy"><small>Good things to unwrap</small><strong>His next favourite</strong></span>
+          </a>
+          <a class="set-xmas-gift-card" href="shop.html?category=accessories">
+            <img src="images/accessories-01-front.webp" alt="The Set accessories" loading="lazy" />
+            <span class="set-xmas-gift-card__ribbon">UNDER $30</span>
+            <span class="set-xmas-gift-card__copy"><small>Little gifts, big smiles</small><strong>Lovely under $30</strong></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="feature-banner feature-banner--women" aria-labelledby="women-campaign-title">
+        <a href="shop.html?category=women" class="feature-banner__media">
+          ${campaignImage('images/w1.jpg', 'The Set women’s photo')}
+        </a>
+        <div class="feature-banner__copy feature-banner__copy--left">
+          <p class="eyebrow">a little something special</p>
+          <h2 id="women-campaign-title">For the way she shines</h2>
+          <p>Party-ready pieces, easy layers and lovely things to unwrap.</p>
+          <a class="text-link text-link--light" href="shop.html?category=women">Shop her favourites ${UI.ICONS.arrow}</a>
+        </div>
+      </section>
+
+      <section class="manifesto-section" aria-label="The Set note">
+        <p class="eyebrow">How we think about clothes</p>
+        <blockquote>“Good clothes. No big speech.”</blockquote>
+        <a class="text-link" href="shop.html?category=accessories">Explore favorites ${UI.ICONS.arrow}</a>
+      </section>
+
+      <section class="feature-banner feature-banner--men" aria-labelledby="men-campaign-title">
+        <a href="shop.html?category=men" class="feature-banner__media">
+          ${campaignImage('images/m1.webp', 'The Set men’s photo')}
+        </a>
+        <div class="feature-banner__copy feature-banner__copy--right">
+          <p class="eyebrow">for the good ones</p>
+          <h2 id="men-campaign-title">Something to unwrap</h2>
+          <p>Good shirts, warm layers and the pieces he will wear on repeat.</p>
+          <a class="text-link text-link--light" href="shop.html?category=men">Shop his favourites ${UI.ICONS.arrow}</a>
+        </div>
+      </section>
+
+      <section class="category-feature" aria-labelledby="category-title">
+        <header class="section-heading">
+          <div><p class="eyebrow">More stuff</p><h2 id="category-title">A few more things</h2></div>
+          <a class="text-link" href="shop.html?category=women">See it all ${UI.ICONS.arrow}</a>
+        </header>
+        <div class="category-feature__grid">
+          ${categoryCard('bags', 'Bags we like', 'Good size. Easy to carry. No fuss.', 'images/b1.jpg', 'category-card--large')}
+          ${categoryCard('shoes', 'Shoes', 'Some for work. Some for nights out.', 'images/s1.jpg')}
+          ${categoryCard('jewelry', 'Jewelry', 'Small things that make an outfit better.', 'images/j1.jpg')}
+          ${categoryCard('lifestyle', 'Home stuff', 'Cups, blankets and little things for the place.', 'images/l1.jpg', 'category-card--large')}
+        </div>
+      </section>
+
+      <section class="journal-strip" aria-labelledby="journal-title">
+        <div class="journal-strip__image">${campaignImage('images/journal.jpg', 'The Set clothing rail')}</div>
+        <div class="journal-strip__content">
+          <p class="eyebrow">notes / 04</p>
+          <h2 id="journal-title">Things we keep reaching for</h2>
+          <p>A few pieces we keep wearing, a coffee nearby and whatever else is going on that week.</p>
+          <a class="text-link" href="#">Read the notes ${UI.ICONS.arrow}</a>
+        </div>
+      </section>
+    `;
+
+    wireHome();
+  };
+
+  const categoryCard = (category, title, copy, image, className = '') => `
+    <a class="category-card ${className}" href="shop.html?category=${category}">
+      <div class="category-card__image"><img src="${image}" alt="${UI.escapeHTML(title)}" loading="lazy" decoding="async" /></div>
+      <div class="category-card__copy"><p>${UI.escapeHTML(title)}</p><span>${UI.escapeHTML(copy)}</span><strong>See ${UI.ICONS.arrow}</strong></div>
+    </a>`;
+
+  const wireHome = () => {
+    const slides = [...document.querySelectorAll('[data-hero-slide]')];
+    const progress = [...document.querySelectorAll('[data-hero-goto]')];
+    const pauseButton = document.querySelector('[data-hero-pause]');
+    let current = 0;
+    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer;
+
+    const showSlide = (index) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => slide.classList.toggle('is-active', slideIndex === current));
+      progress.forEach((item, itemIndex) => item.classList.toggle('is-active', itemIndex === current));
+    };
+
+    const start = () => {
+      clearInterval(timer);
+      if (paused) return;
+      timer = setInterval(() => showSlide(current + 1), 6500);
+    };
+
+    progress.forEach((button) => button.addEventListener('click', () => { showSlide(Number(button.dataset.heroGoto)); start(); }));
+    pauseButton.addEventListener('click', () => {
+      paused = !paused;
+      pauseButton.innerHTML = paused ? UI.ICONS.play : UI.ICONS.pause;
+      pauseButton.setAttribute('aria-label', paused ? 'Play campaign slideshow' : 'Pause campaign slideshow');
+      start();
+    });
+    start();
+
+    const rail = document.querySelector('[data-product-rail]');
+    const tabs = [...document.querySelectorAll('[data-product-tab]')];
+    const updateRail = (gender) => {
+      const ids = JSON.parse(decodeURIComponent(rail.dataset[`${gender}Products`]));
+      rail.classList.add('is-changing');
+      setTimeout(() => {
+        rail.innerHTML = ids.map((id) => UI.productCard(A.findProduct(id), { compact: true })).join('');
+        rail.scrollTo({ left: 0, behavior: 'auto' });
+        rail.classList.remove('is-changing');
+      }, 170);
+      tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.productTab === gender)));
+      const cta = document.querySelector('.section-cta a');
+      cta.href = `shop.html?category=${gender}`;
+    };
+    tabs.forEach((tab) => tab.addEventListener('click', () => updateRail(tab.dataset.productTab)));
+
+    const scrollRail = (direction) => rail.scrollBy({ left: rail.clientWidth * 0.82 * direction, behavior: 'smooth' });
+    document.querySelector('[data-rail-prev]').addEventListener('click', () => scrollRail(-1));
+    document.querySelector('[data-rail-next]').addEventListener('click', () => scrollRail(1));
+  };
+
+  document.addEventListener('DOMContentLoaded', renderHome);
+})();
